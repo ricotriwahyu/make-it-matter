@@ -15,7 +15,7 @@
 <div class="choices" role="group" aria-label="Demos"><button aria-pressed="true">Press Room</button><button>Daun Sore</button><button>Arus</button><button>Studio Sela</button><button>Karsa</button></div>
 <section aria-live="polite"><div class="copy"><div class="small">01 / 05 · Print fair</div><h1>Press Room</h1><p>Find the workshop time. Open the visit schedule, then press Escape to return to the poster.</p><div class="links"><a class="go" href="benchmarks/poster/assisted/index.html">Open demo ↗</a><a id="brief" href="https://github.com/ricotriwahyu/make-it-matter/blob/main/benchmarks/poster/prompt.md">Read brief</a></div><span class="note">Interactive prototype · English</span></div>
 <a class="preview" href="benchmarks/poster/assisted/index.html"><picture><source media="(max-width:520px)" srcset="benchmarks/poster/assisted/mobile.png"><img src="benchmarks/poster/assisted/desktop.png" alt="Press Room"></picture></a></section>
-<footer><span id="about">v0.1.0 · Sample data. No real payments or transfers.</span><a id="download" href="https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.1.0">Get the skill ↗</a></footer>
+<footer><span id="about">v0.2.0 · Sample data. No real payments or transfers.</span><a id="download" href="https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.2.0">Get the skill ↗</a></footer>
 </main>
 <script>
 const demos=[
@@ -37,7 +37,7 @@ function render(){
  $('source').srcset=base+'mobile.png';$('.preview img').src=base+'desktop.png';$('.preview img').alt=(id?'Buka demo ':'Open demo ')+name;
  $('#brief').href='https://github.com/ricotriwahyu/make-it-matter/blob/main/'+(i===4?'examples/karsa/BRIEF'+(id?'.id':'')+'.md':'benchmarks/'+d[0]+'/prompt.md');$('#brief').textContent=id?'Lihat prompt':'Read brief';
  $('.note').textContent=(id?'Prototipe interaktif':'Interactive prototype')+' · '+(i===0?'English':'Bahasa Indonesia');
- $('#about').textContent='v0.1.0 · '+(id?'Data contoh. Tidak ada transaksi nyata.':'Sample data. No real payments or transfers.');$('#download').textContent=id?'Unduh skill ↗':'Get the skill ↗';
+ $('#about').textContent='v0.2.0 · '+(id?'Data contoh. Tidak ada transaksi nyata.':'Sample data. No real payments or transfers.');$('#download').textContent=id?'Unduh skill ↗':'Get the skill ↗';
 }
 buttons.forEach((b,i)=>b.onclick=()=>{location.hash=document.documentElement.lang+'/'+demos[i][0]});
 $('#lang').onclick=()=>{location.hash=(document.documentElement.lang==='id'?'en':'id')+'/'+demos[buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')][0]};

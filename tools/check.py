@@ -11,7 +11,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 EDITIONS = {'en': ROOT/'skills/make-it-matter', 'id': ROOT/'locales/id/make-it-matter'}
 AGENTS = {'opencode': '.opencode', 'claude': '.claude', 'codex': '.agents'}
-MODULES = {'writing','design','games','frontend','accessibility','engineering','verification','performance'}
+VERSION = '0.2.0'
+MODULES = {'writing','design','visual-craft','ui-tells','styles','review','platforms','frontend','accessibility','performance',
+           'games','games-graphics','games-recipes','games-optimization','engineering','verification'}
 
 
 def check_path(file, ref):
@@ -66,19 +68,27 @@ def check_sources():
                 check_path(path,ref)
     for folder in EDITIONS.values():
         body = (folder/'SKILL.md').read_text(encoding='utf8')
-        if not body.startswith('---\nname: make-it-matter\nmetadata:\n  version: "0.1.0"\ndescription: ') or body.count('\n---\n') != 1:
+        if not body.startswith(f'---\nname: make-it-matter\nmetadata:\n  version: "{VERSION}"\ndescription: ') or body.count('\n---\n') != 1:
             raise ValueError(f'Invalid frontmatter in {folder}')
         modules = {p.stem for p in (folder/'references').glob('*.md')}
         if modules != MODULES or any('references/'+m+'.md' not in body for m in MODULES):
             raise ValueError(f'Missing reference or routing in {folder}')
-        if len(list((folder/'licenses').glob('*.txt'))) != 7 or (folder/'LICENSE').read_bytes() != (ROOT/'LICENSE').read_bytes():
+        if len(list((folder/'licenses').glob('*.txt'))) != 8 or (folder/'LICENSE').read_bytes() != (ROOT/'LICENSE').read_bytes():
             raise ValueError(f'License bundle mismatch in {folder}')
         for f in folder.rglob('*'):
             if f.is_file() and f.suffix not in ('.md','.txt') and f.name != 'LICENSE':
                 raise ValueError(f'Unexpected skill payload {f}')
+    for module in MODULES:
+        shape = []
+        for folder in EDITIONS.values():
+            text = (folder/'references'/f'{module}.md').read_text(encoding='utf8')
+            shape.append((len(re.findall(r'^#{1,3} ',text,re.M)),len(re.findall(r'^\|',text,re.M)),
+                          re.findall(r'```\w*\n.*?```',text,re.S) if module=='accessibility' else None))
+        if shape[0] != shape[1]:
+            raise ValueError(f'Editions differ in headings, table rows or code: {module}')
     for file in ['README.md','README.id.md']:
         text=(ROOT/file).read_text(encoding='utf8')
-        if 'v0.1.0' not in text or '0.1.0' not in (ROOT/'CHANGELOG.md').read_text(encoding='utf8'):
+        if f'v{VERSION}' not in text or f'## {VERSION} ' not in (ROOT/'CHANGELOG.md').read_text(encoding='utf8'):
             raise ValueError(f'Preview version mismatch in {file}')
         images=re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text)
         if len(set(images))!=len(images) or not all(any(f'/{case}/assisted/' in img for img in images) for case in ['poster','product','banking','short-brief']):

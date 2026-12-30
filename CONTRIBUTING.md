@@ -2,7 +2,7 @@
 
 Start with a small example: input, current behavior, desired outcome and a situation where the proposed rule should not apply. Keep each change focused.
 
-- Keep `skills/make-it-matter/` and `locales/id/make-it-matter/` aligned. Retain the same ID and eight reference filenames. Keep executable code outside both folders.
+- Keep `skills/make-it-matter/` and `locales/id/make-it-matter/` aligned. Retain the same ID, the sixteen reference filenames, and the same headings and table rows per file. Update `docs/coverage.md` when a source rule is added, changed or dropped. Keep executable code outside both folders.
 - Attribute borrowed material and preserve its license and notices. Avoid new dependencies for editing the guides.
 - Preserve the original benchmark outputs and prompts. Add revisions as new trials. Use separate sessions, the same brief and the same criteria for both builds. Report ties and any regressions. Never use self-assessed aesthetic scores as measured usability.
 - Run `python tools/check.py` from a clean copy. Inspect relative links, verify both languages and manually exercise changed interface paths. Record what you tested. Do not include machine paths, credentials, session IDs, private logs or unrelated archives.

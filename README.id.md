@@ -1,14 +1,14 @@
 # Make It Matter
 
-**v0.1.0 · Pratinjau publik**　 [English](README.md) · [Mulai](#mulai) · [Galeri](#galeri) · [Hasil uji](benchmarks/RESULTS.id.md) · [Sumber](locales/id/make-it-matter/SUMBER.md)
+**v0.2.0 · Pratinjau publik**　 [English](README.md) · [Mulai](#mulai) · [Galeri](#galeri) · [Hasil uji](benchmarks/RESULTS.id.md) · [Sumber](locales/id/make-it-matter/SUMBER.md)
 
-**[Buka demo langsung ↗](https://ricotriwahyu.github.io/make-it-matter/#id/poster)** · [Bandingkan A/B](https://ricotriwahyu.github.io/make-it-matter/benchmarks/#id) · [Unduh v0.1.0](https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.1.0)
+**[Buka demo langsung ↗](https://ricotriwahyu.github.io/make-it-matter/#id/poster)** · [Bandingkan A/B](https://ricotriwahyu.github.io/make-it-matter/benchmarks/#id) · [Unduh v0.2.0](https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.2.0)
 
 ![Make It Matter. Setiap kata, piksel dan baris kode punya alasan.](assets/banner.svg)
 
 **Satu skill untuk tulisan, desain antarmuka, pengembangan game dan tinjauan kode.** Sebelum menghapus detail, tanyakan apa yang hilang bagi pengguna. Pada poster, ilustrasi bisa membuat orang mengingat acara. Di layar transfer, satu kalimat bisa mencegah orang mengirim uang dua kali.
 
-Edisi [Indonesia](locales/id/make-it-matter/SKILL.md) dan [Inggris](skills/make-it-matter/SKILL.md) memakai satu ID dan delapan referensi. Skill hanya berisi teks. Demo dan alat bantu Python terpisah dari folder yang dipasang.
+Edisi [Indonesia](locales/id/make-it-matter/SKILL.md) dan [Inggris](skills/make-it-matter/SKILL.md) memakai satu ID dan enam belas referensi; agen hanya membuka yang dibutuhkan tugas. Skill hanya berisi teks. Demo dan alat bantu Python terpisah dari folder yang dipasang.
 
 **Coba:** `Gunakan make-it-matter untuk meninjau layar ini di HP. Pertahankan ciri merek terkuat, cari satu interaksi berisiko, lalu tunjukkan cara menguji perbaikannya.`
 
@@ -98,14 +98,20 @@ B menggunakan panduan Indonesia lama sebelum edisi modular. Kedua dashboard lulu
 
 </details>
 
-## Delapan referensi
+## Enam belas referensi
 
 | Tugas | Panduan |
 |---|---|
-| Menentukan arah visual tanpa menyembunyikan aksi utama | [Desain](locales/id/make-it-matter/references/design.md) · [Tulisan](locales/id/make-it-matter/references/writing.md) |
+| Menentukan arah visual tanpa menyembunyikan aksi utama | [Desain](locales/id/make-it-matter/references/design.md) · [Detail visual](locales/id/make-it-matter/references/visual-craft.md) · [Gaya](locales/id/make-it-matter/references/styles.md) |
+| Membersihkan layar yang generik, atau meninjau dan menilainya | [Ciri generik](locales/id/make-it-matter/references/ui-tells.md) · [Tinjauan](locales/id/make-it-matter/references/review.md) |
+| Menyesuaikan untuk iOS, Android, web atau bahasa kanan ke kiri | [Platform](locales/id/make-it-matter/references/platforms.md) |
+| Menyunting naskah dan teks antarmuka, Indonesia atau Inggris | [Tulisan](locales/id/make-it-matter/references/writing.md) |
 | Membangun formulir, status, akses papan ketik dan pemulihan | [Frontend](locales/id/make-it-matter/references/frontend.md) · [Aksesibilitas](locales/id/make-it-matter/references/accessibility.md) |
-| Memperbaiki kontrol, visual dan waktu frame | [Game](locales/id/make-it-matter/references/games.md) · [Performa](locales/id/make-it-matter/references/performance.md) |
+| Memperbaiki rasa bermain, tampilan dan waktu frame game | [Game](locales/id/make-it-matter/references/games.md) · [Grafis](locales/id/make-it-matter/references/games-graphics.md) · [Resep](locales/id/make-it-matter/references/games-recipes.md) · [Optimasi](locales/id/make-it-matter/references/games-optimization.md) |
+| Mencari penyebab halaman atau aplikasi lambat | [Performa](locales/id/make-it-matter/references/performance.md) |
 | Menelusuri regresi dan membandingkan pilihan | [Rekayasa](locales/id/make-it-matter/references/engineering.md) · [Verifikasi](locales/id/make-it-matter/references/verification.md) |
+
+[Peta cakupan](docs/coverage.id.md) mencatat apa yang diambil dari tujuh skill sumber, apa yang diubah dan apa yang sengaja ditinggalkan. Pengujian di atas memakai v0.1.0; v0.2.0 belum diuji ulang.
 
 ## Proyek
 

@@ -1,14 +1,14 @@
 # Make It Matter
 
-**v0.1.0 · Public preview**　 [Bahasa Indonesia](README.id.md) · [Quick start](#quick-start) · [Gallery](#gallery) · [Test results](benchmarks/RESULTS.md) · [Sources](skills/make-it-matter/SOURCES.md)
+**v0.2.0 · Public preview**　 [Bahasa Indonesia](README.id.md) · [Quick start](#quick-start) · [Gallery](#gallery) · [Test results](benchmarks/RESULTS.md) · [Sources](skills/make-it-matter/SOURCES.md)
 
-**[Open live demos ↗](https://ricotriwahyu.github.io/make-it-matter/)** · [Compare A/B](https://ricotriwahyu.github.io/make-it-matter/benchmarks/) · [Download v0.1.0](https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.1.0)
+**[Open live demos ↗](https://ricotriwahyu.github.io/make-it-matter/)** · [Compare A/B](https://ricotriwahyu.github.io/make-it-matter/benchmarks/) · [Download v0.2.0](https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.2.0)
 
 ![Make It Matter. Every word, pixel and line of code earns its place.](assets/banner.svg)
 
 **One agent skill for writing, interface design, games and code review.** Before cutting a detail, ask what someone would lose. On a poster, the illustration may be the reason people remember the event. On a transfer screen, the most important detail may be the sentence that stops someone sending money twice.
 
-The [English](skills/make-it-matter/SKILL.md) and [Indonesian](locales/id/make-it-matter/SKILL.md) editions share one ID and eight references. The guide is plain text. Demo pages and optional Python utilities live outside the installable folders.
+The [English](skills/make-it-matter/SKILL.md) and [Indonesian](locales/id/make-it-matter/SKILL.md) editions share one ID and sixteen references; the agent opens only the ones a task needs. The guide is plain text. Demo pages and optional Python utilities live outside the installable folders.
 
 **Try it:** `Use make-it-matter to review this screen on a phone. Keep the strongest brand detail, find one risky interaction and show how to test the fix.`
 
@@ -102,10 +102,16 @@ The earlier Indonesian guide was used for B, before the modular edition. Both da
 
 | Task | References |
 |---|---|
-| Choose a distinctive direction without hiding the main action | [Design](skills/make-it-matter/references/design.md) · [Writing](skills/make-it-matter/references/writing.md) |
+| Choose a distinctive direction without hiding the main action | [Design](skills/make-it-matter/references/design.md) · [Visual craft](skills/make-it-matter/references/visual-craft.md) · [Styles](skills/make-it-matter/references/styles.md) |
+| Clean up a generic screen, or review and score it | [UI tells](skills/make-it-matter/references/ui-tells.md) · [Review](skills/make-it-matter/references/review.md) |
+| Fit iOS, Android, the web or a right-to-left language | [Platforms](skills/make-it-matter/references/platforms.md) |
+| Edit prose and interface copy, in English or Indonesian | [Writing](skills/make-it-matter/references/writing.md) |
 | Implement forms, states, keyboard access and recovery | [Frontend](skills/make-it-matter/references/frontend.md) · [Accessibility](skills/make-it-matter/references/accessibility.md) |
-| Tune controls, visuals and frame pacing | [Games](skills/make-it-matter/references/games.md) · [Performance](skills/make-it-matter/references/performance.md) |
+| Improve feel, looks and frame pacing of a game | [Games](skills/make-it-matter/references/games.md) · [Graphics](skills/make-it-matter/references/games-graphics.md) · [Recipes](skills/make-it-matter/references/games-recipes.md) · [Optimization](skills/make-it-matter/references/games-optimization.md) |
+| Find why a page or app is slow | [Performance](skills/make-it-matter/references/performance.md) |
 | Trace regressions and compare alternatives | [Engineering](skills/make-it-matter/references/engineering.md) · [Verification](skills/make-it-matter/references/verification.md) |
+
+The [coverage map](docs/coverage.md) lists what came from each of the seven source skills, what was changed and what was left out. The benchmark above tested v0.1.0; v0.2.0 has not been rerun on it.
 
 ## Project
 

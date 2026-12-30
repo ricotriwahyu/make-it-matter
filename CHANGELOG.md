@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-30
+
+- Expanded both editions from eight to sixteen references. New: visual craft, UI tells, styles, review, platforms, game graphics, game recipes and game optimization.
+- Added phrase and structure lists for English and Indonesian, contrast and target floors, iOS, Android and right-to-left guidance, a finding format with load checks for code review, and starting values for common game problems.
+- Added search patterns and a read-only measuring snippet as plain text. The skill still contains no executable files.
+- Corrected the license statement for Anti-AI-Slop Writing: its README says MIT. Added the notice, and credited Unslop (CC BY 4.0) and pstack (MIT) as second-hand sources.
+- Added a coverage map from the seven sources to this guide. The benchmark results still describe v0.1.0.
+
 ## 0.1.0 — 2026-12-30
 
 - Added a bilingual live demo gallery and refreshed the historical comparison labels, source notes and screenshots to use Make It Matter consistently.
