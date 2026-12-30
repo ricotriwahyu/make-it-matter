@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f2">
+  <title>Teh Melati 80 g — Daun Sore</title>
+  <style>
+    :root {
+      --paper: #faf9f2;
+      --ink: #153e32;
+      --muted: #59675e;
+      --line: #d6dacf;
+      --serif: Georgia, 'Times New Roman', serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.45 'Segoe UI', Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    h1, h2, p, figure { margin: 0; }
+    button, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+    button { background: none; border: 0; padding: 0; }
+    button:enabled, a { cursor: pointer; touch-action: manipulation; }
+    :focus-visible, #keranjang:target:focus { outline: 3px solid #b35021; outline-offset: 4px; }
+    svg { display: block; }
+    .symbols, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .icon { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .wrap { width: min(84%, 1192px); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .bar, .row, .cart-head, .contents { display: flex; align-items: center; justify-content: space-between; }
+    .bar { min-height: 96px; }
+    .brand, .cart-link, .title, .stock, .packs, .add, .clear, .cart-head h2 { display: flex; align-items: center; }
+    .brand { gap: 10px; font: bold 34px/1 var(--serif); letter-spacing: -1.7px; }
+    .brand svg { width: 48px; height: 46px; }
+    .cart-link { min-height: 46px; text-decoration: none; font-weight: 600; gap: 11px; border-radius: 24px; }
+    .cart-link:hover span:first-of-type { text-decoration: underline; text-underline-offset: 4px; }
+    .badge { border-radius: 50%; min-width: 26px; line-height: 26px; font-size: 14px; background: var(--ink); color: #fff; text-align: center; }
+    main { display: grid; grid-template-columns: 51% 1fr; gap: 8%; align-items: center; padding-block: clamp(38px, 6.4vh, 84px); }
+    .studio { position: relative; isolation: isolate; overflow: hidden; border-radius: 26px; aspect-ratio: 1 / 1.055; background: #eed0a0; }
+    .studio > svg { position: absolute; width: 100%; height: 100%; overflow: visible; }
+    .product { padding-block: 4px; }
+    .title { gap: 19px; flex-wrap: wrap; }
+    h1 { font: 400 clamp(54px, 5.2vw, 76px)/1.08 var(--serif); letter-spacing: -.058em; }
+    .weight { font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: .01em; border: 1px solid #bcc9bb; padding: 7px 14px; border-radius: 30px; margin-top: 9px; white-space: nowrap; }
+    .price { margin-top: 12px; display: flex; align-items: baseline; gap: 9px; color: var(--muted); font-size: 17px; }
+    .price strong, .sum { font-size: 29px; font-weight: 600; color: var(--ink); letter-spacing: -.035em; }
+    .stock { gap: 13px; margin-top: 23px; font-size: 16px; }
+    .packs { gap: 4px; flex: none; }
+    .packs svg { width: 19px; height: 26px; }
+    .packs .taken { opacity: .28; }
+    .order { border-top: 1px solid var(--line); margin-top: 31px; padding-top: 28px; }
+    .row { align-items: flex-start; }
+    .label { color: var(--muted); font-weight: 500; display: block; margin-bottom: 10px; }
+    .stepper { display: flex; align-items: center; border: 1px solid #a7b7a8; border-radius: 32px; padding: 3px; }
+    .stepper button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; }
+    .stepper .icon { width: 20px; height: 20px; stroke-width: 2; }
+    .stepper button:disabled { color: #9da99e; }
+    .stepper button:enabled:hover { background: #e7ebdd; }
+    #jumlah { width: 56px; font-size: 20px; font-weight: 600; text-align: center; }
+    .total { text-align: right; }
+    .sum { display: block; line-height: 54px; }
+    .add { width: 100%; min-height: 60px; gap: 12px; justify-content: center; background: var(--ink); color: white; border-radius: 36px; margin-top: 25px; font-size: 17px; font-weight: 600; transition: background .15s; }
+    .add:enabled:hover { background: #245844; }
+    .add:enabled:active { background: #0c2d24; }
+    .add:disabled { background: #dce1d6; color: #546359; }
+    .cart { scroll-margin: 16px; margin-top: 28px; background: #eaf0e3; border-radius: 19px; padding: 16px 25px 22px; }
+    .cart-head h2 { gap: 10px; font-size: 18px; letter-spacing: -.025em; font-weight: 600; }
+    .clear { min-height: 44px; gap: 6px; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+    .clear .icon { width: 17px; height: 17px; }
+    .clear:disabled { color: #647064; text-decoration: none; }
+    .clear:enabled:hover { color: #923a16; }
+    .contents { margin-top: 7px; color: #415746; }
+    .contents strong { color: var(--ink); font-size: 20px; letter-spacing: -.02em; }
+    @media (max-width: 1100px) {
+      .wrap { width: 90%; }
+      main { grid-template-columns: 49% 1fr; gap: 5%; }
+      .studio { aspect-ratio: 1 / 1.14; }
+      .title { gap: 14px; }
+      .bar { min-height: 82px; }
+      .stock, .cart, .add { margin-top: 19px; }
+      .order { margin-top: 23px; padding-top: 20px; }
+      .cart { padding: 10px 20px 17px; }
+    }
+    @media (max-width: 820px) {
+      .wrap { width: min(100% - 40px, 550px); }
+      .bar { min-height: 68px; }
+      .brand { gap: 6px; font-size: 26px; letter-spacing: -1.25px; }
+      .brand svg { width: 36px; height: 35px; }
+      .cart-link { gap: 7px; font-size: 14px; }
+      .cart-link .icon { width: 20px; height: 20px; }
+      .badge { min-width: 22px; line-height: 22px; font-size: 12px; }
+      main { display: block; padding-block: 18px 32px; }
+      .studio { border-radius: 18px; aspect-ratio: 1.23; }
+      .product { padding: 21px 0 0; }
+      .title { gap: 13px; }
+      h1 { font-size: clamp(39px, 11.9vw, 58px); }
+      .weight { font-size: 14px; padding: 5px 11px; margin-top: 5px; }
+      .price { font-size: 15px; margin-top: 6px; gap: 7px; }
+      .price strong, .sum { font-size: 23px; }
+      .stock { margin-top: 13px; gap: 10px; font-size: 14px; }
+      .packs { gap: 3px; }
+      .packs svg { width: 16px; height: 22px; }
+      .order { margin-top: 18px; padding-top: 15px; }
+      .label { font-size: 14px; margin-bottom: 7px; }
+      .stepper { padding: 1px; }
+      .stepper button { width: 44px; height: 44px; }
+      #jumlah { width: 46px; font-size: 18px; }
+      .sum { line-height: 48px; }
+      .add { margin-top: 16px; min-height: 53px; font-size: 16px; }
+      .cart { margin-top: 16px; border-radius: 15px; padding: 6px 17px 14px; }
+      .cart-head h2, .contents strong { font-size: 17px; }
+      .contents { margin-top: 0; font-size: 15px; }
+    }
+    @media (max-width: 355px) {
+      .wrap { width: calc(100% - 28px); }
+      .cart-link span:first-of-type { position: absolute; clip-path: inset(50%); }
+      .stock { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="logo" viewBox="0 0 54 48">
+        <path fill="#e49042" d="M10 25a17 17 0 0 1 34 0c-6-1-12 1-17 6-4-4-10-6-17-6Z"/>
+        <path fill="currentColor" d="M26 44C12 43 4 35 1 21c13-1 23 5 27 17Q21 31 11 28q10 5 15 16Zm2 0c4-9 9-15 17-19q-9 2-16 10C30 23 41 16 53 16c-1 13-9 26-25 28Z"/>
+      </symbol>
+      <symbol id="basket" viewBox="0 0 24 24">
+        <path d="M2 9h20l-2.3 10.1a2 2 0 0 1-2 1.5H6.3a2 2 0 0 1-2-1.5L2 9ZM6.3 9l4-6m7.4 6-4-6M9 13v4m6-4v4"/>
+      </symbol>
+      <symbol id="trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M9 6V3h6v3M5.5 6l1 14q0 1 1.4 1h8.2q1.4 0 1.4-1l1-14M10 10v7m4-7v7"/>
+      </symbol>
+      <symbol id="mini" viewBox="0 0 20 27">
+        <path fill="#215341" d="M1 2q0-1 1-1h16q1 0 1 1l-.7 10L19 25q0 1-1 1H2q-1 0-1-1l.7-13Z"/>
+        <path stroke="#b4c4a2" d="M2 4h16M3 23.5h14"/>
+        <circle cx="10" cy="13.5" r="4.6" fill="#f0ae5e"/>
+        <path fill="#fffae3" d="M10 19Q5 18 4 13q5 .4 6 6 1-7 7-8-1 7-7 8"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Daun Sore</div>
+      <a class="cart-link" href="#keranjang"><svg class="icon" aria-hidden="true"><use href="#basket"/></svg><span>Keranjang</span><span class="badge" id="badge">0</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <figure class="studio">
+      <svg viewBox="0 0 640 640" role="img" aria-labelledby="art-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="art-title">Kemasan hijau Daun Sore Teh Melati 80 g bergambar bunga melati putih, matahari jingga, dan perbukitan kebun teh.</title>
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2=".82" y2="1">
+            <stop stop-color="#e6b173"/><stop offset=".37" stop-color="#ffdfae"/><stop offset=".81" stop-color="#f6cd94"/><stop offset="1" stop-color="#e8ac6e"/>
+          </linearGradient>
+          <linearGradient id="floor" x2=".2" y2="1">
+            <stop stop-color="#fff3ca" stop-opacity="0"/><stop offset=".52" stop-color="#ffedc9" stop-opacity=".65"/><stop offset="1" stop-color="#ffdcaa" stop-opacity=".15"/>
+          </linearGradient>
+          <linearGradient id="foil" x2="1" y2=".04">
+            <stop stop-color="#122e24"/><stop offset=".025" stop-color="#295341"/><stop offset=".065" stop-color="#3d674c"/><stop offset=".17" stop-color="#27553e"/><stop offset=".48" stop-color="#194b38"/><stop offset=".85" stop-color="#0c372a"/><stop offset=".96" stop-color="#092a21"/><stop offset="1" stop-color="#1a402c"/>
+          </linearGradient>
+          <linearGradient id="sheen" x1=".18" y1="0" x2=".65" y2="1">
+            <stop stop-color="#f9ffd2" stop-opacity=".2"/><stop offset=".27" stop-color="#f9ffd2" stop-opacity=".035"/><stop offset=".63" stop-color="#0c1d10" stop-opacity="0"/><stop offset="1" stop-color="#040f09" stop-opacity=".34"/>
+          </linearGradient>
+          <linearGradient id="zip" x2="0" y2="1">
+            <stop stop-color="#031b14" stop-opacity="0"/><stop offset=".25" stop-color="#03180f" stop-opacity=".7"/><stop offset=".34" stop-color="#b5cb92" stop-opacity=".52"/><stop offset=".44" stop-color="#244635"/><stop offset=".52" stop-color="#0c241d"/><stop offset=".63" stop-color="#809976"/><stop offset=".82" stop-color="#122c21"/><stop offset="1" stop-color="#0a1f17" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="crease">
+            <stop stop-color="#0b221b" stop-opacity="0"/><stop offset=".34" stop-color="#051914" stop-opacity=".46"/><stop offset=".54" stop-color="#d6dea5" stop-opacity=".25"/><stop offset="1" stop-color="#bfc99e" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="sun" x2=".3" y2="1">
+            <stop stop-color="#ffcd69"/><stop offset=".64" stop-color="#ee8c3a"/><stop offset="1" stop-color="#c25124"/>
+          </linearGradient>
+          <linearGradient id="petal" x2=".27" y2="1">
+            <stop stop-color="#fffef3"/><stop offset=".45" stop-color="#fffbe8"/><stop offset=".78" stop-color="#eee1b9"/><stop offset="1" stop-color="#d39b44"/>
+          </linearGradient>
+          <linearGradient id="blade" x2=".24" y2="1">
+            <stop stop-color="#93aa4e"/><stop offset=".47" stop-color="#59762a"/><stop offset=".51" stop-color="#374f19"/><stop offset="1" stop-color="#182f11"/>
+          </linearGradient>
+          <radialGradient id="contact"><stop stop-color="#402006" stop-opacity=".95"/><stop offset="1" stop-color="#76400b" stop-opacity="0"/></radialGradient>
+          <filter id="big" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="15"/></filter>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence baseFrequency=".67" numOctaves="3" seed="45" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+          <pattern id="seam" width="2.5" height="3" patternUnits="userSpaceOnUse">
+            <path stroke="#000" opacity=".42" d="M0 0v3"/><path stroke="#eef3cc" stroke-width=".65" opacity=".25" d="M1 0v3"/>
+          </pattern>
+          <path id="silhouette" d="M163 61Q163 56 169 56L470 57Q477 57 477 63L476 82l-5 3 5 3-2 46Q463 254 479 405L490 538Q491 550 483 551L466 550Q433 568 319 568Q211 568 179 550L154 552Q148 552 149 544L161 410Q175 248 165 135L164 88l5-3-5-3Z"/>
+          <clipPath id="body"><use href="#silhouette"/></clipPath>
+          <path id="leaf-shape" d="M0 0C20-30 52-24 77-12C60-9 40 22 0 0Z"/>
+          <g id="leaf">
+            <use href="#leaf-shape" fill="currentColor"/>
+            <path d="M0 0Q36-9 70-11M14-3l10-11M24-5l14-12M35-7l14-9M47-9l11-5M13-3l16 8M25-5l14 7M38-7l11 5M50-9l9 3" stroke="#ebd889" stroke-width="1.2" opacity=".7" fill="none"/>
+          </g>
+          <g id="sprig">
+            <path d="M0 0Q-12-88 37-178M5-89Q-17-116-40-121M-1-38Q28-76 59-75M16-133Q25-141 52-145" stroke="#d9bd6e" stroke-width="2.8" fill="none"/>
+            <use href="#leaf" transform="translate(-2 -28) rotate(-127) scale(.99 .84)" color="#80a769"/>
+            <use href="#leaf" transform="translate(3 -48) rotate(-3) scale(1.03)" color="#4b8255"/>
+            <use href="#leaf" transform="translate(19 -61) rotate(-39) scale(.87 .78)" color="#9eb465"/>
+            <use href="#leaf" transform="translate(2 -92) rotate(-103) scale(.82)" color="#588656"/>
+            <use href="#leaf" transform="translate(7 -106) rotate(-26) scale(.9)" color="#84a363"/>
+            <use href="#leaf" transform="translate(20 -139) rotate(-82) scale(.73)" color="#78a26a"/>
+            <use href="#leaf" transform="translate(30 -161) rotate(-32) scale(.66 .57)" color="#a4bd7c"/>
+          </g>
+          <g id="petal-unit">
+            <path d="M0 1C-4-3-16-14-11-27Q-6-36 3-34C18-32 14-17 9-10Q5-3 0 1" fill="url(#petal)" stroke="#d1aa6c" stroke-width=".6"/>
+            <path d="M0-3Q-5-13-4-25M2-3Q7-12 7-21" stroke="#dbbd7e" stroke-width=".8" opacity=".45" fill="none"/>
+          </g>
+          <g id="jasmine">
+            <use href="#petal-unit" transform="rotate(17)"/>
+            <use href="#petal-unit" transform="rotate(68) scale(1 .94)"/>
+            <use href="#petal-unit" transform="rotate(120) scale(1.1 .98)"/>
+            <use href="#petal-unit" transform="rotate(171) scale(1.03)"/>
+            <use href="#petal-unit" transform="rotate(221) scale(.93 .97)"/>
+            <use href="#petal-unit" transform="rotate(271)"/>
+            <use href="#petal-unit" transform="rotate(325) scale(.98 .92)"/>
+            <g fill="#ffc753" stroke="#c58521" stroke-width=".9">
+              <circle r="6"/><circle cx="-4" cy="-3" r="2"/><circle cx="2" cy="-5" r="2.1"/><circle cx="4" cy="2" r="2.2"/><circle cx="-2" cy="3" r="1.8"/>
+            </g>
+            <circle cx="-1" cy="-1" r="2" fill="#fff3a0"/>
+          </g>
+          <path id="ridge" d="M136 430Q245 366 350 416T510 424" fill="none"/>
+          <path id="rows" d="M216 501Q320 408 509 393" fill="none"/>
+          <g id="shadow-branch">
+            <path d="M-40 0Q115 91 211 299M52 92Q30 163 50 215M93 121Q186 131 251 199M26 52Q80 63 173 55" fill="none" stroke="#70411c" stroke-width="8"/>
+            <use href="#leaf-shape" transform="translate(76 63) rotate(-35) scale(2.2)"/>
+            <use href="#leaf-shape" transform="translate(111 61) rotate(23) scale(2.3 1.7)"/>
+            <use href="#leaf-shape" transform="translate(50 96) rotate(106) scale(1.9 1.6)"/>
+            <use href="#leaf-shape" transform="translate(46 151) rotate(70) scale(2.15 1.6)"/>
+            <use href="#leaf-shape" transform="translate(118 151) rotate(85) scale(1.95 1.6)"/>
+            <use href="#leaf-shape" transform="translate(154 135) rotate(27) scale(2.3)"/>
+          </g>
+          <g id="tea">
+            <path d="M1 1q3-10 12-7L9-3l-2-1-4 6ZM22 5l9-3 3 2-6 1-2 2ZM39-6q4 4 12-3l-1 4-7 2ZM66 0l4-4 9 5-7-2-3 2ZM6 14l6-4 1 3-3 2ZM54 11l8-4-2 4-7 2ZM32 15l5-7 2 3-6 6ZM22-15l6 4-1 2-8-4Z" fill="#47381d"/>
+            <path d="M10-1l-5 3M32 0l4-4 3 1M61-7l4 4m-21 16 5 2m20 3 5-7" stroke="#807037" stroke-width="2" fill="none"/>
+          </g>
+        </defs>
+        <!-- Warm daylight and out-of-focus foliage behind the standing pouch. -->
+        <path fill="url(#wall)" d="M-160-140h960v920h-960z"/>
+        <g fill="#70411c" opacity=".29" filter="url(#big)">
+          <use href="#shadow-branch" transform="translate(-69 -48) rotate(10) scale(1.26)"/>
+          <use href="#shadow-branch" transform="translate(719 -144) rotate(74) scale(1.19)"/>
+        </g>
+        <path fill="url(#floor)" d="M-160 312H800v470h-960z"/>
+        <path d="M145 547L398 429 772 490 788 558 401 568Z" fill="#8f5127" opacity=".44" filter="url(#big)"/>
+        <ellipse cx="348" cy="555" rx="225" ry="37" fill="url(#contact)"/>
+        <ellipse cx="326" cy="561" rx="149" ry="10" fill="#64360c" opacity=".6" filter="url(#soft)"/>
+        <use href="#silhouette" fill="url(#foil)"/>
+        <g clip-path="url(#body)">
+          <path d="M160 58H480V80H160Z" fill="url(#seam)"/>
+          <path d="M164 59l309 1M164 81l309 1" stroke="#cfddad" opacity=".39"/>
+          <path d="M160 97Q295 100 479 98V116Q308 119 160 114Z" fill="url(#zip)"/>
+          <path d="M168 93l8 61-3 146 9-139ZM427 114l39 112-18-89Z" fill="#bac79c" opacity=".09"/>
+          <path d="M181 117q32 34 75 56l-47-41Zm282-6q-4 21-51 53l35-31Z" fill="#749370" opacity=".1"/>
+          <g fill="#fff6da" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+            <use href="#logo" x="295" y="133" width="50" height="44" color="#f7e7b8"/>
+            <text x="320" y="199" font-size="26" font-weight="bold" letter-spacing="-1">Daun Sore</text>
+            <path d="M269 218h42m18 0h42" stroke="#d9b467"/>
+            <path d="M315 218l5-3 5 3-5 3Z" fill="#d9b467"/>
+            <text x="319" y="276" font-size="56" letter-spacing="-2.8">Teh Melati</text>
+          </g>
+          <circle cx="320" cy="400" r="91" fill="url(#sun)"/>
+          <circle cx="320" cy="400" r="99" fill="none" stroke="#e2b564" stroke-width="1.2"/>
+          <circle cx="320" cy="400" r="105" fill="none" stroke="#e2b564" stroke-dasharray="1 6.33" stroke-width="6"/>
+          <path d="M240 396q49-7 87-27l34 11q40-33 94-32l61 98-277-11Z" fill="#9ba356"/>
+          <path d="M132 430Q245 366 350 416T510 424V490H132Z" fill="#518254"/>
+          <g stroke="#ebce74" stroke-width="1.45" opacity=".88">
+            <use href="#ridge"/><use href="#ridge" y="6"/><use href="#ridge" y="13"/><use href="#ridge" y="21"/><use href="#ridge" y="30"/><use href="#ridge" y="41"/>
+          </g>
+          <path d="M216 501Q320 408 509 393V510H216Z" fill="#245e45"/>
+          <g stroke="#dfc76e" stroke-width="1.6">
+            <use href="#rows"/><use href="#rows" x="13" y="4"/><use href="#rows" x="26" y="9"/><use href="#rows" x="42" y="14"/><use href="#rows" x="60" y="21"/><use href="#rows" x="80" y="29"/>
+          </g>
+          <path d="M140 433Q254 425 341 467L497 452V535H140Z" fill="#113e2e"/>
+          <path d="M147 434Q269 420 366 482M143 439Q258 429 353 485M136 445Q269 440 338 488M329 489Q392 451 500 450M348 491Q393 465 503 459" fill="none" stroke="#bdab64" stroke-width="1.9"/>
+          <use href="#sprig" transform="translate(218 498) rotate(-10) scale(1.03)"/>
+          <use href="#sprig" transform="translate(425 504) scale(-1.02 1.02) rotate(-6)"/>
+          <use href="#jasmine" transform="translate(218 360) rotate(-15) scale(1.13)"/>
+          <use href="#jasmine" transform="translate(263 418) rotate(7) scale(.82)"/>
+          <use href="#jasmine" transform="translate(183 428) rotate(16) scale(.73)"/>
+          <use href="#jasmine" transform="translate(412 395) rotate(-14) scale(1.21)"/>
+          <use href="#jasmine" transform="translate(445 341) rotate(10) scale(.73)"/>
+          <use href="#jasmine" transform="translate(372 453) rotate(4) scale(.64)"/>
+          <use href="#leaf" transform="translate(225 498) rotate(-7) scale(.84 .72)" color="#638c54"/>
+          <use href="#leaf" transform="translate(417 501) scale(-.83 .72) rotate(-4)" color="#71995c"/>
+          <path d="M263 514h26m62 0h26" stroke="#ddbc78" stroke-width="1.3"/>
+          <text x="320" y="520" font-family="Georgia, serif" font-size="23" fill="#fff7d7" text-anchor="middle">80 g</text>
+          <path d="M149 546q117-29 341-3l-5 30H154Z" fill="#0a271f" opacity=".62"/>
+          <path d="M151 548q138-23 336-3M181 551q110 17 278 1" fill="none" stroke="#85a37c" stroke-width="2" opacity=".45"/>
+          <path d="M162 111Q180 292 148 543L183 511Q198 296 162 111Z" fill="url(#crease)"/>
+          <path d="M477 114Q438 329 489 548L454 501Q433 290 477 114Z" fill="url(#crease)" opacity=".68"/>
+          <path d="M152 548l29-82 5 37 37 26-46-13ZM490 551l-29-92-1 45-61 30 60-16Z" fill="#020f0a" opacity=".37"/>
+          <path d="M155 540l20-83-2 51 35 19-33-10Zm329-4-24-59 9 30-26 18 25-11Z" fill="#c0ce9c" opacity=".19"/>
+          <use href="#silhouette" fill="url(#sheen)"/>
+        </g>
+        <!-- Loose tea, leaves and blooms at the foot of the pack. -->
+        <g opacity=".52" filter="url(#soft)" fill="#754611">
+          <ellipse cx="152" cy="568" rx="97" ry="16"/>
+          <ellipse cx="503" cy="565" rx="60" ry="11"/>
+        </g>
+        <use href="#tea" transform="translate(380 590) rotate(-12) scale(.82)"/>
+        <use href="#tea" transform="translate(441 582) rotate(9) scale(.75)"/>
+        <use href="#tea" transform="translate(528 557) rotate(-14) scale(.68)"/>
+        <use href="#tea" transform="translate(517 581) rotate(-13) scale(.61)"/>
+        <use href="#tea" transform="translate(207 584) rotate(-2) scale(.52)"/>
+        <use href="#leaf-shape" transform="translate(132 555) rotate(-135) scale(1.31 1.19)" fill="url(#blade)"/>
+        <use href="#leaf-shape" transform="translate(159 562) rotate(-29) scale(1.16 1.04)" fill="url(#blade)"/>
+        <use href="#leaf-shape" transform="translate(147 560) rotate(189) scale(1.31 1.12)" fill="url(#blade)"/>
+        <path d="M122 552Q70 550 49 557M130 552Q109 522 76 504M179 545l43-34" fill="none" stroke="#b1ae62" stroke-width="1.5"/>
+        <g fill="#89703a" opacity=".74" filter="url(#soft)"><ellipse cx="142" cy="555" rx="41" ry="17"/><ellipse cx="194" cy="577" rx="41" ry="12"/></g>
+        <use href="#jasmine" transform="translate(130 540) scale(1.21 .94) rotate(-19)"/>
+        <use href="#jasmine" transform="translate(184 567) scale(1.12 .82) rotate(18)"/>
+        <use href="#leaf-shape" transform="translate(486 559) rotate(-24) scale(1.08 .8)" fill="url(#blade)"/>
+        <use href="#jasmine" transform="translate(492 551) scale(.95 .68) rotate(-33)"/>
+        <path d="M-160-140h960v920h-960z" filter="url(#grain)" opacity=".17" style="mix-blend-mode:multiply"/>
+      </svg>
+    </figure>
+    <section class="product" aria-labelledby="name">
+      <div class="title"><h1 id="name">Teh Melati</h1><span class="weight">80 g</span></div>
+      <p class="price"><strong>Rp48.000</strong> / bungkus</p>
+      <div class="stock">
+        <div class="packs" aria-hidden="true">
+          <svg><use href="#mini"/></svg><svg><use href="#mini"/></svg><svg><use href="#mini"/></svg>
+        </div>
+        <p id="stok">Stok tersedia: <strong>3 bungkus</strong></p>
+      </div>
+      <div class="order">
+        <div class="row">
+          <div role="group" aria-labelledby="quantity-label" aria-describedby="stok">
+            <span class="label" id="quantity-label">Jumlah</span>
+            <div class="stepper">
+              <button id="minus" type="button" aria-label="Kurangi jumlah" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <span id="jumlah">1</span>
+              <button id="plus" type="button" aria-label="Tambah jumlah"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+            </div>
+          </div>
+          <p class="total"><span class="label">Total</span><strong class="sum" id="total">Rp48.000</strong></p>
+        </div>
+        <button class="add" id="add" type="button" aria-describedby="stok"><svg class="icon" aria-hidden="true"><use href="#basket"/></svg>Tambah ke keranjang</button>
+      </div>
+      <section class="cart" id="keranjang" aria-labelledby="cart-title" tabindex="-1">
+        <div class="cart-head">
+          <h2 id="cart-title"><svg class="icon" aria-hidden="true"><use href="#basket"/></svg>Keranjang</h2>
+          <button class="clear" id="clear" type="button" aria-label="Kosongkan keranjang" disabled><svg class="icon" aria-hidden="true"><use href="#trash"/></svg>Kosongkan</button>
+        </div>
+        <p class="contents"><span id="cart-count">0 bungkus</span><strong id="cart-total">Rp0</strong></p>
+      </section>
+      <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+  </main>
+  <script>
+    const stock = 3;
+    const price = 48000;
+    const key = 'daun-sore:teh-melati-80g';
+    const byId = id => document.getElementById(id);
+    const rupiah = count => 'Rp' + (count * price).toLocaleString('id-ID');
+    const minus = byId('minus');
+    const plus = byId('plus');
+    const add = byId('add');
+    const clear = byId('clear');
+    const statusText = byId('status');
+    let quantity = 1;
+    let cart = 0;
+
+    function readCart() {
+      try {
+        const count = Number(localStorage.getItem(key));
+        return Number.isInteger(count) ? Math.min(stock, Math.max(0, count)) : 0;
+      } catch {
+        return cart;
+      }
+    }
+
+    function render() {
+      const remaining = stock - cart;
+      quantity = Math.min(remaining, Math.max(1, quantity));
+      byId('jumlah').textContent = quantity;
+      byId('total').textContent = rupiah(quantity);
+      minus.disabled = quantity <= 1;
+      plus.disabled = quantity >= remaining;
+      add.disabled = !remaining;
+      clear.disabled = !cart;
+      byId('badge').textContent = cart;
+      byId('cart-count').textContent = cart + ' bungkus';
+      byId('cart-total').textContent = rupiah(cart);
+      byId('stok').innerHTML = !cart ? 'Stok tersedia: <strong>3 bungkus</strong>'
+        : remaining ? `Sisa stok: <strong>${remaining} dari ${stock} bungkus</strong>`
+        : '<strong>Batas stok tercapai.</strong> 3 bungkus di keranjang.';
+      document.querySelectorAll('.packs svg').forEach((pack, i) => {
+        pack.classList.toggle('taken', i >= remaining);
+      });
+    }
+
+    function adjust(change) {
+      quantity += change;
+      render();
+      const limit = plus.disabled ? ' Batas stok tercapai untuk pilihan ini.' : '';
+      statusText.textContent = `Jumlah ${quantity} bungkus. Total ${rupiah(quantity)}.${limit}`;
+    }
+
+    function updateCart(count, message) {
+      cart = Math.max(0, Math.min(stock, count));
+      try { localStorage.setItem(key, String(cart)); } catch { /* Tetap gunakan keranjang di halaman ini. */ }
+      render();
+      statusText.textContent = `${message} Keranjang: ${cart} bungkus, ${rupiah(cart)}. ${byId('stok').textContent}`;
+    }
+
+    minus.addEventListener('click', () => adjust(-1));
+    plus.addEventListener('click', () => adjust(1));
+    add.addEventListener('click', () => {
+      const count = Math.min(quantity, stock - cart);
+      if (!count) return;
+      updateCart(cart + count, `${count} bungkus Teh Melati ditambahkan.`);
+    });
+    clear.addEventListener('click', () => {
+      quantity = 1;
+      updateCart(0, 'Keranjang dikosongkan.');
+    });
+    window.addEventListener('storage', event => {
+      if (event.key !== key && event.key !== null) return;
+      cart = readCart();
+      render();
+      statusText.textContent = `Keranjang diperbarui: ${cart} bungkus, ${rupiah(cart)}. ${byId('stok').textContent}`;
+    });
+    cart = readCart();
+    render();
+  </script>
+</body>
+</html>

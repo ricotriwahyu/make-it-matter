@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Make It Matter · Design trials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#212620;background:#f5f1e6;font:16px/1.45 Arial,sans-serif}main{width:min(94%,1700px);margin:auto}header,nav,.toolbar,.tabs,.label,footer,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.toolbar,.label,footer{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #bfbeb2}.brand{font-weight:bold;font-size:19px;letter-spacing:-.65px}.brand img{width:35px}button,a{font:600 14px/1.4 Arial,sans-serif;color:inherit;text-underline-offset:4px}button{padding:10px 15px;min-height:42px;border-radius:6px;border:0;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#20241f;color:#fff}button:hover:not([aria-pressed=true]){background:#ffdfcc}button:focus-visible,a:focus-visible{outline:3px solid #ae391d;outline-offset:2px}.tabs{padding:3px;background:#e7e4da;gap:2px;border-radius:9px}h1{font:normal clamp(32px,4.1vw,74px)/1 Georgia,serif;letter-spacing:-.04em;margin:28px 0 20px}.toolbar{margin-bottom:18px}#pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}#pair.small{max-width:828px;margin:auto}article{min-width:0}.label{padding:8px 0 14px;border-top:2px solid #292d26}.label b{font-size:16px;letter-spacing:-.3px}.label i{font-style:normal;margin-right:7px;color:#a53213}article img{display:block;width:100%;height:auto;outline:1px solid #262c201c}footer{margin:24px 0 38px;color:#414b40;border-top:1px solid #bbbbae;padding:14px 0}footer span{max-width:66ch;font-size:14px}nav{gap:18px}#hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#hand[hidden],#pair[hidden],.tabs[hidden]{display:none}#hand article{background:#fffdf6;padding:24px;border-top:3px solid #ed542b}#hand p{font:22px/1.4 Georgia,serif}pre{white-space:pre-wrap;font:14px/1.65 monospace;background:#232d26;color:white;padding:14px;overflow-wrap:anywhere}@media(max-width:760px){#pair,#hand{grid-template-columns:1fr}#pair.small{max-width:390px}.tabs button{padding:9px}nav{gap:10px}.label b{font-size:15px}h1{margin-top:18px}footer{align-items:flex-start}}
+</style></head><body><main>
+<header><div class="brand"><img src="../assets/mark.svg" alt="">Make It Matter</div><nav><a id="prompt" href="poster/prompt.md">Brief</a><a id="results" href="RESULTS.md">Results</a><button id="blind" aria-pressed="false">Hide labels</button><button id="language" lang="id">Bahasa Indonesia</button></nav></header>
+<h1>Same brief. Different choices.</h1>
+<div class="toolbar"><div class="tabs" id="cases" role="group" aria-label="Trial"><button>Press Room</button><button>Daun Sore</button><button>Engineering</button><button>Arus</button><button>Editorial</button><button>Studio</button></div><div class="tabs" id="sizes" role="group" aria-label="Viewport"><button>Laptop</button><button>Phone</button></div></div>
+<div id="pair"><article><div class="label"><b></b><a href="poster/baseline/index.html"></a></div><img alt=""></article><article><div class="label"><b></b><a href="poster/assisted/index.html"></a></div><img alt=""></article></div>
+<div id="hand" hidden><article><div class="label"><b></b><a href="engineering/baseline/result.md"></a></div><p>Exports have been delayed since 14:10 UTC. We’re investigating and don’t yet know whether any data was lost. We’ll update you at 15:00 UTC.</p><pre>def clean(xs):
+    return [x for x in xs if x is not None]</pre></article><article><div class="label"><b></b><a href="engineering/assisted/result.md"></a></div><p>We’re investigating export delays since 14:10 UTC. We don’t know whether any data was lost. We’ll provide the next update at 15:00 UTC.</p><pre>def clean(xs):
+    return [x for x in xs if x is not None]</pre></article></div>
+<footer><span role="status"></span><a id="criteria" href="poster/criteria.md">Criteria</a></footer>
+</main><script>
+const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+let id=location.hash==='#id',trial=0,phone=innerWidth<760,blind=false,swap=false;
+const cases=['poster','product','engineering','banking','editorial','short-brief'];
+const original=all('#hand article').map(a=>[a.querySelector('p').textContent,a.querySelector('pre').textContent]);
+const library=[['West Pier Library will pause new holds from 08:00 to 10:00 UTC on 6 June 2027 while it moves 2,400 catalogue records. You can still borrow and return items throughout the move.','3. Reopen new holds only if the count is exactly 2,400 and the log shows no errors.\n4. Otherwise, leave new holds paused and call the duty librarian.'],['West Pier Library will pause new holds while it moves 2,400 catalogue records on 6 June 2027. The move is scheduled to run from 08:00 to 10:00 UTC.','3. Resume accepting new holds only if exactly 2,400 records migrated and the log shows no errors. If you can’t confirm both conditions, leave new holds paused and call the duty librarian.']];
+function show(){
+ const t=(en,ind)=>id?ind:en, current=cases[trial], hand=trial===2||trial===4;
+ document.documentElement.lang=t('en','id');one('#language').lang=t('id','en');one('#language').textContent=t('Bahasa Indonesia','English');
+ one('h1').textContent=t('Same brief. Different choices.','Satu brief. Dua pendekatan.');
+ one('#prompt').href=current+'/prompt.md';one('#prompt').textContent=t('Brief','Prompt');one('#results').textContent=t('Results','Hasil');one('#results').href=t('RESULTS.md','RESULTS.id.md');one('#criteria').href=current+'/criteria.md';one('#criteria').textContent=t('Criteria','Kriteria');
+ one('#hand').hidden=!hand;one('#pair').hidden=hand;one('#sizes').hidden=hand;one('#pair').classList.toggle('small',phone);
+ one('#cases').setAttribute('aria-label',t('Trial','Kasus'));one('#sizes').setAttribute('aria-label',t('Viewport','Ukuran layar'));
+ all('#cases button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===trial));if(i===2)b.textContent=t('Engineering','Teknis')});
+ all('#sizes button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(Boolean(i)===phone));b.textContent=i?t('Phone 390','Ponsel 390'):'Laptop 1440'});
+ one('#blind').textContent=blind?t('Reveal labels','Tampilkan label'):t('Hide labels','Sembunyikan label');one('#blind').setAttribute('aria-pressed',String(blind));
+ all(hand?'#hand article':'#pair article').forEach((el,position)=>{
+  const i=swap?1-position:position;
+  const folder=current+'/'+(i?'assisted':'baseline')+'/',label=i?t('With Make It Matter','Dengan Make It Matter'):t('Without the guide','Tanpa panduan');
+  el.querySelector('b').textContent=blind?t('Option ','Pilihan ')+(position+1):(i?'B  /  ':'A  /  ')+label;
+  el.querySelector('a').href=folder+(hand?'result.md':'index.html');el.querySelector('a').textContent=hand?t('Full answer','Jawaban lengkap'):t('Open demo','Buka demo');
+  if(hand){const [copy,sample]=(trial===2?original:library)[i];el.querySelector('p').textContent=copy;el.querySelector('pre').textContent=sample;el.querySelector('p').lang='en';el.querySelector('pre').lang='en'}
+  else{const img=el.querySelector('img');img.src=folder+(phone?'mobile':'desktop')+'.png';img.alt=all('#cases button')[trial].textContent+' · '+el.querySelector('b').textContent+' · '+(phone?'390 × 844':'1440 × 900')}
+ });
+ one('footer span').textContent=[
+   t('Open the visit schedule, then press Escape. Compare how each poster groups time, place and action.','Buka jadwal lalu tekan Escape. Bandingkan letak waktu, tempat dan tombol pada kedua poster.'),
+   t('Select two packets, then add one more. Check that the cart stops at three.','Pilih dua bungkus, lalu tambahkan satu lagi. Periksa apakah keranjang berhenti pada tiga.'),
+   t('Notice and function excerpts. Both retained uncertainty and zero values. See full answers for tests, frame times and HUD decisions.','Cuplikan pengumuman dan fungsi. Keduanya menjaga ketidakpastian dan nilai nol. Jawaban lengkap memuat tes, waktu frame dan HUD.'),
+   t('Filter unconfirmed transfers, inspect TR-61 and retry the offline status check.','Saring transfer belum pasti, buka TR-61 lalu ulangi pemeriksaan status yang gagal.'),
+   t('Article and runbook excerpts. Compare what the public sees with the decision rule for staff.','Cuplikan artikel dan panduan. Bandingkan informasi publik dengan aturan keputusan staf.'),
+   t('Short brief: find the monthly cash flow and a client invoice. The two studios use different sample data.','Brief singkat: cari arus kas bulanan dan satu tagihan klien. Kedua studio memakai data contoh berbeda.')
+ ][trial];
+}
+one('#blind').onclick=()=>{blind=!blind;if(blind)swap=Math.random()<0.5;show()};
+all('#cases button').forEach((b,i)=>b.onclick=()=>{trial=i;swap=blind&&Math.random()<0.5;show()});all('#sizes button').forEach((b,i)=>b.onclick=()=>{phone=!!i;show()});one('#language').onclick=()=>{id=!id;show()};show();
+</script></body></html>

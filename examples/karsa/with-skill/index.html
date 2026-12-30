@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pesanan terbaru · Karsa Fulfillment</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#30261f; --muted:#695e54; --espresso:#342019; --bean:#833b24; --roast:#622910;
+  --paper:#f7f4ed; --sheet:#fffefa; --line:#ded7ca; --edge:#998b7e; --oat:#eee8dc;
+  --leaf:#205c45; --mist:#e7f2e9; --amber:#854307; --honey:#fae6b6; --straw:#fff8e8;
+  --plum:#684665; --lilac:#f2ebf1; --error:#952d25; --rose:#fff0eb; --focus:#0860ad;
+  --radius:7px; --serif:Georgia,'Times New Roman',serif;
+  font:100%/1.45 'Segoe UI',system-ui,sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,dl,dd,ul {margin:0}
+body:has(dialog[open]) {overflow:hidden}
+button,input,select {font:inherit;color:inherit;border-radius:var(--radius);min-height:44px}
+button,input,select {border:1px solid var(--edge);background:var(--sheet)}
+button {cursor:pointer;padding:8px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.9375rem}
+button:hover:not(:disabled) {color:var(--roast);background:var(--oat);border-color:var(--bean)}
+button:active:not(:disabled) {background:var(--line)}
+button:disabled {cursor:default;color:var(--muted)}
+button.primary {background:var(--bean);color:white;border-color:var(--bean)}
+button.primary:hover:not(:disabled) {background:var(--roast);color:white}
+button.primary:active:not(:disabled) {background:var(--espresso)}
+button.primary:disabled {background:var(--muted);border-color:var(--muted);cursor:wait}
+:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+svg {width:1.2em;height:1.2em;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sr {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.frame {width:min(92%,1280px);margin:auto}
+/* Kop dan ringkasan tidak bergantung pada hasil pencarian. */
+.mast {background:var(--espresso);color:#fff8e8}
+.rail {display:flex;align-items:center;gap:clamp(22px,4vw,70px);padding-block:22px}
+.brand {display:flex;align-items:center;gap:12px;flex:none}
+.sprig {width:62px;height:68px;color:#e9b879;stroke-width:1.55}
+.brand b {font:600 2.625rem/.97 var(--serif);letter-spacing:-.05em}
+.brand small {display:block;color:#f4d7b4;font-size:.69rem;letter-spacing:.19em;font-weight:600;text-transform:uppercase;margin-top:6px}
+.snapshot {display:flex;align-items:center;justify-content:space-between;flex:1;border-left:1px solid #745749;padding-left:clamp(22px,4vw,70px);gap:16px}
+.snapshot h2 {font-size:.9375rem;font-weight:600}
+.snapshot h2 span {display:block;color:#e1c6ad;font-size:.84375rem;font-weight:400;margin-top:4px}
+.metrics {display:flex;justify-content:space-between;gap:24px;width:74%}
+.metrics div {display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:3px}
+.metrics dt {color:#eedcca;font-size:.875rem}
+.metrics dd {font-size:1.625rem;line-height:1.2;font-weight:600;letter-spacing:-.025em}
+.metrics div:nth-child(2) dd {color:#ffcb7e}
+main {padding:26px 0 40px}
+.heading,.controls,.actions,.panel-head,.pair,.section-head {display:flex;align-items:center;gap:16px}
+.heading,.panel-head,.pair,.section-head {justify-content:space-between}
+h1,h2,h3 {line-height:1.2}
+h1,.panel-head h2 {font:600 2.125rem/1.15 var(--serif);letter-spacing:-.035em}
+.quiet {background:transparent;border-color:transparent;color:var(--bean)}
+.quiet:not(:disabled) {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.controls {align-items:end;margin:16px 0 18px;gap:14px}
+.field {display:grid;gap:6px;min-width:0;font-size:.875rem;font-weight:600}
+.search {flex:1 1 360px;max-width:420px}
+.search-box {display:flex;align-items:center;position:relative}
+.search-box svg {position:absolute;left:14px;color:var(--muted);pointer-events:none;width:19px;height:19px}
+input,select {display:block;width:100%;min-width:0;padding:9px 12px;font-size:1rem;line-height:1.4;font-weight:400}
+input {padding-left:42px}
+input::placeholder {color:var(--muted);opacity:1}
+select {cursor:pointer}
+.pay-field {width:244px}
+.count {font-size:.9375rem;color:var(--muted);margin:0 0 11px auto;text-align:right}
+.notice:not(:empty) {margin-bottom:14px;padding:12px 16px;background:var(--mist);color:var(--leaf);border-left:4px solid;font-weight:600}
+.ledger {background:var(--sheet);border:1px solid var(--line);border-top:3px solid var(--espresso);border-radius:2px 2px 9px 9px}
+table {width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:left;font-size:.9375rem}
+th,td {padding:13px clamp(10px,1.45vw,22px);vertical-align:middle;overflow-wrap:anywhere}
+thead th {background:var(--oat);font-size:.84375rem;padding-block:11px;color:#54473c;font-weight:600}
+thead th:nth-child(1) {width:12%}
+thead th:nth-child(3) {width:13%}
+thead th:nth-child(4) {width:21%}
+thead th:nth-child(5) {width:17%}
+thead th:nth-child(6) {width:12%}
+tbody :is(th,td) {border-top:1px solid var(--line)}
+tbody tr:last-child th {border-bottom-left-radius:8px}
+tbody tr:last-child td:last-child {border-bottom-right-radius:8px}
+tbody tr:hover,tbody tr:focus-within {background:#f8f4eb}
+tbody tr.review {background:var(--straw)}
+tr.review th {box-shadow:inset 4px 0 #bc741b}
+tr.review:hover,tr.review:focus-within {background:#fff1d1}
+tbody th {font-weight:650;color:var(--bean);letter-spacing:.012em}
+time,.items {display:block;font-size:.875rem;color:var(--muted);font-weight:400;margin-top:3px;letter-spacing:0}
+.customer b,.amount {font-weight:600}
+.amount,.right,.inspect {text-align:right}
+.inspect button {padding-inline:14px 9px;border-color:#b9aa99;color:var(--bean);background:transparent;gap:6px}
+.inspect button:hover:not(:disabled) {background:var(--bean);color:white}
+.status {display:inline-flex;gap:7px;align-items:center;font-weight:600;color:var(--leaf);font-size:.9rem}
+.status svg {width:18px;height:18px}
+.status.hold {color:var(--amber);background:var(--honey);padding:5px 9px;border-radius:5px}
+.status.return {color:var(--plum)}
+.review .phase {font-weight:600;color:var(--amber)}
+.mobile-label {display:none}
+.blank {min-height:280px;padding:35px 20px;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center}
+.blank h2 {font-size:1.25rem}
+.blank p {color:var(--muted);max-width:42ch}
+.blank button {margin-top:8px}
+#load-error h2 {color:var(--error)}
+/* Satu dialog, dengan tahap konfirmasi di tempat yang sama. */
+dialog {width:min(476px,100%);max-width:none;height:100%;max-height:100%;inset:0 0 0 auto;margin:0;border:0;padding:0;background:var(--sheet);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open] {display:flex;flex-direction:column}
+dialog::backdrop {background:rgb(34 23 16 / 36%)}
+.panel-head {align-items:start;padding:24px 26px;border-bottom:1px solid var(--line);background:var(--paper)}
+.panel-head p {color:var(--muted);font-size:.875rem;font-weight:600;margin-bottom:4px}
+.panel-head h2 {font-size:1.875rem}
+.close {width:44px;padding:0;background:transparent}
+.panel-body {padding:24px 26px;flex:1}
+.section-head {flex-wrap:wrap;gap:4px 16px}
+.section-head h3 {font-size:1.25rem}
+.section-head time {margin:0;font-size:.9375rem}
+.facts {margin:20px 0;border-block:1px solid var(--line);padding-block:16px;display:grid;gap:12px}
+.pair {align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.pair dt {color:var(--muted);font-size:.9375rem}
+.pair dd {font-weight:600}
+.panel-body h3 {font-weight:600}
+.products {padding:0;margin:14px 0;list-style:none}
+.products li {display:flex;gap:16px;margin-top:8px}
+.products span {color:var(--muted);white-space:nowrap}
+.total-line {padding-top:14px;border-top:1px dashed var(--edge);font-weight:600}
+.note {background:var(--paper);margin-top:24px;padding:14px 16px;font-size:.95rem;border-left:3px solid var(--edge)}
+.note.hold {color:#6e3909;background:var(--straw);border-color:var(--amber)}
+.note.return {color:var(--plum);background:var(--lilac);border-color:var(--plum)}
+.note strong {display:block;margin-bottom:4px}
+.panel-foot {padding:20px 26px max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.panel-foot button {flex:1;min-height:46px}
+.panel-foot h3 {font-size:1.25rem;margin-bottom:10px}
+.panel-foot p {margin-bottom:16px}
+.actions {gap:12px;flex-wrap:wrap}
+.actions .primary {flex:2;min-width:max-content}
+.failure:not(:empty) {color:var(--error);background:var(--rose);padding:12px;margin-bottom:14px;border-left:3px solid}
+@media (max-width:1190px) {
+  .frame {width:94%}
+  .snapshot {display:block;padding-left:28px}
+  .snapshot h2 {font-size:.875rem;margin-bottom:10px}
+  .snapshot h2 span {display:inline;margin:0 0 0 8px}
+  .metrics {width:100%;gap:12px}
+  .rail {gap:28px;padding-block:18px}
+  th,td {padding-inline:10px}
+  .controls {gap:10px}
+  .search {flex-basis:280px}
+}
+@media (max-width:1050px) {
+  .rail {gap:20px}
+  .snapshot {padding-left:20px}
+  .metrics dd {font-size:1.35rem}
+  .metrics dt {font-size:.8125rem}
+  .brand {gap:7px}
+  .brand b {font-size:2.15rem}
+  .brand small {font-size:.6rem}
+  .sprig {width:49px;height:58px}
+  main {padding-top:20px}
+  .controls {display:grid;grid-template-columns:minmax(0,1fr) 232px auto;gap:12px;margin:14px 0 10px}
+  .field {max-width:none;width:auto}
+  .count {grid-column:1/-1;text-align:left;margin:0;font-size:.875rem}
+  table,tbody {display:block}
+  thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tbody tr {display:grid;grid-template-columns:96px minmax(0,1fr) minmax(190px,auto) 94px;grid-template-areas:'id customer payment inspect' 'amount customer phase inspect';gap:4px 14px;align-items:center;padding:15px 16px;border-top:1px solid var(--line)}
+  tbody tr:first-child {border:0}
+  tbody :is(th,td) {padding:0;border:0;text-align:left}
+  tbody th {grid-area:id;align-self:start}
+  .amount {grid-area:amount;font-size:.875rem;align-self:end}
+  .customer {grid-area:customer}
+  .payment {grid-area:payment;align-self:end}
+  .phase {grid-area:phase;align-self:start}
+  .inspect {grid-area:inspect;text-align:right}
+  tr.review th {box-shadow:none}
+  tr.review {box-shadow:inset 4px 0 #bc741b}
+  .items {margin-top:5px}
+}
+@media (max-width:750px) {
+  .frame {width:calc(100% - 32px)}
+  .rail,.snapshot {display:contents}
+  .mast {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 14px;padding:14px 16px 16px}
+  .snapshot h2 {text-align:right;margin:0;font-size:.8125rem}
+  .snapshot h2 span {display:block;font-size:.78rem;margin:2px 0 0}
+  .metrics {grid-column:1/-1;border-top:1px solid #745749;padding-top:12px;display:grid;grid-template-columns:.82fr 1.24fr 1.1fr;gap:10px}
+  .metrics dt {font-size:.8125rem;line-height:1.32}
+  .metrics dd {font-size:clamp(1rem,4.9vw,1.3rem)}
+  .sprig {width:39px;height:45px}
+  .brand b {font-size:1.875rem}
+  .brand small {font-size:.53rem;margin-top:4px}
+  h1 {font-size:clamp(1.5rem,6.8vw,1.75rem)}
+  .heading {gap:8px;flex-wrap:wrap}
+  .heading button {font-size:.875rem;padding-inline:10px;gap:6px}
+  .controls {grid-template-columns:1fr auto;gap:10px 8px;margin-top:10px}
+  .search {grid-column:1/-1}
+  .quiet {font-size:.875rem;padding-inline:8px}
+  tbody tr {grid-template-columns:1fr auto;grid-template-areas:'id amount' 'customer customer' 'payment inspect' 'phase inspect';gap:6px 10px;padding:15px 14px}
+  .customer {padding:2px 0 5px}
+  .customer b {font-size:1rem}
+  .items {margin-top:2px}
+  .amount {text-align:right;font-size:.9375rem;align-self:center}
+  tbody time {display:inline;margin:0 0 0 9px}
+  .phase {font-size:.9rem}
+  .mobile-label {display:inline;font-weight:400;color:var(--muted)}
+  .inspect button {padding:8px 7px 8px 11px;gap:3px}
+  .panel-head,.panel-body,.panel-foot {padding:18px}
+  .panel-foot {padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .facts {gap:8px;margin:15px 0;padding-block:12px}
+  .note {margin-top:18px}
+}
+@media (max-width:370px) {
+  .metrics {gap:8px;grid-template-columns:1fr 1.35fr}
+  .metrics div:last-child {flex-direction:row-reverse;align-items:center;gap:12px;grid-column:1/-1}
+  .heading button svg {display:none}
+  h1 {font-size:1.5rem}
+  .controls {grid-template-columns:1fr}
+  .quiet {justify-self:start}
+  tbody tr {grid-template-areas:'id amount' 'customer customer' 'payment payment' 'phase phase' 'inspect inspect'}
+  .inspect button {width:100%;margin-top:4px}
+}
+@media (forced-colors:active) { :focus-visible {outline-color:Highlight} }
+</style>
+</head>
+<body>
+<svg class="sr" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="paid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="m7.75 12 3 3 5.5-6"/></symbol>
+  <symbol id="hold" viewBox="0 0 24 24"><path d="M10.3 4.1a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v4.6M12 17h.01"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a5.5 5.5 0 0 1 0 11H9"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<header class="mast">
+  <div class="frame rail">
+    <div class="brand">
+      <svg class="sprig" aria-hidden="true" viewBox="0 0 66 74">
+        <path d="M9 71Q30 54 35 23M19 62Q33 49 51 48M30 42Q24 30 14 24M35 23Q42 17 48 15"/>
+        <path d="M34 25Q31 7 61 2Q57 26 34 25ZM34 25Q44 13 57 6M41 18l1-6m5 1 6 1M28 38Q6 40 3 12Q28 14 28 38ZM28 38Q19 24 7 17M16 25l-1-6m5 10-7-1"/>
+        <path d="M36 51Q46 39 64 49Q50 67 36 51ZM36 51l23-1m-14 1 5 4m-1-5 4-4M35 28l8 6M25 49l-9-4"/>
+        <g fill="#e9b879" stroke="none"><circle cx="46" cy="35" r="6.8"/><circle cx="15" cy="45" r="5.8"/><circle cx="32" cy="63" r="6"/></g>
+        <path stroke="#342019" d="m48 31 1 3 2-1M11 44l3-1-1-2m20 25 1-2 2 1"/><path d="m23 59 5 1"/>
+      </svg>
+      <div><b>Karsa</b><small>Fulfillment</small></div>
+    </div>
+    <section class="snapshot" aria-labelledby="scope">
+      <h2 id="scope">Seluruh toko <span>Snapshot awal hari ini</span></h2>
+      <dl class="metrics">
+        <div><dt>Perlu diproses</dt><dd>12</dd></div>
+        <div><dt>Pembayaran perlu diperiksa</dt><dd>3</dd></div>
+        <div><dt>Penjualan hari ini</dt><dd>Rp1.840.000</dd></div>
+      </dl>
+    </section>
+  </div>
+</header>
+<main class="frame">
+  <div class="heading">
+    <h1>Pesanan terbaru</h1>
+    <button id="refresh" data-testid="refresh" aria-controls="ledger">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4v6h-6M4 20v-6h6M4.5 9a8 8 0 0 1 14-2l1.5 3M4 14l2 3a8 8 0 0 0 13.5-2"/></svg>Muat ulang
+    </button>
+  </div>
+  <div class="controls" role="search" aria-label="Filter pesanan terbaru">
+    <label class="field search" for="search">Cari pesanan
+      <span class="search-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="search" data-testid="search" type="search" placeholder="ID pesanan atau nama pelanggan" autocomplete="off" aria-controls="ledger" aria-describedby="hint">
+      </span>
+    </label>
+    <span class="sr" id="hint">Masukkan ID pesanan atau nama pelanggan.</span>
+    <label class="field pay-field" for="payment">Pembayaran
+      <select id="payment" data-testid="payment" aria-controls="ledger">
+        <option value="all">Semua pembayaran</option>
+        <option value="hold">Belum terkonfirmasi</option>
+        <option value="paid">Terbayar</option>
+        <option value="return">Dikembalikan</option>
+      </select>
+    </label>
+    <button class="quiet" id="clear" data-testid="clear" disabled>Hapus filter</button>
+    <p class="count" id="count" data-testid="count" role="status" aria-atomic="true"></p>
+  </div>
+  <div id="notice" class="notice" role="status" aria-atomic="true"></div>
+  <div class="ledger" id="ledger">
+    <div class="blank" id="load-error" hidden>
+      <h2>Daftar gagal dimuat</h2>
+      <p>Pencarian dan filter tetap berlaku saat Anda mencoba lagi.</p>
+      <button class="primary" id="retry" data-testid="retry">Coba lagi</button>
+    </div>
+    <div class="blank" id="loading" hidden><h2>Memuat daftar pesanan…</h2></div>
+    <div class="blank" id="empty" hidden>
+      <h2>Tidak ada pesanan yang cocok</h2>
+      <p>Periksa ID atau nama pelanggan, atau pilih status pembayaran lain.</p>
+      <button id="reset">Tampilkan semua sampel</button>
+    </div>
+    <table id="orders" role="table" hidden>
+      <caption class="sr">Sampel pesanan terbaru, dari waktu masuk terakhir</caption>
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader">ID <span aria-hidden="true">/</span> Waktu</th>
+        <th scope="col" role="columnheader">Pelanggan dan pesanan</th>
+        <th scope="col" role="columnheader" class="right">Total</th>
+        <th scope="col" role="columnheader">Pembayaran</th>
+        <th scope="col" role="columnheader">Pemenuhan</th>
+        <th scope="col" role="columnheader" class="right">Detail</th>
+      </tr></thead>
+      <tbody role="rowgroup" id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<dialog id="detail" data-testid="detail" aria-labelledby="title" aria-describedby="guidance">
+  <div class="panel-head">
+    <div><p>Detail pesanan</p><h2 id="title"></h2></div>
+    <button id="close" class="close" aria-label="Tutup detail pesanan" autofocus>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+    </button>
+  </div>
+  <div class="panel-body">
+    <div class="section-head"><h3 id="customer"></h3><time id="time"></time></div>
+    <dl class="facts">
+      <div class="pair"><dt>Pembayaran</dt><dd id="paid-state"></dd></div>
+      <div class="pair"><dt>Pemenuhan</dt><dd id="phase"></dd></div>
+    </dl>
+    <h3>Isi pesanan</h3>
+    <ul class="products" id="products"></ul>
+    <div class="pair total-line">Total <span id="total"></span></div>
+    <div id="guidance" class="note"></div>
+  </div>
+  <div class="panel-foot">
+    <div class="actions" id="options">
+      <button id="back">Kembali ke daftar</button>
+      <button class="primary" id="prepare" data-testid="prepare">Siapkan pesanan</button>
+    </div>
+    <section id="decision" aria-labelledby="question" hidden>
+      <h3 id="question">Mulai pengemasan KR-2048?</h3>
+      <p id="effect">Pembayaran Naya Putri sudah terkonfirmasi. Status pemenuhan akan berubah dari <strong>Perlu diproses</strong> menjadi <strong>Sedang dikemas</strong>. Pesanan belum dikirim.</p>
+      <div class="failure" role="alert" id="failure"></div>
+      <div class="sr" role="status" id="progress"></div>
+      <div class="actions">
+        <button id="cancel" data-testid="cancel" aria-describedby="question effect">Batal</button>
+        <button id="confirm" class="primary" data-testid="confirm" aria-describedby="effect failure">Mulai pengemasan</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const data = [
+  {id:'KR-2048', name:'Naya Putri', items:['2 × Flores Honey','1 × Filter 02'], total:'Rp248.000', pay:'paid', phase:'Perlu diproses', time:'08:42'},
+  {id:'KR-2047', name:'Bagas Rahman', items:['1 × Sumatra Gayo 250g'], total:'Rp119.000', pay:'hold', phase:'Ditahan', time:'08:35'},
+  {id:'KR-2046', name:'Sinta Lestari', items:['1 × Langganan Espresso Bulanan'], total:'Rp189.000', pay:'paid', phase:'Sedang dikemas', time:'08:18'},
+  {id:'KR-2045', name:'Dimas Ardi', items:['3 × Cold Brew Bottle'], total:'Rp276.000', pay:'paid', phase:'Siap dikirim', time:'07:56'},
+  {id:'KR-2044', name:'Rara Wijaya', items:['1 × Java Preanger 500g'], total:'Rp156.000', pay:'return', phase:'Refund ditinjau', time:'07:41'}
+];
+const search = byId('search'), payment = byId('payment'), detail = byId('detail');
+const prepare = byId('prepare'), decision = byId('decision'), confirmAction = byId('confirm');
+const failureMode = new URLSearchParams(location.search).get('fail');
+let listState = 'ready', selected = null, opener = null, saving = false, failAction = failureMode === 'action';
+
+function paymentLabel(pay) {
+  const label = payment.querySelector(`option[value="${pay}"]`).textContent;
+  return `<span class="status ${pay}"><svg aria-hidden="true"><use href="#${pay}"></use></svg>${label}</span>`;
+}
+
+// Pertahankan simpul tombol agar fokus dan posisi daftar tidak hilang saat status berubah.
+for (const order of data) {
+  const row = document.createElement('tr');
+  row.id = order.id;
+  row.setAttribute('role','row');
+  row.classList.toggle('review',order.pay === 'hold');
+  row.innerHTML = `
+    <th scope="row" role="rowheader">${order.id}<time>${order.time}</time></th>
+    <td role="cell" class="customer"><b>${order.name}</b><span class="items">${order.items.join(', ')}</span></td>
+    <td role="cell" class="amount">${order.total}</td>
+    <td role="cell" class="payment">${paymentLabel(order.pay)}</td>
+    <td role="cell" class="phase"><span class="mobile-label" aria-hidden="true">Pemenuhan: </span><span class="value">${order.phase}</span></td>
+    <td role="cell" class="inspect"><button data-testid="open-${order.id}" aria-haspopup="dialog" aria-label="Detail ${order.id}, ${order.name}">Detail <svg aria-hidden="true"><use href="#arrow"></use></svg></button></td>`;
+  row.querySelector('button').addEventListener('click', event => inspect(order,event.currentTarget));
+  byId('rows').append(row);
+}
+
+function filterRows() {
+  byId('clear').disabled = !search.value && payment.value === 'all';
+  if (listState !== 'ready') return;
+  const term = search.value.trim().toLowerCase();
+  let visible = 0;
+  for (const order of data) {
+    const matches = [order.id,order.name].some(text => text.toLowerCase().includes(term));
+    const show = matches && (payment.value === 'all' || order.pay === payment.value);
+    byId(order.id).hidden = !show;
+    if (show) visible++;
+  }
+  byId('count').textContent = `${visible} dari ${data.length} pesanan dalam sampel`;
+  byId('orders').hidden = visible === 0;
+  byId('empty').hidden = visible !== 0;
+}
+function clearFilters() {
+  search.value = '';
+  payment.value = 'all';
+  filterRows();
+  search.focus();
+}
+function load(fail = false) {
+  if (listState === 'loading' || detail.open) return;
+  listState = 'loading';
+  const returnToSearch = document.activeElement === byId('retry') || document.activeElement === byId('refresh');
+  if (returnToSearch) search.focus();
+  byId('refresh').disabled = true;
+  byId('ledger').setAttribute('aria-busy','true');
+  byId('count').textContent = 'Memuat daftar pesanan…';
+  for (const id of ['load-error','orders','empty']) byId(id).hidden = true;
+  byId('loading').hidden = false;
+  setTimeout(() => {
+    listState = fail ? 'error' : 'ready';
+    byId('refresh').disabled = false;
+    byId('loading').hidden = true;
+    byId('load-error').hidden = !fail;
+    if (fail) byId('count').textContent = 'Daftar gagal dimuat. Jumlah hasil belum diketahui.';
+    else filterRows();
+    byId('ledger').setAttribute('aria-busy','false');
+  },650);
+}
+function canPrepare(order) {
+  return order?.id === 'KR-2048' && order.pay === 'paid' && order.phase === 'Perlu diproses';
+}
+function guidance(order) {
+  if (order.pay === 'hold') return '<strong>Pesanan ditahan.</strong>Pembayaran belum terkonfirmasi. Jangan tagih ulang atau siapkan pengiriman sampai hasil pembayaran jelas.';
+  if (order.pay === 'return') return '<strong>Refund masih ditinjau.</strong>Status “Dikembalikan” belum berarti refund selesai. Jangan ajukan refund lagi.';
+  if (canPrepare(order)) return 'Pembayaran sudah diterima. Periksa isi pesanan sebelum mulai mengemas.';
+  if (order.phase === 'Siap dikirim') return 'Pesanan sudah siap dikirim. Pengiriman tidak dapat dilakukan dari daftar ini.';
+  return 'Pengemasan sudah dimulai. Pesanan ini tidak perlu disiapkan lagi.';
+}
+function inspect(order,button) {
+  if (detail.open || listState !== 'ready' || byId(order.id).hidden) return;
+  selected = order;
+  opener = button;
+  byId('notice').textContent = '';
+  byId('title').textContent = order.id;
+  byId('customer').textContent = order.name;
+  byId('time').textContent = order.time;
+  byId('paid-state').innerHTML = paymentLabel(order.pay);
+  byId('phase').textContent = order.phase;
+  byId('products').innerHTML = order.items.map(item => {
+    const [qty,product] = item.split(' × ');
+    return `<li><span>${qty} ×</span>${product}</li>`;
+  }).join('');
+  byId('total').textContent = order.total;
+  byId('guidance').className = 'note ' + order.pay;
+  byId('guidance').innerHTML = guidance(order);
+  prepare.hidden = !canPrepare(order);
+  byId('back').hidden = !prepare.hidden;
+  decision.hidden = true;
+  byId('options').hidden = false;
+  detail.showModal();
+  detail.scrollTop = 0;
+}
+function leave() {
+  if (saving || !detail.open) return;
+  detail.close();
+  selected = null;
+  opener.focus({preventScroll:true});
+  opener = null;
+}
+function confirmStep(show) {
+  if (saving || !canPrepare(selected)) return;
+  byId('failure').textContent = '';
+  confirmAction.textContent = 'Mulai pengemasan';
+  decision.hidden = !show;
+  byId('options').hidden = show;
+  (show ? byId('cancel') : prepare).focus();
+}
+function setBusy(value) {
+  saving = value;
+  for (const id of ['confirm','cancel','close']) byId(id).disabled = saving;
+  confirmAction.textContent = saving ? 'Menyimpan…' : 'Mulai pengemasan';
+  byId('progress').textContent = saving ? 'Menyimpan perubahan KR-2048…' : '';
+}
+function save() {
+  if (saving || decision.hidden || !canPrepare(selected) || !detail.open) return;
+  const order = selected;
+  byId('failure').textContent = '';
+  setBusy(true);
+  setTimeout(() => {
+    setBusy(false);
+    if (failAction) {
+      failAction = false;
+      byId('failure').textContent = 'Perubahan gagal disimpan. Status KR-2048 tetap “Perlu diproses”.';
+      confirmAction.textContent = 'Coba lagi';
+      confirmAction.focus();
+      return;
+    }
+    order.phase = 'Sedang dikemas';
+    byId(order.id).querySelector('.value').textContent = order.phase;
+    leave();
+    byId('notice').textContent = 'Status KR-2048 berhasil diubah menjadi “Sedang dikemas”.';
+  },650);
+}
+search.addEventListener('input',filterRows);
+payment.addEventListener('change',filterRows);
+for (const id of ['clear','reset']) byId(id).addEventListener('click',clearFilters);
+for (const id of ['refresh','retry']) byId(id).addEventListener('click',() => load());
+for (const id of ['close','back']) byId(id).addEventListener('click',leave);
+prepare.addEventListener('click',() => confirmStep(true));
+byId('cancel').addEventListener('click',() => confirmStep(false));
+confirmAction.addEventListener('click',save);
+detail.addEventListener('cancel', event => {
+  event.preventDefault();
+  if (!decision.hidden) confirmStep(false);
+  else leave();
+});
+if (failureMode === 'list') load(true);
+else filterRows();
+</script>
+</body>
+</html>

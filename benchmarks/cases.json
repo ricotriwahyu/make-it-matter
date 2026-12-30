@@ -1,0 +1,8 @@
+[
+  {"name":"poster","domain":"art-direction","grader":"human-plus-browser","prompt":"poster/prompt.md"},
+  {"name":"product","domain":"product-ui","grader":"browser-plus-accessibility-review","prompt":"product/prompt.md"},
+  {"name":"engineering","domain":"writing-code-performance-hud","grader":"deterministic-plus-human","prompt":"engineering/prompt.md"},
+  {"name":"banking","domain":"mobile-banking-dashboard","grader":"browser-plus-review","prompt":"banking/prompt.md"},
+  {"name":"editorial","domain":"article-and-documentation","grader":"text-plus-review","prompt":"editorial/prompt.md"},
+  {"name":"short-brief","domain":"short studio finance dashboard brief","grader":"browser-plus-review","prompt":"short-brief/prompt.md"}
+]

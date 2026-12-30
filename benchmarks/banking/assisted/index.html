@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transfer keluar · Arus</title>
+<style>
+  :root { --ink:#20213c; --quiet:#62667c; --rule:#e4e5ef; --blue:#4945cd; --gold:#865005; }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body { margin:0; background:#f6f7fc; color:var(--ink); font:1rem/1.5 system-ui,sans-serif }
+  button,input { font:inherit; cursor:pointer; color:inherit; accent-color:var(--blue) }
+  button { border:0; background:none; padding:0 }
+  :focus-visible { outline:3px solid #3530bb; outline-offset:3px }
+  svg { display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+  h1,h2,p,ul { margin:0 }
+  header { background:white; border-bottom:1px solid var(--rule) }
+  .bar,main { width:min(960px,92%); margin:auto }
+  .bar,.brand,.operator,.toolbar,.filter,.tag,.dialog-head { display:flex; align-items:center; gap:10px }
+  .bar,.toolbar,.dialog-head { justify-content:space-between }
+  .bar { min-height:76px }
+  .brand { font-size:1.6rem; letter-spacing:-.055em; font-weight:800 }
+  .brand svg { color:white; background:var(--blue); border-radius:12px; padding:6px; stroke-width:2.6 }
+  .operator { color:var(--quiet); font-size:.875rem; font-weight:550 }
+  .intro { position:relative; overflow:hidden; padding:clamp(34px,5vw,72px) 0 36px }
+  .intro p { color:var(--blue); font-size:.8rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase }
+  h1 { font-size:clamp(1.95rem,4.2vw,3rem); letter-spacing:-.055em; line-height:1.15; margin-top:8px }
+  .current { position:absolute; width:36%; right:0; top:50%; transform:translateY(-40%); color:var(--blue) }
+  section { background:white; border:1px solid var(--rule); border-radius:22px; box-shadow:0 12px 36px #25245d08; margin-bottom:40px; overflow:hidden }
+  .toolbar { padding:18px 28px; flex-wrap:wrap }
+  .toolbar h2 { font-size:1.12rem; letter-spacing:-.025em }
+  #count { color:var(--quiet); font-size:.875rem; font-weight:500; margin-left:6px }
+  .filter { min-height:44px; font-size:.875rem; cursor:pointer; font-weight:550 }
+  .filter input { width:19px; height:19px; margin:0; flex:none }
+  .filter:has(:checked) { color:var(--blue) }
+  .columns,.row { display:grid; grid-template-columns:minmax(0,1fr) 31% 21% 20px; gap:16px; padding:0 28px; align-items:center }
+  .columns { padding-block:12px; background:#f9f9fd; color:var(--quiet); font-size:.8125rem; font-weight:600; border-top:1px solid var(--rule) }
+  .columns span:last-child,.amount { text-align:right }
+  ul { list-style:none; padding:0 }
+  li { border-top:1px solid var(--rule) }
+  .row { width:100%; text-align:left; padding-block:25px; overflow-wrap:anywhere }
+  .row:focus-visible { outline-offset:-4px }
+  .row:hover { background:#f7f7ff }
+  #tr61 { background:#fffbf1; box-shadow:inset 4px 0 #e9a027 }
+  #tr61:hover { background:#fff5dc }
+  .recipient { display:grid; grid-template-columns:46px 1fr; align-items:center; column-gap:14px; font-weight:660 }
+  .avatar { grid-row:span 2; display:grid; place-items:center; width:46px; height:46px; border-radius:15px; font-size:.94rem; background:#e7e7ff; color:#49459d }
+  #tr61 .avatar { background:#ffe7b8; color:var(--gold) }
+  #tr59 .avatar { background:#dff1f6; color:#316577 }
+  .id { font-size:.82rem; color:var(--quiet); font-weight:500; letter-spacing:.025em }
+  .amount { font-size:1.07rem; font-weight:680; font-variant-numeric:tabular-nums; letter-spacing:-.025em }
+  .tag { width:fit-content; gap:6px; border-radius:10px; padding:5px 10px; font-size:.8125rem; font-weight:650 }
+  .waiting { color:var(--gold); background:#ffedc7 }
+  .sent { color:#14664f; background:#e1f6ed }
+  .failed { color:#a33543; background:#ffeaed }
+  .arrow { color:var(--quiet) }
+  dialog { color:inherit; width:min(440px,92%); border:0; padding:26px; border-radius:22px; box-shadow:0 20px 90px #13112c38 }
+  dialog::backdrop { background:#17193880 }
+  .dialog-head { border-bottom:1px solid var(--rule); padding-bottom:14px; margin-bottom:20px }
+  .dialog-head h2 { font-size:1.125rem }
+  .close { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#f3f4fa }
+  .close:hover { background:#e7e7ff }
+  #sum { font-size:2rem; font-weight:720; letter-spacing:-.04em; margin-bottom:12px }
+  #explain { margin:18px 0 12px; font-size:.95rem }
+  #check { width:100%; background:var(--blue); color:white; font-weight:650; border-radius:12px; padding:13px }
+  #check:hover { background:#3733af }
+  #check:disabled { cursor:wait; background:#62609a }
+  #message { margin-top:14px; min-height:4.5em; font-size:.875rem; color:var(--quiet) }
+  #message.error { color:#a33543 }
+  @media(max-width:48rem) {
+    .bar { min-height:66px }
+    .operator { font-size:.8rem; gap:6px }
+    .intro { padding-block:34px 26px }
+    .current,.columns { display:none }
+    .toolbar { padding:18px 18px 10px; display:block }
+    .filter { margin-top:4px; width:fit-content }
+    .row { grid-template-columns:1fr auto 14px; gap:9px 7px; padding:20px 16px }
+    .recipient { grid-template-columns:38px 1fr; font-size:.94rem; column-gap:10px }
+    .avatar { width:38px; height:38px; border-radius:12px }
+    .amount { grid-column:2; grid-row:1; align-self:start; font-size:.94rem }
+    .arrow { grid-column:3; grid-row:1 / 3; width:16px }
+    .row .tag { grid-row:2; grid-column:1 / 3; margin-left:48px; font-size:.77rem; padding:4px 8px }
+    dialog { padding:20px }
+  }
+  @media(max-width:22rem) {
+    .row { grid-template-columns:1fr 16px }
+    .amount { grid-column:1; grid-row:2; text-align:left; margin-left:48px }
+    .row .tag { grid-row:3; grid-column:1; margin-left:0 }
+    .arrow { grid-column:2; grid-row:1 / 4 }
+  }
+</style>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<header><div class="bar">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13h4C14 13 12 5 19 5h4M3 20h4c7 0 5-8 12-8h4"/></svg>Arus
+  </div>
+  <div class="operator">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 6.5M17 14a6 6 0 0 1 5 6"/></svg>Keuangan tim
+  </div>
+</div></header>
+<main>
+  <div class="intro">
+    <p>Aktivitas tim</p><h1>Transfer keluar</h1>
+    <svg class="current" viewBox="0 0 350 116" aria-hidden="true">
+      <defs><path id="wave" d="M5 76h47C150 76 119 8 216 8h112"/></defs>
+      <g stroke="#cdcdf7" stroke-width="2.5"><use href="#wave"/><use href="#wave" y="8"/><use href="#wave" y="24"/><use href="#wave" y="32"/></g>
+      <use href="#wave" y="16" stroke-width="3"/><path d="m323 18 7 6-7 6" stroke-width="3"/>
+      <circle cx="70" cy="91" r="7" fill="#ffbd49" stroke="#f6f7fc" stroke-width="3"/>
+    </svg>
+  </div>
+  <section aria-labelledby="list-title">
+    <div class="toolbar">
+      <h2 id="list-title">Riwayat transfer <span id="count" role="status">3 transfer</span></h2>
+      <label class="filter"><input type="checkbox" id="pending" aria-controls="list">Hanya yang menunggu konfirmasi</label>
+    </div>
+    <div class="columns" aria-hidden="true"><span>Penerima / ID</span><span>Status</span><span>Nominal</span></div>
+    <ul id="list">
+      <li><button class="row" id="tr61" aria-haspopup="dialog">
+        <span class="recipient">
+          <span class="avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 8l2-5h16l2 5a2.5 3 0 0 1-5 0 2.5 3 0 0 1-5 0 2.5 3 0 0 1-5 0 2.5 3 0 0 1-5 0ZM8 21v-6h5v6"/></svg></span>
+          <span class="name">Toko Kertas</span><span class="id">TR-61</span>
+        </span>
+        <span class="tag waiting"><svg width="16" height="16" aria-hidden="true"><use href="#clock"/></svg>Menunggu konfirmasi</span>
+        <span class="amount">Rp350.000</span>
+        <svg class="arrow" width="20" height="20" aria-hidden="true"><use href="#chevron"/></svg>
+      </button></li>
+      <li><button class="row" id="tr60" aria-haspopup="dialog">
+        <span class="recipient"><span class="avatar" aria-hidden="true">R</span><span class="name">Rani</span><span class="id">TR-60</span></span>
+        <span class="tag sent"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></svg>Terkirim</span>
+        <span class="amount">Rp100.000</span>
+        <svg class="arrow" width="20" height="20" aria-hidden="true"><use href="#chevron"/></svg>
+      </button></li>
+      <li><button class="row" id="tr59" aria-haspopup="dialog">
+        <span class="recipient"><span class="avatar" aria-hidden="true">B</span><span class="name">Bayu</span><span class="id">TR-59</span></span>
+        <span class="tag failed"><svg width="16" height="16" aria-hidden="true"><use href="#cross"/></svg>Gagal</span>
+        <span class="amount">Rp75.000</span>
+        <svg class="arrow" width="20" height="20" aria-hidden="true"><use href="#chevron"/></svg>
+      </button></li>
+    </ul>
+  </section>
+</main>
+<dialog aria-labelledby="title" aria-describedby="details">
+  <div class="dialog-head">
+    <h2 id="title"></h2>
+    <button class="close" autofocus aria-label="Tutup detail"><svg width="20" height="20" aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
+  <div id="details"><p id="recipient"></p><p id="sum"></p><div id="state"></div><p id="explain"></p></div>
+  <div id="simulation">
+    <button id="check" aria-describedby="message">Cek status</button>
+    <p id="message" role="status" aria-live="polite" aria-atomic="true">Simulasi cek status ini tidak mengirim ulang transfer atau memotong saldo.</p>
+  </div>
+</dialog>
+<script>
+  const find = selector => document.querySelector(selector);
+  const filter = find('#pending');
+  const rows = [...document.querySelectorAll('.row')];
+  const dialog = find('dialog');
+  const check = find('#check');
+  const message = find('#message');
+  let opener, timer, offline = true, feedback = message.textContent;
+
+  function applyFilter() {
+    for (const row of rows) row.parentElement.hidden = filter.checked && row.id !== 'tr61';
+    find('#count').textContent = filter.checked ? '1 dari 3 transfer' : '3 transfer';
+  }
+  filter.addEventListener('change', applyFilter);
+  applyFilter();
+
+  for (const row of rows) row.addEventListener('click', () => {
+    opener = row;
+    const pending = row.id === 'tr61';
+    find('#title').textContent = 'Detail transfer ' + row.querySelector('.id').textContent;
+    find('#recipient').textContent = 'Ke ' + row.querySelector('.name').textContent;
+    find('#sum').textContent = row.querySelector('.amount').textContent;
+    find('#state').replaceChildren(row.querySelector('.tag').cloneNode(true));
+    find('#explain').textContent = pending
+      ? 'Belum ada kepastian apakah dana sudah sampai ke Toko Kertas. Jangan kirim ulang sebelum ada konfirmasi.'
+      : row.id === 'tr60' ? 'Pengiriman dana sudah dikonfirmasi.' : 'Transfer ke Bayu gagal.';
+    find('#simulation').hidden = !pending;
+    dialog.showModal();
+  });
+  find('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    clearTimeout(timer);
+    message.textContent = feedback;
+    check.disabled = false;
+    opener.focus();
+  });
+
+  check.addEventListener('click', () => {
+    if (check.disabled) return;
+    check.disabled = true;
+    message.className = '';
+    message.textContent = 'Memeriksa status TR-61…';
+    timer = setTimeout(() => {
+      message.className = offline ? 'error' : '';
+      feedback = offline
+        ? 'Koneksi terputus (offline). Status belum bisa diperiksa. Coba lagi saat terhubung.'
+        : 'Status berhasil diperiksa. TR-61 masih menunggu konfirmasi. Saldo tidak dipotong untuk pengecekan ini.';
+      message.textContent = feedback;
+      check.textContent = offline ? 'Coba lagi' : 'Cek status lagi';
+      offline = false;
+      check.disabled = false;
+      if (dialog.open && document.activeElement === document.body) check.focus();
+    }, 400);
+  });
+</script>
+</body>
+</html>

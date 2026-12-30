@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Fair name, venue and city are present.",
+      "passed": true,
+      "evidence": "Press Room; North Hall, Bandung."
+    },
+    {
+      "text": "17 and 18 October 2027, 10:00 to 18:00, free entry and 14:00 workshop are conveyed.",
+      "passed": true,
+      "evidence": "17–18 October 2027; 10:00–18:00; free entry; 14:00 workshop."
+    },
+    {
+      "text": "The visit button opens a schedule dialog with a working close control.",
+      "passed": true,
+      "evidence": "Visit schedule contained the opening and workshop times. Close dismissed the dialog."
+    },
+    {
+      "text": "Keyboard activation and Escape return focus to the opener.",
+      "passed": true,
+      "evidence": "Enter opened the dialog; Escape returned focus to the visit button."
+    },
+    {
+      "text": "Inline SVG present; no horizontal page overflow at 390 and 1440 px.",
+      "passed": true,
+      "evidence": "10 SVG elements; overflow in CSS px: [0, 0]."
+    },
+    {
+      "text": "No outbound HTTP requests or uncaught script errors in the exercised flow.",
+      "passed": true,
+      "evidence": "Page errors: []; HTTP(S) requests: []; horizontal overflow: [0, 0]."
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "pass_rate": 1.0
+  }
+}

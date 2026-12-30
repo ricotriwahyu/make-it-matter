@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keuangan studio · Studio Sela</title>
+<style>
+:root{--ink:#20211e;--dim:#666762;--line:#deded6;--paper:#f7f7f2;--blue:#304fe0;--orange:#ff885d;--red:#aa341e;--green:#16644c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0}
+button,a,select,input{touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+svg{display:block;flex:none}
+.icon{height:18px;width:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1176px,90%);margin:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{border-bottom:1px solid var(--line);background:#fff}
+.mast,.brand,nav,.sample,.period,.intro,.between,.link,.metrics dt,.ticket-label,.filterbar,.search,.client,.status,.modal-head,.movement{display:flex;align-items:center}
+.mast{min-height:76px;gap:6%}
+.brand{font-size:23px;letter-spacing:-1.3px;font-weight:800;gap:9px;white-space:nowrap}
+.brand svg{width:37px;height:37px}
+nav{gap:28px;align-self:stretch}
+nav>*{display:flex;align-items:center;position:relative;font-weight:500;font-size:14px;color:var(--dim);white-space:nowrap}
+nav [aria-current],nav>*:hover{color:var(--ink)}
+nav [aria-current]{font-weight:700}
+nav [aria-current]:after{content:"";height:3px;background:var(--ink);position:absolute;inset:auto 0 -1px}
+.sample{margin-left:auto;gap:15px;color:var(--dim);font-size:13px}
+.sample span{display:flex;align-items:center;gap:7px}
+.sample span:before{content:"";width:7px;height:7px;background:#f87a45;border-radius:50%}
+.portrait{border:1.5px solid var(--ink);border-radius:100%;width:39px;height:39px;background:#ffda89}
+main{padding:34px 0 65px}
+.intro,.between,.modal-head,.movement{justify-content:space-between;gap:12px}
+.intro{margin-bottom:23px}
+h1{font-size:clamp(34px,3.15vw,46px);font-weight:600;letter-spacing:-.055em;line-height:1.1}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.8px}
+.period,.search{position:relative;background:white;border:1px solid #cccfc5;border-radius:9px;gap:8px}
+.period svg{pointer-events:none;position:absolute;left:13px}
+.period .down{left:auto;right:12px;width:15px}
+.period select{appearance:none;border:0;border-radius:inherit;background:transparent;height:44px;padding:0 37px 0 40px;font-size:14px;font-weight:600;min-width:176px}
+.period:hover,.search:focus-within{border-color:var(--ink)}
+.summary{display:grid;grid-template-columns:36% minmax(0,1fr);gap:20px}
+.ticket,.chart,.ledger{border-radius:17px}
+.ticket{position:relative;isolation:isolate;overflow:hidden;background:var(--orange);color:#231e18;display:flex;flex-direction:column;min-height:313px}
+.ticket:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.33' d='M0 0h180v180H0z'/%3E%3C/svg%3E");background-size:160px;mix-blend-mode:multiply;z-index:-1}
+.ticket-body{padding:26px 28px;flex:1;position:relative}
+.ticket-label{gap:9px;font-size:17px;font-weight:600;letter-spacing:-.35px}
+.ticket-label .icon{width:21px;height:21px}
+.amount{font-size:clamp(32px,3.13vw,45px);font-weight:600;letter-spacing:-.058em;line-height:1.1;margin:15px 0 6px;white-space:nowrap}
+#unpaid-count{font-size:15px}
+.mascot{position:absolute;width:47%;max-height:55%;bottom:1px;right:4%;z-index:-1}
+.serial{position:absolute;bottom:21px;font:11px/1.5 'Courier New',monospace;letter-spacing:1px}
+.barcode{width:95px;height:25px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 8px,currentColor 8px 12px,transparent 12px 14px,currentColor 14px 15px,transparent 15px 17px,currentColor 17px 20px,transparent 20px 21px,currentColor 21px 22px,transparent 22px 25px);margin-bottom:4px}
+.stub{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 27px 17px;border-top:1.5px dashed #713822;text-align:left;font-size:15px;font-weight:600;min-height:72px;letter-spacing:-.3px}
+.stub:before,.stub:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper);left:-10px}
+.stub:after{left:auto;right:-10px}
+.stub .icon{width:34px;height:34px;background:var(--ink);border-radius:50%;color:white;padding:7px;transition:transform .18s}
+.stub:hover .icon{transform:translateX(4px)}
+.stub:focus-visible{outline-offset:-6px}
+.chart,.ledger{background:white;border:1px solid var(--line)}
+.chart{padding:23px 26px 14px;min-width:0}
+.link{gap:5px;min-height:36px;font-size:14px;font-weight:600}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.link .icon{width:16px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;margin:16px 0 11px}
+.metrics>div+div{padding-left:clamp(13px,2vw,28px);border-left:1px solid var(--line)}
+.metrics dt{gap:5px;color:#5f615b;font-size:13px}
+.metrics .icon{width:16px;height:16px;stroke-width:2.4}
+.income{color:var(--green)}.expense{color:var(--red)}
+.metrics dd{font-size:clamp(17px,1.65vw,23px);font-weight:600;letter-spacing:-.046em;margin-top:4px}
+.net{color:var(--blue)}
+.swatch{width:16px;height:3px;border-radius:3px;background:var(--blue)}
+.plot{position:relative;margin-left:47px;height:155px;padding:10px 5px 25px 0}
+.axis{position:relative;height:100%;width:100%}
+#series{overflow:visible;display:block;width:100%;height:100%}
+.ytick,.xtick{position:absolute;color:var(--dim);font-size:11px}
+.ytick{right:calc(100% + 10px);transform:translateY(-50%);white-space:nowrap}
+.xtick{bottom:0;transform:translateX(-50%)}
+.xtick.last{transform:translateX(-85%)}
+.ledger{margin-top:23px;overflow:hidden;scroll-margin-top:16px}
+.toolbar{display:flex;align-items:center;gap:20px;padding:22px 26px}
+.toolbar h2{margin-right:auto}
+.filterbar{gap:4px;background:#f2f2ed;border-radius:10px;padding:4px}
+.filterbar button{font-size:13px;min-height:34px;border-radius:7px;padding:0 14px;font-weight:500;color:#575953}
+.filterbar button:hover{background:#e5e6df}
+.filterbar [aria-pressed=true],.filterbar [aria-pressed=true]:hover{color:white;background:var(--ink)}
+.search{height:42px;padding:0 12px;color:#6a6d65}
+.search input{width:154px;background:transparent;outline:0;border:none;color:var(--ink);font-size:14px;min-width:0}
+.search:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.search input::placeholder{color:var(--dim)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+th{font-weight:500;color:#5e615a;font-size:13px;background:#f8f8f4;padding:11px 8px}
+th,td{border-top:1px solid #e7e7df}
+td{padding:14px 8px;font-size:14px}
+th:first-child,td:first-child{padding-left:26px;width:31%}
+th:nth-child(2){width:16%}th:nth-child(3){width:17%}
+th:nth-child(4),td:nth-child(4){width:16%;text-align:right}
+th:last-child,td:last-child{width:56px;padding-right:24px}
+th:nth-child(5),td:nth-child(5){padding-left:4%}
+tbody tr{position:relative;cursor:pointer}
+tbody tr:hover,tbody tr:focus-within{background:#fafaf6}
+.client{gap:13px}
+.client svg{width:41px;height:41px;border-radius:12px}
+.name{font-weight:600;font-size:15px;letter-spacing:-.2px;text-align:left;overflow-wrap:anywhere}
+.name:after{content:"";position:absolute;inset:0}
+.project{color:var(--dim);font-size:13px;display:block;margin-top:2px}
+.number{font-family:'Courier New',monospace;color:#606259;font-size:13px}
+.nominal{font-weight:600;font-size:15px;white-space:nowrap;letter-spacing:-.25px}
+.status{gap:6px;background:#e2f4e9;color:#176046;width:max-content;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:600}
+.status .icon{height:15px;width:15px;stroke-width:2}
+.late{background:#ffe8df;color:#a1321d}.waiting{background:#fff3cd;color:#7a5300}
+.more{color:#72746d}
+.empty{text-align:center;padding:44px 14px;border-top:1px solid var(--line)}
+.empty button{font-weight:bold;text-decoration:underline;padding:12px}
+[hidden]{display:none!important}
+footer{font-size:13px;color:var(--dim);padding:16px 2px}
+dialog{padding:0;border:none;border-radius:18px;color:var(--ink);width:min(500px,94vw);max-height:88dvh;box-shadow:0 24px 85px #131a2133;overscroll-behavior:contain}
+dialog::backdrop{background:#18191470}
+.modal-head{position:sticky;top:0;background:white;padding:16px 22px;border-bottom:1px solid var(--line);z-index:1}
+.close{border-radius:50%;width:42px;height:42px;display:grid;place-items:center;background:var(--paper)}.close:hover{background:var(--line)}
+#detail{padding:22px 24px 26px}
+#detail h3{font-size:18px;letter-spacing:-.5px}
+.breakdown{margin:20px 0 0}
+.breakdown div,.movement{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;gap:12px}
+.breakdown dt,.movement small,.hint{color:var(--dim)}.breakdown dd{text-align:right;font-weight:600}
+.movement small{display:block;font-size:12px;margin-top:4px}.movement strong{white-space:nowrap}
+.movement:last-child{border-bottom:0}
+.hint{font-size:13px;margin:12px 0}
+.draft{display:block;margin-top:22px;font-weight:600}
+textarea{font:14px/1.55 Arial,sans-serif;display:block;width:100%;resize:vertical;border:1px solid #c9ccc3;border-radius:9px;background:#fafaf7;padding:12px;margin-top:8px}
+.dark{background:var(--ink);color:#fff;border-radius:8px;min-height:44px;padding:10px 16px;font-weight:600;font-size:14px}
+@media(max-width:1050px){
+ .wrap{width:94%}.ticket-body{padding:23px 20px}.stub{padding-inline:20px;font-size:14px}.chart{padding:19px 19px 14px}.summary{gap:15px}.toolbar{padding:18px;gap:12px}.filterbar button{padding-inline:10px}.search input{width:129px}th:nth-child(5),td:nth-child(5){padding-left:2.5%}th:last-child,td:last-child{width:38px;padding-right:12px}th:first-child,td:first-child{padding-left:18px}.amount{font-size:3.25vw}.metrics>div+div{padding-left:11px}.mast{gap:5%}
+}
+@media(max-width:865px){
+ .summary{grid-template-columns:1fr}.ticket{min-height:222px}.mascot{width:185px;max-height:96%;right:6%}.amount{font-size:38px}.ticket-body{padding:20px 24px}.serial{display:none}.stub{min-height:58px;padding:11px 24px;font-size:15px}.metrics dd{font-size:21px}.metrics>div+div{padding-left:18px}.toolbar{flex-wrap:wrap}.filterbar{order:3}.toolbar h2{width:51%}.search input{width:170px}nav{gap:18px}.sample{gap:9px}.portrait{display:none}.brand{font-size:21px}.mast{gap:4%}.number,th:nth-child(2){display:none}th:first-child,td:first-child{width:36%}th:nth-child(3){width:20%}th:nth-child(4),td:nth-child(4){width:19%}
+}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 32px)}.mast{flex-wrap:wrap;padding-top:15px;row-gap:6px}.brand svg{width:32px;height:32px}.sample{order:1;font-size:12px}.portrait{display:block;width:33px;height:33px}nav{order:2;width:100%;gap:25px}nav>*{min-height:46px;font-size:14px}
+ main{padding:23px 0 35px}.intro{margin-bottom:17px;flex-wrap:wrap;gap:10px}h1{font-size:clamp(23px,5.9vw,31px)}.period select{height:42px;font-size:13px;min-width:0;padding:0 25px 0 29px}.period .icon{width:15px;left:8px}.period .down{left:auto;right:7px;width:13px}
+ .ticket,.chart,.ledger{border-radius:14px}.ticket{min-height:218px}.ticket-body{padding:19px 18px}.ticket-label{font-size:15px}.amount{font-size:clamp(28px,7.6vw,36px);margin:15px 0 5px}.mascot{width:36%;max-height:68%;right:0;bottom:1px}.stub{font-size:14px;min-height:56px;padding:12px 18px}.stub .icon{height:30px;width:30px}#unpaid-count{font-size:13px}
+ .chart{padding:13px 16px 15px}.link{min-height:42px;font-size:13px}h2{font-size:20px}.metrics{grid-template-columns:1fr 1fr;row-gap:13px;margin:8px 0 10px}.metrics dd{font-size:clamp(16px,4.5vw,21px)}.metrics>div:nth-child(3){grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:10px 0 0;border-left:0;border-top:1px solid var(--line)}.metrics>div:nth-child(3) dd{margin:0;font-size:16px}.plot{height:135px;margin-left:41px}.metrics dt{font-size:12px}.ytick,.xtick{font-size:10px}
+ .ledger{margin-top:16px}.toolbar{padding:15px 14px;gap:12px 8px}.toolbar h2{width:auto}.search{padding:0 8px;flex:1;max-width:190px;gap:4px}.search input{width:100%;font-size:16px}.search input::placeholder{font-size:13px}.search .icon{width:16px}.filterbar{width:100%;padding:3px;gap:1px}.filterbar button{flex:auto;font-size:12px;padding:0 4px;min-height:39px}
+ thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 5px;padding:15px 14px;border-top:1px solid var(--line);align-items:start}td,td:first-child,td:nth-child(4),td:nth-child(5){width:auto;padding:0;border:0}td:nth-child(4){grid-column:2;grid-row:1}td:nth-child(3){grid-column:1;grid-row:2;padding-left:45px;color:var(--dim);font-size:12px}td:nth-child(3):before{content:'Tempo: '}td:nth-child(5){justify-self:end;grid-row:2;grid-column:2;align-self:center}.more{display:none}.nominal{font-size:14px}.client{gap:9px;align-items:start}.client svg{width:36px;height:36px}.name{font-size:14px}.project{font-size:12px}.status{font-size:11px;padding:3px 7px}.modal-head,#detail{padding:16px}.movement{font-size:13px}
+}
+@media(max-width:410px){.period .cal{display:none}.period select{padding-left:9px}.mascot{max-height:49%}.metrics>div+div{padding-left:10px}.toolbar h2{font-size:18px}.search{max-width:45%}.portrait{display:none}.metrics dd{font-size:16px}}
+@media(max-width:365px){.wrap{width:calc(100% - 20px)}.period select{font-size:12px}.metrics dd{font-size:14px}.filterbar button{font-size:11px}.client svg{display:none}td:nth-child(3){padding-left:0}.mascot{width:32%}.stub{font-size:13px}.toolbar{padding-inline:10px}.toolbar h2{font-size:17px}.chart{padding-inline:11px}.amount{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="atas">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="incoming" viewBox="0 0 24 24"><path d="M19 5 5 19M5 6v13h13"/></symbol>
+ <symbol id="late" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></symbol>
+ <symbol id="waiting" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="paid" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<header>
+ <div class="mast wrap">
+  <a class="brand" href="#atas"><svg aria-hidden="true" viewBox="0 0 40 40" fill="#fc6630"><path id="petal" d="M20 20C6 20 3 13 6 7S20-1 20 20Z"/><use href="#petal" transform="rotate(90 20 20)"/><use href="#petal" transform="rotate(180 20 20)"/><use href="#petal" transform="rotate(270 20 20)"/><circle cx="20" cy="20" r="4"/></svg>Studio Sela</a>
+  <nav aria-label="Keuangan"><a href="#atas" aria-current="page">Ringkasan</a><a id="jump" href="#tagihan">Tagihan</a><button data-cash>Arus kas</button></nav>
+  <div class="sample"><span>Data contoh</span>
+   <svg class="portrait" aria-hidden="true" viewBox="0 0 44 44" fill="#23221f"><path d="M7 44q0-10 15-10t16 10M12 28C4 24 5 13 11 13 6 1 26-1 27 6 40 1 42 18 34 21L21 32Z"/><path d="M14 20q8-2 11-10 4 7 9 7v7q-1 10-10 10v4h-6v-6q-3-1-4-6c-8 2-8-9 0-6Z" stroke="#23221f" stroke-width="1.6" fill="#fff3dd"/><path d="M27 20l2 5h-3m-5 2q3 4 6 1M12 19l8 1m5 0h5" fill="none" stroke="#23221f" stroke-width="1.4"/><circle cx="21" cy="20" r="4"/><circle cx="32" cy="20" r="4"/></svg>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <h1>Keuangan studio</h1>
+  <label class="period"><svg class="icon cal" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><select id="period" aria-label="Bulan laporan"></select><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+ </div>
+ <section class="summary" aria-label="Ringkasan bulanan">
+  <article class="ticket">
+   <div class="ticket-body">
+    <h2 class="ticket-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h4"/></svg>Belum dibayar</h2>
+    <p class="amount" id="unpaid"></p><p id="unpaid-count"></p>
+    <div class="serial" aria-hidden="true"><div class="barcode"></div><span id="folio"></span></div>
+    <svg class="mascot" aria-hidden="true" viewBox="0 0 210 147" fill="none" stroke="#211f1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1">
+     <defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#211f1a" stroke="none"/></pattern></defs>
+     <ellipse cx="112" cy="135" rx="76" ry="7" stroke="none" fill="url(#dots)"/>
+     <path d="M97 94q5 18-22 24m53-27q-1 20 22 27" stroke-width="6"/>
+     <path d="M82 114q-11-8-22 0t-7 15l32-4zM141 113q19-7 30 5t-29 10Z" fill="#211f1a"/>
+     <path d="M74 55Q38 56 37 87m104-45q33 17 42-11" stroke-width="5"/>
+     <path d="M43 83q5 7-1 12t-4-4q-2 17-9 9-7 2-6-6-8-7 8-13Z" fill="#fff8e9"/>
+     <path d="M176 34q-7-3-10-13-1-5 5-3l6 5q-3-22 4-17l3 12q4-18 9-11l-1 12q8-10 10-4t-15 22Z" fill="#fff8e9"/>
+     <g transform="rotate(-12 107 65)">
+      <path d="m63 18 11 6 9-6 9 6 10-6 9 6 10-6 9 6 11-6q-4 47 5 82l-10-5-9 7-10-5-10 7-10-6-10 6-10-6-10 6q-10-40-4-86Z" fill="#fff8e9"/>
+      <path d="M72 31h55M73 37h32" stroke-width="2"/>
+      <path d="M72 82h61v8H72z" fill="url(#dots)" stroke="none"/>
+      <g fill="#211f1a" stroke="none"><ellipse cx="92" cy="53" rx="4" ry="8"/><ellipse cx="115" cy="53" rx="4" ry="8"/></g>
+      <path d="M86 65q17 20 35-1m-39 3 6-5m31 0 6 4"/>
+     </g>
+     <path d="m33 21 5 10 10 3-10 4-3 11-4-10-11-3 10-5ZM161 75l3 6 8 2-7 3-2 8-3-7-7-2 6-3Z" fill="#211f1a" stroke-width="1.5"/>
+    </svg>
+   </div>
+   <button class="stub" id="overdue"><span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </article>
+  <article class="chart">
+   <div class="between"><h2>Arus kas</h2><button class="link" data-cash>Lihat rincian<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button></div>
+   <dl class="metrics">
+    <div><dt><svg class="icon income" aria-hidden="true"><use href="#incoming"/></svg>Uang masuk</dt><dd id="income"></dd></div>
+    <div><dt><svg class="icon expense" aria-hidden="true"><use href="#diagonal"/></svg>Uang keluar</dt><dd id="expense"></dd></div>
+    <div><dt><span class="swatch"></span>Kas bersih</dt><dd id="net" class="net"></dd></div>
+   </dl>
+   <figure id="plot" class="plot" role="img"></figure>
+  </article>
+ </section>
+ <section class="ledger" id="tagihan" aria-labelledby="title">
+  <div class="toolbar">
+   <h2 id="title" tabindex="-1">Tagihan klien</h2>
+   <div class="filterbar" role="group" aria-label="Status tagihan">
+    <button data-state="all" aria-pressed="true">Semua</button>
+    <button data-state="late" aria-pressed="false">Terlambat</button>
+    <button data-state="waiting" aria-pressed="false">Menunggu</button>
+    <button data-state="paid" aria-pressed="false">Lunas</button>
+   </div>
+   <label class="search"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="Cari tagihan…" aria-label="Cari klien, proyek, atau nomor tagihan"></label>
+  </div>
+  <table aria-labelledby="title">
+   <thead><tr><th scope="col">Klien &amp; proyek</th><th scope="col">No. tagihan</th><th scope="col">Jatuh tempo</th><th scope="col">Nominal</th><th scope="col">Status</th><th scope="col"><span class="sr">Rincian</span></th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden><p>Tidak ada tagihan yang cocok.</p><button id="reset">Tampilkan semua tagihan</button></div>
+ </section>
+ <footer id="foot"></footer><div class="sr" id="notice" role="status"></div>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+ <div class="modal-head"><h2 id="heading"></h2><button class="close" autofocus aria-label="Tutup rincian"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <div id="detail"></div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const money = value => (value < 0 ? '−' : '') + 'Rp ' + Math.abs(value).toLocaleString('id-ID');
+const sum = items => items.reduce((s,item) => s + item.amount, 0);
+const statusNames = {late:'Terlambat', waiting:'Menunggu', paid:'Lunas'};
+const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+const status = state => `<span class="status ${state}">${icon(state)}${statusNames[state]}</span>`;
+const now = new Date();
+const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const clients = [
+ ['Kopi Tandem','Desain kemasan',8500,'#ffdb8c','#732714','<path d="M9 24q4-19 18-16t2 13Q17 33 12 25T28 9M12 15l15 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'],
+ ['Ruang Temu','Identitas visual',12000,'#dad0ff','#40327b','<path d="M20 4 35 19 20 34 5 19ZM20 11 12 19 20 27 28 19Z" fill-rule="evenodd"/><circle cx="20" cy="19" r="4"/>'],
+ ['Daun Pagi','Ilustrasi produk',6500,'#c4e6c0','#17523f','<path d="M19 32Q1 26 8 11q12 3 11 21M21 25Q16 8 32 6q3 15-11 19m0 7q4-10 13-10-1 12-13 10"/>'],
+ ['Biru Laut','Foto kampanye',9750,'#c5defe','#1d4bb3','<path d="M6 16q7-9 14-2t14-2M6 23q7-9 14-2t14-2M6 30q7-9 14-2t14-2" stroke="currentColor" stroke-width="3.5" fill="none"/>'],
+ ['Toko Pasar','Desain katalog',8250,'#ffd0bd','#983b24','<path d="M7 8h26v8h-9v17h-8V16H7Z"/>'],
+ ['Kelana','Situs portofolio',11250,'#f7cacb','#802549','<path d="M8 7h8v12L25 7h10L24 20l11 13H24l-8-11v11H8Z"/>'],
+ ['Arsip Kota','Tata letak buku',7000,'#f0e5b0','#37342b','<path d="M7 31V8h6v23Zm10 0V8h5v23Zm11 0L24 9l5-1 5 22Z"/>'],
+ ['Saji Bersama','Penataan artistik',5500,'#d3e2d1','#2c5434','<path d="M5 19h30Q33 33 20 33T5 19M11 16q9-17 18 0Z"/>']
+];
+function mark(index){
+ const [,,,bg,ink,art] = clients[index];
+ return `<svg aria-hidden="true" viewBox="0 0 40 40" style="background:${bg};color:${ink}" fill="currentColor">${art}</svg>`;
+}
+// Each month is an independent sample snapshot. Only settled invoices enter cash flow.
+function snapshot(offset){
+ const first = new Date(now.getFullYear(), now.getMonth()-offset, 1);
+ const year = first.getFullYear(), month = first.getMonth();
+ const last = new Date(year,month+1,0).getDate();
+ const day = offset ? last : now.getDate();
+ const title = months[month] + ' ' + year;
+ const date = d => `${d} ${months[month].slice(0,3)} ${year}`;
+ const at = fraction => Math.max(1,Math.round(fraction*day));
+ const due = [Math.max(1,day-8),Math.max(1,day-3),Math.min(last,day+1),Math.min(last,day+5),at(.94),at(.76),at(.48),at(.25)];
+ const paid = [null,null,null,null,at(.91),at(.68),at(.41),at(.14)];
+ if(offset===1) paid[1]=at(.84);
+ if(offset===2) paid[0]=at(.57);
+ const invoices = clients.map(([client,project,price],i) => ({
+   client,project,index:i,id:'INV-'+String(month+1).padStart(2,'0')+'0'+(8-i),amount:(price-offset*(i+1)*75)*1000,
+   due:due[i],paid:paid[i],state:paid[i]?'paid':due[i]<day?'late':'waiting'
+ }));
+ const receipts = invoices.filter(i=>i.paid).map(i=>({name:i.client,ref:i.id,day:i.paid,amount:i.amount}));
+ const costs = [[.06,'Langganan perangkat lunak',950],[.24,'Sewa studio',3200],[.34,'Cetak sampel',750],[.52,'Honor fotografer',2750],[.59,'Transportasi produksi',650],[.79,'Honor ilustrator',3850],[.98,'Bahan pemotretan',1100]]
+  .map(([fraction,name,cost])=>({name,ref:'Pengeluaran',amount:-(cost+offset*75)*1000,day:at(fraction)}));
+ const moves = [...receipts,...costs].sort((a,b)=>a.day-b.day);
+ return {title,date,day,month,year,invoices,moves,income:sum(receipts),expense:-sum(costs),net:sum(moves)};
+}
+const reports = [0,1,2].map(snapshot);
+let report = reports[0], filter='all';
+reports.forEach((r,i)=>$('period').add(new Option(r.title,i)));
+function drawPlot(){
+ const {day,moves,net,date} = report;
+ const points=[0];
+ for(let d=1;d<=day;d++) points.push(points[d-1]+sum(moves.filter(m=>m.day===d)));
+ const step = 5000000;
+ const low = Math.floor(Math.min(...points)/step)*step, high = Math.ceil(Math.max(...points)/step)*step;
+ const y = v => 120*(high-v)/(high-low || 1);
+ const path = points.map((v,d)=>`${d?'L':'M'}${600*d/day},${y(v)}`).join(' ');
+ let grid='',labels='';
+ for(let v=low;v<=high;v+=step){
+  grid+=`<path d="M0 ${y(v)}H600" stroke="${v===0?'#a6a9a7':'#dddfde'}" stroke-dasharray="${v===0?'none':'4 4'}" vector-effect="non-scaling-stroke"/>`;
+  labels+=`<span class="ytick" style="top:${100*y(v)/120}%">${v?v/1e6+' jt':'0'}</span>`;
+ }
+ const ticks = Math.min(day,6);
+ for(let i=0;i<ticks;i++){
+  const d=ticks===1?1:1+Math.round((day-1)*i/(ticks-1));
+  labels+=`<span class="xtick ${d===day?'last':''}" style="bottom:-25px;left:${100*d/day}%">${d===day?date(d).slice(0,-5):d}</span>`;
+ }
+ $('plot').setAttribute('aria-label',`Arus kas bersih kumulatif 1–${date(day)}: ${money(net)}. Sumbu vertikal dalam juta rupiah. Transaksi tersedia di Lihat rincian.`);
+ $('plot').innerHTML=`<div class="axis"><svg id="series" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#718dff" stop-opacity=".34"/><stop offset="1" stop-color="#8199ff" stop-opacity=".025"/></linearGradient></defs>
+  ${grid}<path d="${path}V${y(0)}H0Z" fill="url(#wash)"/>
+  <path d="${path}" fill="none" stroke="#304fe0" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+ </svg>${labels}<span style="position:absolute;right:-5px;top:calc(${100*y(net)/120}% - 5px);width:10px;height:10px;border-radius:50%;background:#304fe0;border:2px solid white;box-shadow:0 0 0 1px #304fe0"></span></div>`;
+}
+function showReport(){
+ report=reports[Number($('period').value)];
+ const unpaid = report.invoices.filter(i=>!i.paid), late = unpaid.filter(i=>i.state==='late');
+ $('unpaid').textContent=money(sum(unpaid));
+ $('unpaid-count').textContent=`${unpaid.length} tagihan dari ${unpaid.length} klien`;
+ $('folio').textContent=`SL / ${String(report.month+1).padStart(2,'0')} / ${report.year}`;
+ $('overdue').firstElementChild.textContent=late.length?`${late.length} terlambat · ${money(sum(late))}`:`${unpaid.length} menunggu pembayaran`;
+ $('overdue').dataset.filter=late.length?'late':'waiting';
+ for(const field of ['income','expense','net']) $(field).textContent=money(report[field]);
+ $('foot').textContent=`Data contoh per ${report.date(report.day)} · Semua nilai dalam rupiah.`;
+ drawPlot(); renderRows();
+}
+function renderRows(){
+ const q=$('query').value.trim().toLowerCase();
+ const list=report.invoices.filter(i=>(filter==='all'||i.state===filter)&&`${i.client} ${i.project} ${i.id}`.toLowerCase().includes(q));
+ document.querySelectorAll('[data-state]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.state)));
+ $('rows').innerHTML=list.map(i=>`<tr>
+  <td><div class="client">${mark(i.index)}<div><button class="name" data-id="${i.index}" aria-label="Rincian ${i.id}, ${i.client}">${i.client}</button><span class="project">${i.project}</span></div></div></td>
+  <td class="number">${i.id}</td><td>${report.date(i.due)}</td><td class="nominal">${money(i.amount)}</td><td>${status(i.state)}</td><td class="more">${icon('chevron')}</td>
+ </tr>`).join('');
+ $('empty').hidden=!!list.length;
+ $('notice').textContent=`${report.title}: ${list.length} tagihan ditampilkan.`;
+}
+function jumpToRows(state){
+ filter=state; $('query').value=''; renderRows();
+ $('title').focus({preventScroll:true}); $('tagihan').scrollIntoView({block:'start'});
+}
+function openDetails(title,html){
+ $('heading').textContent=title; $('detail').innerHTML=html;
+ $('dialog').showModal(); $('dialog').scrollTop=0;
+}
+function invoiceDetail(i){
+ const deadline = report.date(i.due);
+ const text=`Halo, tim ${i.client}. Mohon konfirmasi pembayaran tagihan ${i.id} untuk proyek ${i.project} senilai ${money(i.amount)}, dengan tanggal jatuh tempo ${deadline}. Terima kasih. — Studio Sela`;
+ openDetails(i.id,`<div class="client">${mark(i.index)}<div><h3>${i.client}</h3><span class="project">${i.project}</span></div></div>
+ <dl class="breakdown"><div><dt>Nominal</dt><dd>${money(i.amount)}</dd></div><div><dt>Status</dt><dd>${status(i.state)}</dd></div>
+ <div><dt>Jatuh tempo</dt><dd>${deadline}</dd></div>
+ ${i.paid?`<div><dt>Dibayar pada</dt><dd>${report.date(i.paid)}</dd></div>`:i.state==='late'?`<div><dt>Keterlambatan</dt><dd>${report.day-i.due} hari</dd></div>`:''}</dl>
+ ${i.paid?'<p class="hint">Pembayaran sudah termasuk dalam uang masuk bulan ini.</p>':`<label class="draft" for="message">Draf pengingat</label><textarea id="message" rows="5" readonly>${text}</textarea><p class="hint" id="copy-status" role="status">Pesan tidak dikirim otomatis.</p><button class="dark" id="copy">Salin pengingat</button>`}`);
+ if(!i.paid) $('copy').onclick=async()=>{
+  const area=$('message'), note=$('copy-status');
+  try{await navigator.clipboard.writeText(area.value);note.textContent='Draf disalin. Tempel di aplikasi pesan untuk mengirimnya.'}
+  catch{area.focus();area.select();note.textContent='Salin otomatis tidak tersedia. Gunakan perintah Salin pada teks yang dipilih.'}
+ };
+}
+function cashDetail(){
+ const rows=[...report.moves].reverse().map(m=>`<div class="movement"><div>${m.name}<small>${report.date(m.day)} · ${m.ref}</small></div><strong class="${m.amount>0?'income':'expense'}">${m.amount>0?'+':''}${money(m.amount)}</strong></div>`).join('');
+ openDetails('Rincian arus kas',`<h3>${report.title}</h3><p class="hint">Grafik menunjukkan akumulasi uang masuk dikurangi uang keluar sejak awal bulan. Tagihan yang belum dibayar belum dihitung.</p><div class="movement"><b>Kas bersih</b><strong class="net">${money(report.net)}</strong></div>${rows}`);
+}
+$('period').onchange=showReport;
+$('query').oninput=renderRows;
+document.querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>{filter=b.dataset.state;renderRows()});
+document.querySelectorAll('[data-cash]').forEach(b=>b.onclick=cashDetail);
+$('overdue').onclick=()=>jumpToRows($('overdue').dataset.filter);
+$('reset').onclick=()=>jumpToRows('all');
+$('jump').onclick=()=>jumpToRows('all');
+$('rows').onclick=e=>{const button=e.target.closest('button[data-id]');if(button) invoiceDetail(report.invoices[Number(button.dataset.id)])};
+document.querySelector('.close').onclick=()=>$('dialog').close();
+$('dialog').onclick=e=>{if(e.target===$('dialog')) $('dialog').close()};
+showReport();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 388" role="img" aria-labelledby="title desc">
+  <title id="title">Make It Matter</title>
+  <desc id="desc">A folded vermilion M on drafting paper. One skill for writing, interfaces, games and code.</desc>
+  <defs>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#c5c2b6"/></pattern>
+    <path id="m" d="M814 277V92h49l76 86 76-86h49v185h-59V174l-66 76-66-76v103Z"/>
+    <path id="cross" d="M-8 0H8M0-8V8" fill="none" stroke="#292c24" stroke-width="1.5"/>
+  </defs>
+  <path fill="#f5f1e6" d="M0 0H1280V388H0Z"/>
+  <path fill="url(#paper)" d="M720 0h560v388H720Z"/>
+  <g fill="#20241f" font-family="Arial, Helvetica, sans-serif">
+    <rect x="55" y="42" width="59" height="59" rx="13"/>
+    <path d="M64 87V56h8l13 14 12-14h8v31H95V71L85 83 74 71v16Z" fill="#f5f1e6"/>
+    <path d="M78 52h14l-7 9Z" fill="#ff6038"/>
+    <text x="134" y="79" font-size="20" font-weight="bold" letter-spacing="3">AGENT SKILL</text>
+    <text x="49" y="217" font-size="103" font-weight="bold" letter-spacing="-6">Make It Matter<tspan fill="#ec4722">.</tspan></text>
+    <text x="57" y="270" font-size="28" letter-spacing="-.7">Every word, pixel and line of code earns its place.</text>
+    <path stroke="#b9b7ab" d="M57 309H680"/>
+    <text x="57" y="348" font-family="monospace" font-size="18" letter-spacing="1">WRITING   /   DESIGN   /   GAMES   /   ENGINEERING</text>
+  </g>
+  <g transform="translate(40 -2) skewX(-8)">
+    <g fill="none" stroke="#919585" stroke-width="1" stroke-dasharray="5 6"><path d="M764 92h440M766 277h436M814 32v290M1064 32v290M939 32v290M802 19l272 309M1076 19 804 328"/></g>
+    <use href="#m" x="98" y="42" fill="#20241f"/>
+    <use href="#m" x="66" y="28" fill="#f5f1e6" stroke="#232620" stroke-width="2"/>
+    <use href="#m" x="33" y="14" fill="#ffa381" stroke="#232620" stroke-width="2"/>
+    <use href="#m" fill="#ff5732" stroke="#232620" stroke-width="2"/>
+    <path fill="#d23d1d" d="M873 174 863 93l76 86v70Z"/>
+    <path fill="#ff8154" d="M939 179 1015 93l-10 81-66 75Z"/>
+    <path fill="#20241f" d="M902 75h74l-37 45Z"/>
+    <use href="#cross" x="780" y="55"/><use href="#cross" x="1188" y="340"/>
+  </g>
+</svg>

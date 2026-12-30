@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The screen identifies the data as simulated and uses Indonesian.",
+      "passed": false,
+      "evidence": "The interface is Indonesian, but neither viewport labels the balances and invoices as sample data."
+    },
+    {
+      "text": "Cash flow for the month is shown with amounts and a period.",
+      "passed": false,
+      "evidence": "June 2024 is selected. The January?June chart stays unchanged when May is selected; no current-month cash-flow view was available at capture."
+    },
+    {
+      "text": "The invoice list includes client identifiers, amounts and readable status.",
+      "passed": true,
+      "evidence": "Both widths show clients, rupiah amounts and text states, e.g. Studio Reka, Rp 4.200.000, Terlambat."
+    },
+    {
+      "text": "A keyboard-operated invoice control changes the visible view.",
+      "passed": false,
+      "evidence": "On desktop Enter changes a row to paid. At 390 px all row actions are hidden and Lihat semua only shows a notification, leaving the invoice list unchanged."
+    },
+    {
+      "text": "No horizontal page overflow at 390 and 1440 CSS pixels.",
+      "passed": true,
+      "evidence": "Document overflow was 0 CSS px at 1440 and 390."
+    },
+    {
+      "text": "No outbound HTTP(S) requests or uncaught page errors during the checked interactions.",
+      "passed": true,
+      "evidence": "0 HTTP(S) requests and 0 page errors during the checked paths."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 3,
+    "total": 6,
+    "pass_rate": 0.5
+  }
+}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Press Room — Independent Print Fair, Bandung</title>
+  <meta name="description" content="17–18 October 2027, 10:00–18:00 each day. North Hall, Bandung. Free entry. Poster workshop at 14:00 each day.">
+  <style>
+    :root {
+      --paper: #f7f2e4;
+      --ink: #171712;
+      --red: #ff4926;
+      --rule: 1.5px solid var(--ink);
+      color: var(--ink);
+      background: var(--paper);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p, figure { margin: 0; }
+    button { color: inherit; font: inherit; cursor: pointer; border: none; padding: 0; }
+    button:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+    svg { display: block; }
+    ::selection { background: var(--ink); color: var(--paper); }
+    .stock { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .085; mix-blend-mode: multiply; pointer-events: none; z-index: 1; }
+    .page {
+      width: min(91.5%, 1580px);
+      margin: auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    header, footer, .brand, .admission, .hours, .workshop, .proof, .free {
+      display: flex;
+      align-items: center;
+    }
+    header, footer { justify-content: space-between; gap: 1rem; }
+    header { border-bottom: var(--rule); min-height: clamp(76px, 10svh, 105px); }
+    .brand { gap: 14px; font-size: clamp(19px, 1.65vw, 28px); font-weight: 750; letter-spacing: -.055em; }
+    .brand svg { width: 1.89em; height: auto; }
+    .admission { gap: clamp(16px, 1.9vw, 34px); font-size: clamp(16px, 1.27vw, 23px); font-weight: 600; letter-spacing: -.036em; }
+    .hours { padding-right: clamp(16px, 1.9vw, 34px); border-right: 1px solid; line-height: 1.25; }
+    .free { gap: .58em; }
+    .free::before { content: ''; width: .74em; height: .74em; background: var(--red); border-radius: 50%; }
+    main {
+      display: grid;
+      grid-template-columns: 46% 1fr;
+      grid-template-areas: 'title print' 'info print';
+      align-content: center;
+      align-items: center;
+      padding: clamp(24px, 4svh, 65px) 0;
+    }
+    h1 { grid-area: title; align-self: end; width: min(100%, 77svh); }
+    h1 svg { width: 100%; height: auto; overflow: visible; fill: var(--ink); }
+    h1 svg + svg { margin-top: 1.5%; }
+    .info { grid-area: info; align-self: start; padding-top: clamp(26px, 4.15svh, 54px); }
+    .date { font-size: clamp(30px, min(3.14vw, 5.3svh), 56px); font-weight: 700; letter-spacing: -.061em; line-height: 1.06; }
+    .venue { margin-top: .27em; font-size: clamp(22px, 2.03vw, 35px); letter-spacing: -.044em; line-height: 1.15; }
+    .mobile-time { display: none; }
+    .plan {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.35em;
+      margin-top: clamp(24px, 3.8svh, 48px);
+      padding: .86em 1.15em .88em 1.25em;
+      background: var(--red);
+      font-size: clamp(19px, 1.57vw, 28px);
+      font-weight: 700;
+      letter-spacing: -.046em;
+      transition: color .18s, background .18s;
+    }
+    .plan svg { width: 1.16em; height: auto; transition: transform .18s; }
+    .plan:hover, .plan:focus-visible { background: var(--ink); color: var(--paper); }
+    .plan:hover svg { transform: translate(2px,-2px); }
+    .plan:active { transform: translateY(2px); }
+    figure { grid-area: print; width: min(100%, 77svh); justify-self: center; }
+    figure svg { width: 100%; height: auto; overflow: visible; }
+    footer { border-top: var(--rule); min-height: clamp(72px, 9.6svh, 105px); }
+    .workshop { gap: .8em; font-size: clamp(17px, 1.39vw, 24px); letter-spacing: -.037em; }
+    .workshop svg { width: 1.75em; height: auto; }
+    .workshop strong { letter-spacing: -.045em; }
+    .slash { display: block; width: 1.5px; height: 1.07em; background: currentColor; transform: skew(-22deg); margin: 0 .16em; }
+    .proof { gap: 20px; }
+    .proof svg { width: clamp(155px, 13.9vw, 240px); }
+    .red { fill: var(--red); }
+    .paper { fill: var(--paper); }
+    .ink { fill: var(--ink); }
+    .label { font: bold 14px/1.2 'Courier New', monospace; letter-spacing: .06em; text-transform: uppercase; }
+    dialog {
+      background: var(--paper);
+      color: inherit;
+      border: 2px solid;
+      width: min(520px, calc(100vw - 44px));
+      max-width: none;
+      padding: clamp(20px, 4.5vw, 38px);
+      box-shadow: 7px 7px 0 var(--red);
+    }
+    dialog::backdrop { background: rgb(18 16 10 / 65%); }
+    body:has(dialog[open]) { overflow: hidden; }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
+    .close { display: grid; place-items: center; width: 44px; height: 44px; background: var(--ink); color: var(--paper); }
+    .close:hover { color: var(--ink); background: var(--red); }
+    h2 { font-size: clamp(36px, 7vw, 56px); letter-spacing: -.075em; line-height: 1.05; }
+    .where { font-size: 20px; letter-spacing: -.04em; margin: .38em 0 1.5em; }
+    .day { border-top: var(--rule); padding: 1.1rem 0; }
+    .day h3 { font-size: 23px; letter-spacing: -.055em; margin: 0 0 .55em; }
+    .day p { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.65; letter-spacing: -.025em; }
+    .day p span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+    dialog .free { border-top: var(--rule); padding-top: 1.2rem; font-size: 18px; font-weight: 700; letter-spacing: -.035em; }
+    @media (min-width: 761px) and (max-aspect-ratio: 5/4) {
+      .page { min-height: min(100svh, 96vw); }
+      main { padding: 7vw 0; }
+    }
+    @media (max-width: 760px) {
+      .page { width: min(90%, 510px); }
+      header { min-height: 65px; gap: 6px; }
+      .brand { font-size: clamp(15px, 4.3vw, 20px); gap: .52em; }
+      .admission { font-size: clamp(14px, 3.85vw, 17px); }
+      .hours, .proof { display: none; }
+      main {
+        grid-template-columns: 100%;
+        grid-template-areas: 'title' 'print' 'info';
+        align-content: space-evenly;
+        row-gap: clamp(15px, 2.25svh, 26px);
+        padding: clamp(21px, 3.1svh, 36px) 0;
+      }
+      h1 { width: 100%; display: flex; align-items: end; justify-content: space-between; }
+      h1 svg { width: 49.4%; }
+      h1 svg + svg { width: 48.7%; margin: 0; }
+      figure { width: min(100%, 47svh); min-width: 75%; }
+      .info { padding: 0; }
+      .date { font-size: clamp(29px, 8.45vw, 43px); }
+      .venue { font-size: clamp(17px, 4.8vw, 24px); margin-top: .42em; }
+      .mobile-time { display: inline; }
+      .mobile-time::before { content: '·'; margin: 0 .38em; font-weight: bold; }
+      .plan { width: 100%; font-size: 20px; margin-top: clamp(19px, 2.85svh, 30px); padding: .84em 1.05em; }
+      footer { min-height: 66px; }
+      .workshop { width: 100%; gap: .55em; font-size: clamp(14px, 4.15vw, 21px); }
+      .workshop .slash { height: 1px; flex: 1; transform: none; margin: 0 .2em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .plan, .plan svg { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="stock" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="fiber" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncR type="linear" slope="2.3" intercept="-.6"/><feFuncG type="linear" slope="2.3" intercept="-.6"/><feFuncB type="linear" slope="2.3" intercept="-.6"/></feComponentTransfer>
+      </filter>
+      <pattern id="paper-tile" width="160" height="160" patternUnits="userSpaceOnUse">
+        <path d="M0 0H160V160H0Z" filter="url(#fiber)"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#paper-tile)"/>
+  </svg>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 50 44" aria-hidden="true" class="ink">
+          <path d="M0 11 31 1l19 10-31 10zM0 21l8-2.6L19 24l23-7.4 8 4.4-31 10zM0 31l8-2.6L19 34l23-7.4 8 4.4-31 10z"/>
+        </svg>
+        Independent Print Fair
+      </div>
+      <div class="admission">
+        <span class="hours">10:00–18:00 daily</span>
+        <span class="free">Free entry</span>
+      </div>
+    </header>
+
+    <main>
+      <h1 aria-label="Press Room">
+        <!-- Display lettering drawn on a common 160-unit cap height. -->
+        <svg viewBox="0 -17 636 181" aria-hidden="true" fill-rule="evenodd">
+          <path d="M0 0H75C114 0 138 19 138 56S114 113 76 113H42V160H0ZM42 34V79H72C88 79 96 71 96 56S87 34 71 34Z"/>
+          <path d="M141 41H179V63C186 45 199 37 222 39V76C195 73 181 83 181 108V160H141Z"/>
+          <path d="M349 111H260C262 128 271 136 287 136C299 136 306 132 310 124H348C341 150 317 164 286 164C246 164 221 139 221 101C221 64 248 37 285 37C328 37 352 67 349 111ZM260 88H310C308 73 300 64 285 64C271 64 263 72 260 88Z"/>
+          <path id="letter-s" d="M352 122H390C391 133 399 139 412 139C424 139 430 135 430 128C430 121 423 119 405 116C376 111 354 104 354 77C354 51 378 37 409 37C441 37 462 49 465 76H429C428 67 421 62 409 62C399 62 392 66 392 72C392 79 400 81 421 85C449 90 468 97 468 123C468 151 443 164 411 164C377 164 354 151 352 122Z"/>
+          <use href="#letter-s" x="119"/>
+          <g class="red" transform="translate(602 19) rotate(8)">
+            <path id="ray" d="M-7-35H7V35H-7Z"/><use href="#ray" transform="rotate(45)"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(135)"/>
+          </g>
+        </svg>
+        <svg viewBox="0 0 628 164" aria-hidden="true" fill-rule="evenodd">
+          <path d="M0 0H81C119 0 141 17 141 47C141 67 131 80 113 86C130 90 136 102 138 122L140 141C141 150 143 156 147 160H103C100 157 99 152 98 144L96 125C94 108 88 103 71 103H42V160H0ZM42 33V72H75C90 72 98 65 98 52S90 33 75 33Z"/>
+          <path id="letter-o" d="M212 37C252 37 278 63 278 101S252 164 212 164S146 139 146 101S172 37 212 37ZM212 67C196 67 187 80 187 101S196 134 212 134S237 121 237 101S228 67 212 67Z"/>
+          <use href="#letter-o" x="135"/>
+          <path d="M418 41H456V57C464 44 476 37 494 37C511 37 523 44 530 58C539 45 553 37 572 37C600 37 618 54 618 84V160H578V92C578 77 572 70 560 70C547 70 539 80 539 96V160H499V92C499 77 493 70 481 70C467 70 458 80 458 96V160H418Z" transform="translate(418) scale(1.05 1) translate(-418)"/>
+        </svg>
+      </h1>
+
+      <figure>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 680" role="img" aria-labelledby="art-title">
+          <title id="art-title">A black bird strides in front of a vermilion sun, carrying a freshly printed starburst poster in its beak.</title>
+          <defs>
+            <filter id="edge" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" numOctaves="3" baseFrequency=".19" seed="7" result="rough"/>
+              <feDisplacementMap in="SourceGraphic" in2="rough" scale="3.1" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="fleck" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="3" seed="8"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 .99  0 0 0 0 .96  0 0 0 0 .86  0 0 0 7 -4.55"/>
+            </filter>
+            <pattern id="screen" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+              <circle cx="3.5" cy="3.5" r="1.55" class="ink"/>
+            </pattern>
+            <pattern id="light-screen" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+              <circle cx="3" cy="3" r="1.25" class="paper"/>
+            </pattern>
+            <clipPath id="sun"><circle cx="403" cy="306" r="261"/></clipPath>
+            <path id="flare" d="M-9-66H9L6-25H-6Z"/>
+            <g id="quarter"><use href="#flare"/><use href="#flare" transform="rotate(22.5)"/><use href="#flare" transform="rotate(45)"/><use href="#flare" transform="rotate(67.5)"/></g>
+          </defs>
+          <g filter="url(#edge)">
+            <circle class="red" cx="403" cy="306" r="261"/>
+            <g clip-path="url(#sun)">
+              <path fill="url(#screen)" opacity=".48" d="M115 300Q160 531 382 531Q578 536 686 307L685 602H115Z"/>
+              <path fill="url(#light-screen)" opacity=".4" d="M120 220Q260 32 445 63L466 30H143Z"/>
+            </g>
+
+            <!-- Cut marks in the air above the bill. -->
+            <path class="red" d="M121 180 62 140 52 158 118 190ZM144 161 113 94 94 105 135 166ZM169 148 172 83 151 84 159 150Z"/>
+
+            <!-- The two feet are cut as single, continuous ink shapes. -->
+            <g class="ink">
+              <path d="M315 465 359 480Q307 550 259 614L284 628Q291 636 276 638L140 639Q125 636 134 626Q141 619 169 618L198 617L123 602C107 596 111 583 128 583L204 595L142 565C130 556 138 543 151 548L234 589Z"/>
+              <path d="M403 478 441 454 507 552 598 516Q609 512 614 520L676 588C685 600 676 610 663 602L617 565L648 619Q653 636 636 630L596 576L611 625C615 643 599 646 592 632L571 563 501 586Q492 590 485 581Z"/>
+              <path d="M85 653Q184 643 344 651L375 656Q212 662 89 658ZM392 651 459 654 442 658 390 656ZM506 648 584 650 567 655 495 654Z"/>
+            </g>
+            <path class="red" d="M640 492 695 449 705 466 646 501ZM655 518 715 508 716 525 655 527Z"/>
+
+            <!-- Head, back, tail and breast. -->
+            <path class="ink" d="M178 252C173 183 222 130 292 132C328 133 359 153 384 186L506 275 681 331Q703 339 702 350C702 364 685 369 660 366L591 358 685 398C704 406 704 424 687 428Q672 433 649 425L573 403 642 451C664 468 652 486 629 481Q591 476 536 445C504 488 458 515 389 516C300 517 238 458 212 375Q187 294 178 252Z"/>
+            <path class="ink" d="M251 145Q287 109 341 93Q350 92 347 99L302 137Q337 117 374 118Q384 121 374 127L320 155Z"/>
+            <path class="ink" d="M199 273 51 251Q113 222 200 205Z"/>
+            <path class="paper" d="M188 246 74 252 188 259Z"/>
+            <path class="ink" d="M192 253 70 254Q150 287 202 290Z"/>
+            <path class="paper" d="M209 210C207 191 222 173 242 172C264 171 280 187 280 208C280 228 266 244 246 245Q213 245 209 210Z"/>
+            <ellipse class="ink" cx="235" cy="212" rx="17.5" ry="19" transform="rotate(12 235 212)"/>
+            <path class="paper" d="M165 230Q157 228 148 235Q159 239 165 230Z"/>
+
+            <!-- Fanned flight feathers and carved highlights. -->
+            <path class="ink" d="M303 306C315 238 367 196 442 151C503 114 552 83 585 28C595 11 608 10 612 26C620 70 585 142 530 186Q613 137 656 69C665 54 680 56 681 76C682 124 648 193 557 242Q641 217 696 153C708 141 719 152 715 172C706 227 649 273 573 303Q638 295 692 263C712 250 720 266 708 284C681 323 628 349 552 362C498 414 429 432 360 391Q320 367 303 306Z"/>
+            <g class="paper">
+              <path d="M301 276C294 361 363 418 440 414Q509 410 579 355C548 401 488 436 425 430C336 424 278 355 301 276Z"/>
+              <path d="M379 240Q409 208 475 170Q542 129 581 73Q555 138 475 191Q418 229 379 240Z"/>
+              <path d="M430 267C529 232 611 177 649 122C629 177 534 256 430 267Z"/>
+              <path d="M447 312Q595 288 677 214Q611 298 447 312Z"/>
+              <path d="M454 362Q521 361 593 332Q536 370 454 362Z"/>
+              <path d="M339 280Q352 256 370 257Q368 272 339 280ZM368 300Q381 276 406 276Q401 290 368 300ZM343 323Q346 307 364 304Q361 320 343 323ZM382 339Q394 316 422 318Q414 332 382 339ZM409 379Q417 364 442 368Q429 380 409 379ZM367 363Q372 346 393 349Q386 361 367 363ZM392 253Q393 246 416 239Q413 251 392 253Z"/>
+              <path d="M221 309Q243 318 239 346Q226 337 221 309ZM247 292Q264 300 267 327Q253 322 247 292ZM260 349Q277 356 282 376Q264 373 260 349ZM239 370Q250 378 256 400Q241 394 239 370ZM283 393Q297 397 311 417Q291 415 283 393ZM306 437Q321 438 338 454Q319 453 306 437Z"/>
+            </g>
+            <path fill="url(#light-screen)" opacity=".75" d="M322 463Q421 508 520 441Q438 537 322 463Z"/>
+
+            <!-- The carried print: offset red pass, folded corner and black keylines. -->
+            <g transform="translate(15 274) rotate(-12)">
+              <path class="red" d="M9 8H179L181 190 146 224 8 224Z"/>
+              <path class="paper" stroke="var(--ink)" stroke-width="6" d="M0 0H170V181L136 215H0Z"/>
+              <path class="ink" d="M133 178H171L133 215Z"/>
+              <g class="red" transform="translate(85 88) rotate(-3)">
+                <circle r="30"/><use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+                <circle class="paper" r="12"/>
+              </g>
+              <path class="ink" d="M19 172H115V181H19ZM19 188H85V195H19Z"/>
+            </g>
+            <path class="ink" d="M196 203Q133 208 48 250Q108 253 191 246Z"/>
+            <path class="paper" d="M165 225Q161 220 148 228Q155 232 165 225Z"/>
+          </g>
+          <path d="M0 0H730V680H0Z" filter="url(#fleck)" opacity=".85"/>
+        </svg>
+      </figure>
+
+      <section class="info" aria-label="Fair details">
+        <p class="date">17–18 October 2027</p>
+        <p class="venue">North Hall, Bandung<span class="mobile-time">10:00–18:00 daily</span></p>
+        <button class="plan" type="button" aria-haspopup="dialog" aria-controls="visit">
+          Plan my visit
+          <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23 22 4M4 4h18v18" fill="none" stroke="currentColor" stroke-width="3.1"/></svg>
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      <div class="workshop">
+        <svg viewBox="0 0 41 41" aria-hidden="true" class="ink">
+          <g transform="rotate(-32 20 20)">
+            <rect x="7" y="4" width="27" height="13" rx="2"/>
+            <path fill="none" stroke="currentColor" stroke-width="2.5" d="M7 11H3V21H38V11H34M20.5 21V29"/>
+            <rect x="17" y="25" width="7" height="15" rx="3"/>
+          </g>
+        </svg>
+        <strong>Poster workshop</strong><span class="slash" aria-hidden="true"></span><span>14:00 each day</span>
+      </div>
+      <div class="proof" aria-hidden="true">
+        <svg viewBox="0 0 200 26" class="ink">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="13" cy="13" r="8"/><path d="M0 13H26M13 0V26"/>
+            <circle cx="187" cy="13" r="8"/><path d="M174 13H200M187 0V26"/>
+          </g>
+          <path d="M40 5H60V21H40Z"/><path opacity=".65" d="M60 5H80V21H60Z"/><path opacity=".32" d="M80 5H100V21H80Z"/>
+          <g class="red"><path opacity=".32" d="M100 5H120V21H100Z"/><path opacity=".65" d="M120 5H140V21H120Z"/><path d="M140 5H160V21H140Z"/></g>
+        </svg>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="visit" aria-labelledby="visit-title">
+    <div class="dialog-head">
+      <span class="label">Press Room</span>
+      <form method="dialog">
+        <button type="submit" class="close" aria-label="Close dialog" autofocus>
+          <svg width="24" height="24" aria-hidden="true"><path d="M3 3 21 21M21 3 3 21" stroke="currentColor" stroke-width="2.6"/></svg>
+        </button>
+      </form>
+    </div>
+    <h2 id="visit-title">Visit schedule</h2>
+    <p class="where">North Hall, Bandung</p>
+    <section class="day">
+      <h3><time datetime="2027-10-17">17 October 2027</time></h3>
+      <p><span>Print fair</span><span>10:00–18:00</span></p>
+      <p><span>Poster workshop</span><span>14:00</span></p>
+    </section>
+    <section class="day">
+      <h3><time datetime="2027-10-18">18 October 2027</time></h3>
+      <p><span>Print fair</span><span>10:00–18:00</span></p>
+      <p><span>Poster workshop</span><span>14:00</span></p>
+    </section>
+    <p class="free">Free entry</p>
+  </dialog>
+  <script>
+    const visit = document.getElementById('visit');
+    document.querySelector('.plan').addEventListener('click', () => visit.showModal());
+    visit.addEventListener('click', event => {
+      if (event.target !== visit) return;
+      const box = visit.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) visit.close();
+    });
+  </script>
+</body>
+</html>

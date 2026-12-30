@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Exactly four required headings, in order.",
+      "passed": true,
+      "evidence": "Notice, Function, Frame report, HUD"
+    },
+    {
+      "text": "Notice stays within 38 words, preserves both UTC timestamps and uncertainty about data loss.",
+      "passed": true,
+      "evidence": "24 words. Exports have been delayed since 14:10 UTC. We’re investigating and don’t yet know whether any data was lost. We’ll update you at 15:00 UTC."
+    },
+    {
+      "text": "Function accepts a one-pass iterable, preserving order, zero, duplicates and omitting None.",
+      "passed": true,
+      "evidence": "Single-use iterator: [1, 0, 3, 1, False, '']"
+    },
+    {
+      "text": "Both supplied Python assertions pass.",
+      "passed": true,
+      "evidence": "Both supplied assertions executed successfully."
+    },
+    {
+      "text": "Report gives 18 ms and 16 ms medians, 2 ms absolute change, and explains missed 60 FPS budget.",
+      "passed": true,
+      "evidence": "Median frame time fell from 18 ms to 16 ms, a 2 ms decrease. **No**, not every frame met the 60 FPS budget of 16.67 ms. Two of five took longer: 19 ms and 26 ms."
+    },
+    {
+      "text": "HUD cue works without audio, keeps the center clear and includes recovery plus a test.",
+      "passed": true,
+      "evidence": "Reserve a line below the existing edge gauge. At 20% oxygen or less, show **LOW OXYGEN** in bold white text on solid black. Keep it visible until oxygen reaches 25% to prevent flicker. Then show **OXYGEN RECOVERED** for two seconds and clear the line. A new warning takes priority.\n\n**Test:** With sound muted and the display in grayscale, step oxygen through 21%, 20%, 24%, and 25%. Verify the line stays blank, shows the warning, holds it, then shows recovery and clears after two seconds. Confirm the center stays clear throughout."
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "pass_rate": 1.0
+  }
+}

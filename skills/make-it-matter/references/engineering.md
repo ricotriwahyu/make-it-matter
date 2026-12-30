@@ -1,0 +1,9 @@
+# Code, audits and agent workflows
+
+**Find the smallest complete change.** Read the contract, callers, data, tests and affected configuration. Reproduce the symptom or write a case that demonstrates the old behavior. Prefer project patterns, platform features and installed dependencies, in that order, before creating a new solution. Fix the cause at the right shared boundary. Preserve validation, authorization, error handling and compatibility. Avoid abstractions for speculative future needs.
+
+- **Light:** address the named area. **Full:** inspect callers and cross-flow boundaries. **Strict:** also question whether the proposed layer or feature is necessary. Review depth does not expand edit permissions.
+- **Change review:** find regressions introduced by the diff. **Audit:** trace input, trust boundaries, access, storage, output, side effects and recovery within scope. For each finding give priority, location, trigger, impact and a way to verify the fix. Keep secrets out of reports. Mark weak evidence as an open question.
+- **Technical debt:** rank by disruption frequency, risk and repair cost. Distinguish proven dead code from code that might be referenced through configuration. Measure relevant complexity such as branches, dependencies or change sites. Line count alone is a poor quality metric.
+- **Testing:** cover a normal value, a meaningful boundary and the original failure. Where possible, show old and new behavior on the same input. Separate checks actually run from proposed tests. Keep code readable even if a one-liner is possible.
+- **Task to PR:** define acceptance criteria and change ownership, implement the patch, review the diff and tests, then draft a title, summary, risks and verification steps. Commit, push, publish or comment externally only with explicit authorization and within scope. Stop at the draft if that is all the user asked for. Recheck each issue before declaring it resolved.

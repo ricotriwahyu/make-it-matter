@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesanan terbaru · Karsa Fulfillment</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#2e2722; --muted:#6c625a; --espresso:#32231f; --rust:#963e22;
+  --paper:#f9f7f2; --sheet:#fffefa; --sand:#efe6d6; --line:#e1dbd0; --edge:#c9bfb1;
+  --green:#215941; --mint:#e5f1e8; --amber:#804500; --honey:#ffebc0;
+  --slate:#514c60; --lilac:#eeebf3; --error:#942e22; --rose:#ffede7;
+  --focus:#0067b2; --serif:Georgia,'Times New Roman',serif;
+  font: 15px/1.45 'Segoe UI',system-ui,sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,dl,dd,ul { margin:0 }
+h1,h2,h3 { line-height:1.2 }
+button,input,select { font:inherit; color:inherit; min-width:0 }
+button,select { cursor:pointer }
+button { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0 15px; min-height:44px; background:var(--sheet); border:1px solid var(--edge); border-radius:8px; font-weight:600; font-size:14px; line-height:1.2 }
+button:hover:not(:disabled) { border-color:#98897a; background:#f5efe6 }
+button:active:not(:disabled) { background:#eae1d6 }
+button:disabled { opacity:.65; cursor:default }
+:focus-visible { outline:3px solid var(--focus); outline-offset:3px }
+[hidden] { display:none!important }
+.hidden-text,.symbols { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.icon { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round }
+.wrap { width:min(1240px,92%); margin:auto }
+.mast { background:var(--espresso); color:#fff9ef }
+.mast .wrap,.identity { display:flex; align-items:center }
+.mast .wrap { justify-content:space-between; min-height:66px; gap:8px }
+.logo { width:38px; height:38px; color:#efb47c; margin-right:9px }
+.identity strong { font:700 31px/1 var(--serif); letter-spacing:-1.6px }
+.identity span { padding-left:17px; border-left:1px solid #796052; margin-left:18px; font-size:15px; letter-spacing:.03em; color:#f2e5d7 }
+#refresh { color:inherit; border-color:#886f62; background:none; font-weight:500 }
+#refresh:hover:not(:disabled) { background:#513c34; border-color:#c99f80 }
+#refresh:focus-visible { outline-color:#98d8ff }
+.overview { background:var(--sand); border-bottom:1px solid #ddd2c1; overflow:hidden }
+.overview .wrap { position:relative; display:grid; grid-template-columns:1fr 3.32fr 1.12fr; align-items:center; min-height:126px }
+.overview h2 { font-size:16px; margin-bottom:5px }
+.overview p,.figures dt { font-size:14px; color:#66594d }
+.figures { display:grid; grid-template-columns:.8fr 1.26fr 1.08fr }
+.figures div { display:flex; flex-direction:column-reverse; padding-left:clamp(20px,3vw,48px); border-left:1px solid #cfc1ab; gap:3px }
+.figures dd { font: bold 32px/1.15 var(--serif); letter-spacing:-1.15px }
+.figures .attention { color:#914516 }
+.branch { position:absolute; height:138px; right:-58px; width:calc(20.5% + 44px); top:50%; transform:translateY(-50%); pointer-events:none }
+.workspace { padding:25px 0 36px }
+.toolbar { display:flex; align-items:center; gap:24px; justify-content:space-between; margin-bottom:20px }
+h1 { font:700 32px/1.12 var(--serif); letter-spacing:-.9px }
+#count { color:var(--muted); font-size:14px; margin-top:5px }
+.filters { display:flex; align-items:end; gap:14px; font-size:14px }
+.field { display:grid; gap:6px; font-weight:600; font-size:13px }
+input,select { height:44px; background:var(--sheet); border-radius:8px; border:1px solid var(--edge); width:100%; padding:0 12px; font-weight:400; font-size:15px }
+input:hover,select:hover { border-color:#908273 }
+input::placeholder { color:#766d65; opacity:1 }
+.query { width:clamp(302px,23vw,342px) }
+.query span { position:relative }
+.query svg { position:absolute; top:12px; left:13px; width:20px; height:20px; color:var(--muted); pointer-events:none }
+.query input { padding-left:42px }
+.choice { width:222px }
+.link { padding:0 4px; background:none; border:0; color:var(--rust); text-underline-offset:4px }
+.link:disabled { color:var(--muted); opacity:1; font-weight:400 }
+.link:hover:not(:disabled) { text-decoration:underline; background:none }
+.sheet { background:var(--sheet); border-radius:12px; border:1px solid var(--line); overflow:hidden }
+table { width:100%; border-spacing:0; text-align:left; font-size:14px }
+thead { background:#f0ede6; color:#64594f }
+thead th { font-size:12px; font-weight:650; letter-spacing:.045em; text-transform:uppercase; height:44px }
+th,td { padding:0 clamp(8px,1.05vw,17px) }
+tr>:first-child { padding-left:22px }
+tr>:last-child { padding-right:22px; text-align:right }
+tbody th,tbody td { border-top:1px solid var(--line); padding-block:10px; height:76px }
+tbody th { font-weight:650; white-space:nowrap }
+time { display:block; font-weight:400; font-size:13px; color:var(--muted); margin-top:2px }
+.customer,.amount { font-weight:600; white-space:nowrap }
+.amount { text-align:right }
+.products { display:flex; gap:11px; align-items:center; line-height:1.48 }
+.products small { font-size:inherit; display:block }
+.pack { width:35px; height:44px; flex:none }
+.badge { display:inline-flex; gap:6px; padding:6px 10px; align-items:center; font-size:13px; font-weight:600; line-height:1.3; border-radius:24px; white-space:nowrap; color:var(--green); background:var(--mint); vertical-align:middle }
+.badge .icon { width:16px; height:16px; stroke-width:2 }
+.badge.hold { color:var(--amber); background:var(--honey) }
+.badge.return { color:var(--slate); background:var(--lilac) }
+.held { background:#fff8e9 }
+.held>:first-child { box-shadow:inset 3px 0 #bf7124 }
+.held .fulfillment { color:var(--amber); font-weight:650 }
+tbody tr:hover,tbody tr:focus-within { background:#f8f3e9 }
+tbody tr.held:hover,tbody tr.held:focus-within { background:#fff1d4 }
+.open { min-height:44px; padding:0 12px; gap:6px; background:transparent }
+.open svg { width:15px }
+.mobile-label { display:none }
+.result { padding:65px 20px; text-align:center }
+.result h2 { font:700 24px/1.3 var(--serif) }
+.result p { margin:7px auto 18px; color:var(--muted) }
+.waiting { display:flex; justify-content:center; align-items:center; gap:10px; padding:72px 12px }
+.spinner { display:inline-block; width:17px; height:17px; border:2px solid currentColor; border-right-color:transparent; border-radius:100%; animation:spin .85s linear infinite }
+@keyframes spin { to { transform:rotate(360deg) } }
+@media (prefers-reduced-motion:reduce) { .spinner { animation:none } }
+.success { display:flex; align-items:center; gap:10px; background:var(--mint); color:var(--green); padding:6px 9px 6px 17px; border-radius:8px; margin-bottom:14px; font-weight:600; font-size:14px }
+.success button { margin-left:auto }
+.icon-button { width:44px; flex:none; padding:0; color:inherit; border:0; background:none }
+.icon-button svg { width:22px; height:22px }
+html:has(dialog[open]) { overflow:hidden }
+dialog { padding:0; border:none; background:var(--sheet); color:inherit; max-width:100%; max-height:100dvh; font-size:15px }
+dialog::backdrop { background:rgb(40 28 21 / .36) }
+#detail { position:fixed; margin:0 0 0 auto; width:min(454px,100%); height:100dvh; box-shadow:-8px 0 36px #2716051c }
+.drawer-top { padding:20px 23px 20px 28px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; background:#f7f1e7 }
+dialog h2 { font:700 26px/1.22 var(--serif); letter-spacing:-.5px }
+.drawer-body { padding:24px 28px 32px }
+.buyer { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; justify-content:space-between; margin-bottom:18px }
+.buyer strong { font-size:19px }
+.buyer span { color:var(--muted); font-size:14px }
+.buyer time { display:inline; font-size:inherit }
+.pair { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0 }
+.pair dt { color:var(--muted) }
+.pair dd { font-weight:600; text-align:right }
+.items { margin:16px 0 22px; padding:19px 0 15px; border-block:1px solid var(--line) }
+.items h3 { font-size:14px; margin-bottom:14px }
+.items ul { list-style:none; padding:0; display:grid; gap:10px }
+.items .pair { margin-top:10px }
+.items dd { font-size:18px }
+.note { border-left:3px solid #a48b70; padding:14px 16px; background:#f4efe6; font-size:14px; line-height:1.55 }
+.note strong { display:block; margin-bottom:4px }
+.note.hold { border-color:#b36712; background:#fff2d3; color:#653600 }
+.note.return { border-color:var(--slate); background:var(--lilac) }
+.primary { background:var(--rust); color:white; border-color:var(--rust) }
+.primary:hover:not(:disabled) { background:#783017; border-color:#783017 }
+.primary:active:not(:disabled) { background:#552212 }
+#prepare { margin-top:19px; width:100%; min-height:48px; font-size:15px }
+#approval { width:min(450px,calc(100% - 32px)); padding:26px; border-radius:14px; margin:auto; box-shadow:0 12px 48px #27160526 }
+#approval p { margin-top:14px }
+#approval .note { margin-top:18px }
+#approval .failure { color:var(--error); padding:13px; border-radius:6px; background:var(--rose); font-size:14px }
+.decision { margin-top:24px; display:flex; justify-content:flex-end; gap:12px }
+.decision button { min-height:46px }
+@media (max-width:1190px) {
+  .wrap { width:95% }
+  .figures div { padding-left:20px }
+  .overview .wrap { grid-template-columns:1fr 3.7fr .8fr }
+  .branch { right:-96px; width:23% }
+  th,td { padding-inline:8px }
+  tr>:first-child { padding-left:15px }
+  tr>:last-child { padding-right:15px }
+  .products { gap:6px }
+  .open { padding:0 10px }
+  .filters { gap:10px }
+}
+@media (max-width:1050px) {
+  .wrap { width:94% }
+  .overview .wrap { grid-template-columns:1fr; padding:16px 0 18px; gap:14px }
+  .overview header { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 12px }
+  .overview h2 { margin:0 }
+  .figures { max-width:680px; grid-template-columns:.85fr 1.38fr 1.08fr; width:85% }
+  .figures dd { font-size:28px }
+  .figures div:first-child { padding-left:0; border:0 }
+  .branch { right:-62px; width:min(250px,calc(100% - 608px)) }
+  .workspace { padding-top:20px }
+  .toolbar { display:block; margin-bottom:16px }
+  .section-head { display:flex; gap:6px 18px; align-items:baseline; justify-content:space-between; flex-wrap:wrap; margin-bottom:16px }
+  h1 { font-size:29px }
+  .filters { display:grid; grid-template-columns:1fr 230px auto; gap:14px }
+  .query,.choice { width:auto; min-width:0 }
+  table,tbody { display:block }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  tbody tr { display:grid; grid-template-columns:minmax(130px,.86fr) minmax(160px,1.2fr) 180px auto; grid-template-areas:'id contents payment action' 'client total fulfillment action'; padding:13px 15px; gap:5px 12px; align-items:center }
+  tbody tr+tr { border-top:1px solid var(--line) }
+  tbody th,tbody td,tbody tr>:first-child,tbody tr>:last-child { border:0; padding:0; height:auto }
+  .held>:first-child { box-shadow:none }
+  .held { box-shadow:inset 3px 0 #bf7124 }
+  tbody th { grid-area:id }
+  time { display:inline; margin-left:8px }
+  .customer { grid-area:client; font-weight:400; align-self:start }
+  .contents { grid-area:contents }
+  .contents svg { display:none }
+  .amount { grid-area:total; text-align:left; align-self:start }
+  .payment { grid-area:payment }
+  .fulfillment { grid-area:fulfillment; align-self:start }
+  .action { grid-area:action }
+}
+@media (max-width:850px) {
+  .branch { right:-82px; width:min(213px,calc(100% - 566px)) }
+  .figures { width:87% }
+  .figures div { padding-left:15px }
+  .figures dt { font-size:13px }
+}
+@media (max-width:700px) {
+  .wrap { width:calc(100% - 32px) }
+  .mast .wrap { min-height:61px }
+  .logo { width:29px; height:34px; margin-right:6px }
+  .identity strong { font-size:25px }
+  .identity span { padding-left:10px; margin-left:10px; font-size:13px }
+  #refresh { border:none; padding:0 3px; font-size:13px; gap:6px }
+  .long { display:none }
+  .overview .wrap { padding:13px 0 15px; gap:12px; min-height:auto }
+  .overview h2 { font-size:14px }
+  .overview p { font-size:12px }
+  .branch { display:none }
+  .figures { width:100%; grid-template-columns:.88fr 1.23fr 1.14fr }
+  .figures div { justify-content:flex-end; padding:0 8px 0 12px; gap:5px }
+  .figures div:last-child { padding-right:0 }
+  .figures dd { font-size:clamp(20px,5.5vw,26px); letter-spacing:-.6px }
+  .figures dt { font-size:12px; line-height:1.35 }
+  .section-head { display:block; margin-bottom:13px }
+  h1 { font-size:27px }
+  #count { font-size:13px; margin-top:3px }
+  .filters { grid-template-columns:1fr auto; gap:10px 12px }
+  .query { grid-column:1/-1 }
+  .field { gap:4px }
+  input,select { font-size:16px }
+  tbody tr { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'id action' 'client action' 'contents contents' 'total total' 'payment payment' 'fulfillment fulfillment'; padding:15px 16px 17px; gap:4px 8px }
+  .customer { font-weight:600; font-size:16px; white-space:normal }
+  tbody th { color:var(--rust) }
+  .contents { margin:8px 0 5px }
+  .contents svg { display:block }
+  .products { gap:10px }
+  tbody .amount,.payment,.fulfillment { display:flex; align-items:center; justify-content:space-between; gap:4px 10px; flex-wrap:wrap; font-weight:600; margin-top:3px }
+  tbody td.amount { padding-bottom:11px; border-bottom:1px solid var(--line); margin-bottom:4px }
+  .mobile-label { display:inline; color:var(--muted); font-weight:400; font-size:13px }
+  .drawer-top { padding:14px 14px 14px 20px }
+  .drawer-body { padding:20px }
+  dialog h2 { font-size:23px }
+  .pair { font-size:14px; flex-wrap:wrap }
+  #approval { padding:20px }
+  .decision { gap:8px }
+  .decision button { padding-inline:12px }
+}
+@media (max-width:370px) {
+  .figures div { padding-left:7px; padding-right:4px }
+  .figures dd { font-size:18px }
+  .figures dt { font-size:11.5px }
+  .identity span { font-size:12px; margin-left:7px; padding-left:7px }
+  #refresh { width:44px }
+  #refresh span { display:none }
+  .badge { padding-inline:7px; gap:4px; font-size:12px }
+  .filters { gap:10px 6px }
+  .link { font-size:13px }
+  select { padding-left:6px; font-size:14px }
+}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 5v6h-6M3 19v-6h6M4 9a8.5 8.5 0 0 1 14-3l3 5M3 13l3 5A8.5 8.5 0 0 0 20 15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-paid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m7.5 12 3 3 6-6"/></symbol>
+  <symbol id="i-hold" viewBox="0 0 24 24"><path d="M10.4 4a1.85 1.85 0 0 1 3.2 0l8.1 14A1.86 1.86 0 0 1 20 21H4a1.86 1.86 0 0 1-1.7-3Z M12 9v4m0 3.5v.1"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 8h11a6 6 0 0 1 0 12H9M9 3 4 8l5 5"/></symbol>
+  <symbol id="coffee-bag" viewBox="0 0 40 48">
+    <g stroke="#583c2e" stroke-linejoin="round" stroke-width="1.2">
+      <path fill="#ebd0a5" d="M7 3h24l2 10 3 29-5 3H4L6 13Z"/>
+      <path fill="#bf9669" d="M30 10 31 3l2 10 3 29-5 3Z"/>
+      <path fill="none" d="M7 7h23M6 12h24M5 41h26m0-4 5 5"/>
+      <path fill="currentColor" d="M10 16h16l.7 19H9Z"/>
+    </g>
+    <g transform="rotate(35 18 24)"><ellipse cx="18" cy="24" rx="3.4" ry="5.1" fill="#fff0d8"/><path d="M18 19q-2 2 0 5t0 5" fill="none" stroke="currentColor"/></g>
+    <path stroke="#fff0d8" d="M13 32h10"/></symbol>
+  <symbol id="bottle" viewBox="0 0 40 48">
+    <g stroke="#442e21" stroke-width="1.2" stroke-linejoin="round">
+      <path fill="#74412b" d="M15 6h10v6c0 4 6 4 6 10v19q0 4-4 4H13q-4 0-4-4V22c0-6 6-6 6-10Z"/>
+      <rect x="14" y="2" width="12" height="6" rx="1.4" fill="#43382d"/><path d="M9 22h22v16H9Z" fill="#f6dfad"/>
+      <path d="M16 24h8v11h-8Z" fill="#98532e"/><path d="M13 20q0-1 3-3M17 5h5" stroke="#e4be8d"/>
+    </g><circle cx="20" cy="29" r="2.4" fill="#ffe9c3"/>
+  </symbol>
+  <symbol id="filter-paper" viewBox="0 0 40 48"><g stroke="#7c6348" stroke-width="1.5"><path d="M4 10h32L25 40H15Z" fill="#f1debe"/><path d="M4 10q16-8 32 0-16 8-32 0Z" fill="#d6b78c"/><path d="m9 13 8 25M33 12 23 38" fill="none"/></g></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap">
+    <div class="identity">
+      <svg class="logo" viewBox="0 0 44 44" aria-hidden="true" fill="currentColor">
+        <path d="M20 22C8 21 3 16 3 3c11 0 18 6 17 19ZM24 22C24 10 30 4 41 3c0 12-6 18-17 19ZM22 25C10 19 4 25 4 38c9 4 15 0 18-10 3 10 9 14 18 10 0-13-6-19-18-13Z"/>
+        <path stroke="#32231f" fill="none" stroke-width="1.7" d="M7 8q7 4 14 16M37 8Q29 14 23 24M6 36c3-9 9-5 15-12m17 12c-3-9-9-5-15-12"/>
+      </svg>
+      <strong>Karsa</strong><span>Fulfillment</span>
+    </div>
+    <button id="refresh" data-testid="refresh" aria-label="Muat ulang daftar"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Muat ulang<span class="long"> daftar</span></span></button>
+  </div>
+</header>
+<main>
+  <section class="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <header><h2 id="overview-title">Ringkasan seluruh toko</h2><p>Cuplikan awal hari ini</p></header>
+      <dl class="figures">
+        <div><dt>Perlu diproses</dt><dd>12</dd></div>
+        <div><dt>Pembayaran perlu diperiksa</dt><dd class="attention">3</dd></div>
+        <div><dt>Penjualan hari ini</dt><dd>Rp1.840.000</dd></div>
+      </dl>
+      <svg class="branch" aria-hidden="true" viewBox="0 0 288 138" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <g id="leaf" stroke="#475338" stroke-width="1.4" stroke-linejoin="round" fill="currentColor">
+            <path d="M0 0Q4-13 20-17C30-26 44-21 52-23 72-23 81-9 102-5 90-3 83 7 75 10 65 17 57 18 45 17 35 21 20 14 17 11Q5 10 0 0Z"/>
+            <path d="M0 0Q54-8 100-5M9-1Q16-2 21-16M19-3Q28-8 33-20M31-4Q41-9 46-22M44-5Q56-13 59-21M59-6Q67-10 72-16M72-6Q78-9 81-12M12-1Q18 0 25 15M25-3Q34 1 39 17M38-4Q47 1 54 17M51-5Q61 2 67 13M65-6Q73 2 79 7M77-6 89 1" fill="none" stroke="#e7d9ad" stroke-width="1.15"/>
+            <path d="M2 2Q18 8 26 14M33 0Q47 9 49 16M54-3Q64 6 69 10M9-6 15-12M35-8 42-18M58-10 62-17" fill="none" stroke-width="1"/>
+          </g>
+          <g id="cherry" stroke="#703824" stroke-width="1.2"><ellipse rx="9" ry="10.5" fill="currentColor"/><path d="M-5 2q3 7 9 4" fill="none"/><ellipse cx="-3" cy="-5" rx="2.8" ry="1.7" fill="#f7c18d" stroke="none" transform="rotate(-32)"/><path d="m0 8 3 2 1-3"/></g>
+        </defs>
+        <g fill="none" stroke="#674e30" stroke-linecap="round">
+          <path d="M293 139Q202 64 75 53L35 48" stroke-width="5"/>
+          <path d="M236 97Q181 82 165 5M214 88Q162 79 116 117M138 64Q89 41 73 17" stroke-width="2.5"/>
+        </g>
+        <use href="#leaf" color="#596849" transform="translate(114 57) rotate(151) scale(1 .88)"/>
+        <use href="#leaf" color="#788057" transform="translate(92 56) rotate(205) scale(.93 .83)"/>
+        <use href="#leaf" color="#55603d" transform="translate(145 67) rotate(228) scale(.98 1)"/>
+        <use href="#leaf" color="#7a845e" transform="translate(206 86) rotate(-53) scale(1.12 1.09)"/>
+        <use href="#leaf" color="#566748" transform="translate(237 99) rotate(-17) scale(.98 1.05)"/>
+        <use href="#leaf" color="#74805e" transform="translate(201 86) rotate(155) scale(1.08 1)"/>
+        <use href="#leaf" color="#495e43" transform="translate(241 102) rotate(138) scale(.9 .94)"/>
+        <g color="#bd4d2d">
+          <use href="#cherry" x="105" y="52"/><use href="#cherry" x="117" y="65" color="#d16a3e"/><use href="#cherry" x="99" y="69" color="#a03925"/>
+          <use href="#cherry" x="165" y="63"/><use href="#cherry" x="174" y="81" color="#983522"/><use href="#cherry" x="148" y="69" color="#d16a3e"/><use href="#cherry" x="155" y="86"/>
+          <use href="#cherry" x="220" y="80" color="#993623"/><use href="#cherry" x="231" y="93"/><use href="#cherry" x="213" y="97" color="#d36e40"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+  <section class="workspace wrap" aria-labelledby="orders-title">
+    <div class="toolbar">
+      <div class="section-head"><h1 id="orders-title">Pesanan terbaru</h1><p id="count" data-testid="count" role="status" aria-atomic="true"></p></div>
+      <div class="filters" role="search" aria-label="Saring sampel pesanan">
+        <label class="field query">Cari pesanan<span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" data-testid="search" type="search" placeholder="ID pesanan atau nama pelanggan" autocomplete="off"></span></label>
+        <label class="field choice">Pembayaran<select id="payment" data-testid="payment"><option value="all">Semua pembayaran</option><option value="hold">Belum terkonfirmasi</option><option value="paid">Terbayar</option><option value="return">Dikembalikan</option></select></label>
+        <button id="clear" data-testid="clear" class="link" disabled>Hapus filter</button>
+      </div>
+    </div>
+    <div id="announcement" role="status" aria-atomic="true"></div>
+    <div class="sheet" id="list">
+      <div class="waiting" id="loading" hidden><span class="spinner" aria-hidden="true"></span>Memuat pesanan terbaru…</div>
+      <div class="result" id="load-error" hidden>
+        <div role="alert"><h2>Daftar pesanan gagal dimuat</h2><p>Pesanan belum bisa ditampilkan. Coba muat ulang daftar.</p></div>
+        <button class="primary" data-testid="retry" id="retry">Coba lagi</button>
+      </div>
+      <div class="result" id="empty" hidden><h2>Tidak ada pesanan yang cocok</h2><p>Periksa ID atau nama pelanggan, atau ubah filter pembayaran.</p><button id="reset">Tampilkan semua pesanan</button></div>
+      <table id="orders" role="table" aria-label="Sampel lima pesanan terbaru">
+        <thead role="rowgroup"><tr role="row"><th scope="col">Pesanan</th><th scope="col">Pelanggan</th><th scope="col">Isi pesanan</th><th scope="col" class="amount">Total</th><th scope="col">Pembayaran</th><th scope="col">Pemenuhan</th><th scope="col"><span class="hidden-text">Detail</span></th></tr></thead>
+        <tbody id="rows" role="rowgroup"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<dialog id="detail" data-testid="detail" aria-labelledby="detail-title">
+  <div class="drawer-top"><h2 id="detail-title"></h2><button id="close" class="icon-button" aria-label="Tutup detail pesanan" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="drawer-body" id="summary"></div>
+</dialog>
+<dialog id="approval" aria-labelledby="confirm-title" aria-describedby="reason effect">
+  <h2 id="confirm-title">Mulai pengemasan KR-2048?</h2>
+  <p id="reason">Pembayaran Naya Putri sebesar <strong>Rp248.000</strong> sudah terkonfirmasi.</p>
+  <p id="effect" class="note">Status berubah dari <strong>Perlu diproses</strong> menjadi <strong>Sedang dikemas</strong>. Tim bisa mulai mengemas. Pesanan belum dikirim dan pelanggan tidak ditagih lagi.</p>
+  <div role="alert" id="action-error"></div>
+  <div role="status" id="progress" class="hidden-text"></div>
+  <div class="decision"><button id="cancel" data-testid="cancel" autofocus>Batal</button><button id="confirm" data-testid="confirm" class="primary">Mulai pengemasan</button></div>
+</dialog>
+<script>
+const orders = [
+  {id:'KR-2048', name:'Naya Putri', items:['2 × Flores Honey','1 × Filter 02'], color:'#a44426', total:'Rp248.000', pay:'paid', stage:'Perlu diproses', time:'08:42'},
+  {id:'KR-2047', name:'Bagas Rahman', items:['1 × Sumatra Gayo 250g'], color:'#425d4a', total:'Rp119.000', pay:'hold', stage:'Ditahan', time:'08:35'},
+  {id:'KR-2046', name:'Sinta Lestari', items:['1 × Langganan Espresso Bulanan'], color:'#51382e', total:'Rp189.000', pay:'paid', stage:'Sedang dikemas', time:'08:18'},
+  {id:'KR-2045', name:'Dimas Ardi', items:['3 × Cold Brew Bottle'], icon:'bottle', total:'Rp276.000', pay:'paid', stage:'Siap dikirim', time:'07:56'},
+  {id:'KR-2044', name:'Rara Wijaya', items:['1 × Java Preanger 500g'], color:'#425874', total:'Rp156.000', pay:'return', stage:'Refund ditinjau', time:'07:41'}
+];
+const $ = id => document.getElementById(id);
+const search = $('search'), payment = $('payment'), detail = $('detail'), approval = $('approval');
+const confirmButton = $('confirm'), cancelButton = $('cancel');
+const fail = new URLSearchParams(location.search).get('fail');
+let listState = 'ready', failNextLoad = fail === 'list', failNextAction = fail === 'action';
+let current = null, opener = null, saving = false;
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+function badge(order) {
+  const label = payment.querySelector(`[value="${order.pay}"]`).textContent;
+  return `<span class="badge ${order.pay}">${icon(order.pay)}${label}</span>`;
+}
+function product(order, index = 0) {
+  const shape = index === 1 ? 'filter-paper' : order.icon || 'coffee-bag';
+  return `<svg class="pack" aria-hidden="true" style="color:${order.color || 'inherit'}"><use href="#${shape}"/></svg>`;
+}
+// Keep row controls mounted across filtering, refresh and fulfillment changes.
+for (const order of orders) {
+  const row = document.createElement('tr');
+  row.setAttribute('role','row');
+  if (order.pay === 'hold') row.className = 'held';
+  row.innerHTML = `
+    <th scope="row" role="rowheader">${order.id} <time>${order.time}</time></th>
+    <td role="cell" class="customer">${order.name}</td>
+    <td role="cell" class="contents"><div class="products">${product(order)}<div>${order.items.map(item=>`<small>${item}</small>`).join('')}</div></div></td>
+    <td role="cell" class="amount"><span class="mobile-label" aria-hidden="true">Total</span>${order.total}</td>
+    <td role="cell" class="payment"><span class="mobile-label" aria-hidden="true">Pembayaran</span>${badge(order)}</td>
+    <td role="cell" class="fulfillment"><span class="mobile-label" aria-hidden="true">Pemenuhan</span><span class="stage">${order.stage}</span></td>
+    <td role="cell" class="action"><button class="open" data-testid="open-${order.id}" aria-label="Detail ${order.id}, ${order.name}" aria-haspopup="dialog">Detail ${icon('next')}</button></td>`;
+  order.row = row;
+  row.querySelector('button').addEventListener('click', event => openDetail(order, event.currentTarget));
+  $('rows').append(row);
+}
+function updateList() {
+  const term = search.value.trim().toLowerCase();
+  let count = 0;
+  for (const order of orders) {
+    const matches = order.id.toLowerCase().includes(term) || order.name.toLowerCase().includes(term);
+    order.row.hidden = !matches || !(payment.value === 'all' || order.pay === payment.value);
+    if (!order.row.hidden) count++;
+  }
+  const ready = listState === 'ready';
+  $('clear').disabled = !search.value && payment.value === 'all';
+  $('loading').hidden = listState !== 'loading';
+  $('load-error').hidden = listState !== 'error';
+  $('orders').hidden = !ready || !count;
+  $('empty').hidden = !ready || count > 0;
+  $('count').textContent = ready ? `${count} dari ${orders.length} pesanan dalam sampel` :
+    listState === 'loading' ? 'Memuat sampel…' : 'Jumlah hasil belum tersedia';
+}
+function clearFilters() {
+  search.value = '';
+  payment.value = 'all';
+  updateList();
+  search.focus();
+}
+function loadList() {
+  if (listState === 'loading' || detail.open) return;
+  const returnToSearch = document.activeElement === $('retry') || document.activeElement === $('refresh');
+  listState = 'loading';
+  $('refresh').disabled = true;
+  if (returnToSearch) search.focus({preventScroll:true});
+  updateList();
+  setTimeout(() => {
+    listState = failNextLoad ? 'error' : 'ready';
+    failNextLoad = false;
+    $('refresh').disabled = false;
+    updateList();
+  },650);
+}
+search.addEventListener('input', updateList);
+payment.addEventListener('change', updateList);
+for (const id of ['clear','reset']) $(id).addEventListener('click', clearFilters);
+for (const id of ['refresh','retry']) $(id).addEventListener('click', loadList);
+
+function eligible(order) {
+  return order?.id === 'KR-2048' && order.pay === 'paid' && order.stage === 'Perlu diproses';
+}
+function guidance(order) {
+  if (order.pay === 'hold') return '<strong>Pembayaran belum terkonfirmasi</strong>Jangan tagih ulang pelanggan atau siapkan pengiriman. Pesanan ditahan sampai pembayaran terkonfirmasi.';
+  if (order.pay === 'return') return '<strong>Refund masih ditinjau</strong>Status pembayaran “Dikembalikan” belum berarti refund selesai. Jangan proses refund lagi.';
+  if (eligible(order)) return '<strong>Pesanan bisa disiapkan</strong>Pembayaran sudah terkonfirmasi. Pastikan isi pesanan sesuai sebelum mulai mengemas.';
+  if (order.stage === 'Sedang dikemas') return '<strong>Pengemasan sudah dimulai</strong>Jangan siapkan paket kedua untuk pesanan ini.';
+  return '<strong>Pesanan siap dikirim</strong>Paket sudah disiapkan. Jangan buat pengiriman kedua.';
+}
+function openDetail(order, button) {
+  if (detail.open || listState !== 'ready' || order.row.hidden) return;
+  current = order;
+  opener = button;
+  $('detail-title').textContent = `Detail ${order.id}`;
+  $('summary').innerHTML = `
+    <div class="buyer"><strong>${order.name}</strong><span>Pesanan masuk <time>${order.time}</time></span></div>
+    <dl>
+      <div class="pair"><dt>Pembayaran</dt><dd>${badge(order)}</dd></div>
+      <div class="pair"><dt>Pemenuhan</dt><dd>${order.stage}</dd></div>
+    </dl>
+    <section class="items"><h3>Isi pesanan</h3>
+      <ul>${order.items.map((item,i)=>`<li class="products">${product(order,i)}${item}</li>`).join('')}</ul>
+      <dl><div class="pair"><dt>Total</dt><dd>${order.total}</dd></div></dl>
+    </section>
+    <p class="note ${order.pay}">${guidance(order)}</p>
+    ${eligible(order) ? '<button id="prepare" class="primary" data-testid="prepare" aria-haspopup="dialog">Siapkan pesanan</button>' : ''}`;
+  $('prepare')?.addEventListener('click', openApproval);
+  detail.showModal();
+  detail.scrollTop = 0;
+}
+function closeDetail() {
+  if (approval.open || saving) return;
+  detail.close();
+  $('summary').replaceChildren();
+  opener?.focus({preventScroll:true});
+  current = opener = null;
+}
+$('close').addEventListener('click',closeDetail);
+detail.addEventListener('cancel', event => { event.preventDefault(); closeDetail(); });
+detail.addEventListener('click', event => {
+  if (event.target === detail && event.clientX < detail.getBoundingClientRect().left) closeDetail();
+});
+function openApproval() {
+  if (!eligible(current) || approval.open || saving) return;
+  $('action-error').replaceChildren();
+  confirmButton.textContent = 'Mulai pengemasan';
+  approval.showModal();
+}
+function cancelApproval() {
+  if (saving) return;
+  approval.close();
+  $('prepare')?.focus();
+}
+approval.addEventListener('cancel', event => { event.preventDefault(); cancelApproval(); });
+cancelButton.addEventListener('click', cancelApproval);
+confirmButton.addEventListener('click', () => {
+  if (saving || !approval.open || !eligible(current)) return;
+  saving = true;
+  const order = current;
+  cancelButton.disabled = confirmButton.disabled = true;
+  $('action-error').replaceChildren();
+  $('progress').textContent = 'Sedang memproses perubahan status…';
+  confirmButton.innerHTML = '<span class="spinner" aria-hidden="true"></span>Memproses…';
+  setTimeout(() => {
+    saving = false;
+    cancelButton.disabled = confirmButton.disabled = false;
+    $('progress').textContent = '';
+    if (failNextAction) {
+      failNextAction = false;
+      $('action-error').innerHTML = '<p class="failure"><strong>Perubahan gagal disimpan.</strong> Status KR-2048 tetap “Perlu diproses”. Coba lagi atau batalkan.</p>';
+      confirmButton.textContent = 'Coba lagi';
+      confirmButton.focus();
+      return;
+    }
+    order.stage = 'Sedang dikemas';
+    order.row.querySelector('.stage').textContent = order.stage;
+    approval.close();
+    closeDetail();
+    $('announcement').innerHTML = `<div class="success">${icon('paid')}<span>${order.id} berhasil diperbarui. Status sekarang: ${order.stage}.</span><button class="icon-button" aria-label="Tutup pemberitahuan">${icon('close')}</button></div>`;
+    $('announcement').querySelector('button').addEventListener('click', () => {
+      $('announcement').replaceChildren();
+      if (order.row.hidden || listState !== 'ready') search.focus();
+      else order.row.querySelector('button').focus();
+    });
+    $('announcement').scrollIntoView({block:'nearest'});
+  },650);
+});
+if (failNextLoad) loadList(); else updateList();
+</script>
+</body>
+</html>

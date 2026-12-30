@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teh Melati 80 g · Daun Sore</title>
+<style>
+  :root {
+    --paper: #fbfaf5;
+    --ink: #183c30;
+    --green: #164d3b;
+    --quiet: #57665c;
+    --rule: #d8ded3;
+    --gold: #b27c32;
+    font: 100%/1.45 Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  * { box-sizing: border-box; }
+  body, h1, h2, p, figure { margin: 0; }
+  h1, h2, .brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+  button, a { color: inherit; font: inherit; touch-action: manipulation; }
+  button { cursor: pointer; border: 0; background: none; padding: 0; }
+  button[aria-disabled="true"] { cursor: default; }
+  :focus-visible { outline: 3px solid #a94b12; outline-offset: 4px; }
+  svg { display: block; }
+  .symbols, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .icon { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+  header { border-bottom: 1px solid var(--rule); }
+  .wrap { width: min(87%, 1160px); margin: auto; }
+  .bar, .brand, .basket-link, .stock, .stock-icons, .add, .clear { display: flex; align-items: center; }
+  .bar { justify-content: space-between; min-height: 90px; gap: 1rem; }
+  .brand { font-size: 2rem; letter-spacing: -.045em; gap: .6rem; line-height: 1; }
+  .brand svg { width: 1.32em; height: 1.32em; }
+  .basket-link { text-decoration: none; min-height: 46px; gap: .6rem; font-size: .94rem; font-weight: 600; }
+  .basket-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  #badge { background: var(--green); color: white; min-width: 1.6rem; line-height: 1.6rem; text-align: center; font-size: .81rem; border-radius: 50%; }
+  main.wrap { display: grid; grid-template-columns: 1.23fr 1fr; gap: clamp(48px, 7vw, 108px); align-items: center; padding: clamp(36px, 6.4vh, 76px) 0; }
+  figure { position: relative; overflow: hidden; border-radius: 18px; background: #e8c590; aspect-ratio: 600 / 660; }
+  figure > svg { position: absolute; height: 100%; width: auto; left: 50%; transform: translateX(-50%); overflow: visible; }
+  .details { min-width: 0; padding-right: 3%; }
+  h1 { font-size: clamp(3.4rem, 5.4vw, 5.2rem); line-height: 1.08; letter-spacing: -.055em; margin-left: -.035em; }
+  .unit-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5rem; color: var(--quiet); margin-top: .85rem; }
+  .unit-price strong { font-size: 1.57rem; font-weight: 600; letter-spacing: -.035em; color: var(--ink); }
+  .stock { gap: .65rem; margin-top: 1.15rem; font-size: .94rem; font-weight: 600; flex-wrap: wrap; }
+  .stock-icons { gap: 3px; color: var(--green); }
+  .stock-icons svg { width: 16px; height: 21px; }
+  .packed { color: #b1bcaf; }
+  .buy { border-top: 1px solid var(--rule); margin-top: 1.875rem; padding-top: 1.65rem; }
+  .selection { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: .65rem; }
+  .label { font-size: .95rem; color: var(--quiet); }
+  .stepper { display: inline-grid; grid-template-columns: repeat(3, 3.1rem); align-items: center; border: 1px solid #aab9ad; border-radius: 10px; margin-top: .65rem; text-align: center; background: #fffefa; }
+  .stepper button { min-height: 48px; display: grid; place-items: center; border-radius: 9px; }
+  .stepper button[aria-disabled="true"] { color: #8b968f; }
+  .stepper button:not([aria-disabled="true"]):hover { background: #e9eee5; }
+  .stepper .icon { width: 1.2rem; }
+  #quantity { font-size: 1.2rem; font-weight: 600; }
+  .choice { text-align: right; }
+  #subtotal { display: block; margin-top: .65rem; font-size: 1.62rem; letter-spacing: -.035em; line-height: 50px; }
+  .add { width: 100%; justify-content: center; gap: .7rem; margin-top: 1.45rem; min-height: 58px; padding: .8rem 1rem; border-radius: 10px; color: #fff; background: var(--green); font-weight: 600; font-size: 1.04rem; }
+  .add:not([aria-disabled="true"]):hover { background: #0a382a; }
+  .add:not([aria-disabled="true"]):active { background: #22684f; }
+  .add[aria-disabled="true"] { background: #52675c; }
+  .cart { margin-top: 1.85rem; background: #eef1e8; border-radius: 13px; padding: .9rem 1.45rem 1.35rem; scroll-margin-block: 1rem; }
+  .cart-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .65rem; }
+  h2 { font-size: 1.55rem; letter-spacing: -.03em; }
+  .clear { gap: .4rem; min-height: 44px; font-size: .9rem; text-decoration: underline; text-underline-offset: .22em; }
+  .clear .icon { width: 1.08rem; height: 1.08rem; }
+  .clear[aria-disabled="true"] { color: #606c61; text-decoration: none; }
+  .clear:not([aria-disabled="true"]):hover { color: #883217; }
+  .cart-row + .cart-row { border-top: 1px solid #d2dacd; margin-top: .35rem; padding-top: 1rem; }
+  #cart-total { font-size: 1.2rem; letter-spacing: -.02em; }
+  .stepper, #subtotal, #cart-total { font-variant-numeric: tabular-nums; }
+  @media (max-width: 980px) {
+    .wrap { width: 91%; }
+    main.wrap { grid-template-columns: 1.04fr 1fr; gap: 4vw; }
+    .details { padding: 0; }
+    figure { aspect-ratio: 4/5; }
+    .buy, .cart { margin-top: 1.3rem; }
+    .buy { padding-top: 1.3rem; }
+  }
+  @media (max-width: 750px) {
+    .wrap { width: min(calc(100% - 40px), 490px); }
+    .bar { min-height: 68px; }
+    .brand { font-size: 1.55rem; gap: .35rem; }
+    .basket-link { gap: .42rem; font-size: .86rem; }
+    .basket-link .icon { width: 1.25rem; }
+    main.wrap { display: block; padding: 20px 0 32px; }
+    figure { aspect-ratio: 1.32; border-radius: 13px; }
+    .details { padding-top: 1.25rem; }
+    h1 { font-size: clamp(2.7rem, 12vw, 3.65rem); }
+    .unit-price { margin-top: .35rem; font-size: .95rem; }
+    .unit-price strong { font-size: 1.32rem; }
+    .stock { margin-top: .7rem; font-size: .88rem; gap: .5rem; }
+    .stock-icons { gap: 2px; }
+    .stock-icons svg { width: 14px; height: 18px; }
+    .buy { margin-top: 1.1rem; padding-top: 1.05rem; }
+    .label { font-size: .89rem; }
+    .stepper { grid-template-columns: repeat(3, 45px); margin-top: .45rem; }
+    .stepper button { min-height: 44px; }
+    #subtotal { margin-top: .45rem; line-height: 46px; font-size: 1.4rem; }
+    .add { margin-top: 1.1rem; min-height: 53px; font-size: 1rem; }
+    .cart { margin-top: 1.15rem; padding: .55rem 1.1rem 1rem; }
+    .cart-row + .cart-row { padding-top: .75rem; margin-top: .2rem; }
+    h2 { font-size: 1.38rem; }
+  }
+  @media (max-width: 350px) {
+    .basket-link span { position: absolute; clip-path: inset(50%); }
+    .selection { grid-template-columns: 1fr; }
+    .choice { text-align: left; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    #subtotal { margin: 0; }
+  }
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <circle cx="24" cy="15" r="9.5" fill="#d29a40"/>
+      <path fill="currentColor" d="M2 17Q22 18 24 40 4 39 2 17M46 17Q29 18 25 33l1 7q18-2 20-23"/>
+      <path fill="none" stroke="#fbfaf5" stroke-width="1.4" d="M10 25Q21 33 25 42M38 25Q28 32 25 41"/>
+    </symbol>
+    <symbol id="bag" viewBox="0 0 24 24">
+      <path d="M4.6 7.5h14.8l1.25 12.2a1.5 1.5 0 0 1-1.5 1.7H4.85a1.5 1.5 0 0 1-1.5-1.7Z"/>
+      <path d="M8.4 9V6.2a3.6 3.6 0 0 1 7.2 0V9"/>
+    </symbol>
+    <symbol id="pack" viewBox="0 0 16 21">
+      <path d="M1 1H15L14.6 13 15.3 19.5Q8 21 .7 19.5L1.4 13Z" fill="currentColor"/>
+      <path d="M2 4H14M2 17.5H14" stroke="#fbfaf5"/>
+      <path d="M5 13Q4 8 11 7.5Q11 14 5 13" fill="#fbfaf5"/>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Daun Sore</div>
+    <a class="basket-link" href="#keranjang">
+      <svg class="icon" aria-hidden="true"><use href="#bag"/></svg>
+      <span>Keranjang</span><b id="badge">0</b><span class="sr-only">bungkus</span>
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" width="600" height="660" role="img" aria-labelledby="photo-title">
+      <title id="photo-title">Kemasan hijau tua Teh Melati Daun Sore 80 g, bergambar bunga melati putih dan matahari keemasan.</title>
+      <defs>
+        <linearGradient id="sand" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="#d8ac71"/><stop offset=".38" stop-color="#f6dca9"/><stop offset=".73" stop-color="#ecd09c"/><stop offset="1" stop-color="#c6975d"/>
+        </linearGradient>
+        <linearGradient id="foil">
+          <stop stop-color="#092d23"/><stop offset=".024" stop-color="#2c5544"/><stop offset=".047" stop-color="#123b2f"/><stop offset=".12" stop-color="#24533f"/>
+          <stop offset=".31" stop-color="#275941"/><stop offset=".63" stop-color="#17432f"/><stop offset=".88" stop-color="#103625"/><stop offset=".965" stop-color="#082d20"/><stop offset=".988" stop-color="#214937"/><stop offset="1" stop-color="#092c20"/>
+        </linearGradient>
+        <linearGradient id="sheen" x2=".4" y2="1">
+          <stop stop-color="#cee8ac" stop-opacity=".18"/><stop offset=".29" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#021c14" stop-opacity=".07"/><stop offset="1" stop-color="#021c14" stop-opacity=".5"/>
+        </linearGradient>
+        <linearGradient id="zip" x2="0" y2="1">
+          <stop stop-color="#021c13" stop-opacity=".4"/><stop offset=".24" stop-color="#94aa77" stop-opacity=".46"/><stop offset=".51" stop-color="#143529" stop-opacity=".5"/><stop offset=".73" stop-color="#a0ac7e" stop-opacity=".3"/><stop offset="1" stop-color="#021c13" stop-opacity=".7"/>
+        </linearGradient>
+        <linearGradient id="sun" x2=".4" y2="1">
+          <stop stop-color="#f5cd7f"/><stop offset="1" stop-color="#c9893f"/>
+        </linearGradient>
+        <linearGradient id="leaf" x2=".3" y2="1">
+          <stop stop-color="#94a349"/><stop offset=".5" stop-color="#607d32"/><stop offset=".52" stop-color="#395b25"/><stop offset="1" stop-color="#234124"/>
+        </linearGradient>
+        <radialGradient id="cream" cx=".33" cy=".3" r=".86">
+          <stop stop-color="#fffef5"/><stop offset=".55" stop-color="#fff9df"/><stop offset="1" stop-color="#ddd09b"/>
+        </radialGradient>
+        <filter id="blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+        <filter id="near" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="paper" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".61" numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <pattern id="crimp" width="3" height="4" patternUnits="userSpaceOnUse">
+          <path d="M1 0V4" stroke="#e3d699" stroke-opacity=".19"/><path d="M2 0V4" stroke="#00180e" stroke-opacity=".3"/>
+        </pattern>
+        <g id="sprig-shadow" fill="#6d582a">
+          <path d="M0 0Q138 18 300 188" fill="none" stroke="#6d582a" stroke-width="9"/>
+          <path d="M49 14Q140-36 227 11 131 37 49 14M90 31Q173 114 134 220 78 138 90 31M164 76Q240 43 343 113 239 122 164 76M213 111Q299 222 252 304 221 224 213 111M32 9Q58 109-9 165-9 70 32 9"/>
+        </g>
+        <g id="engraved">
+          <path d="M0 0Q28-38 84-14Q49 22 0 0Z" fill="currentColor" stroke="#e7cd88" stroke-width="1"/>
+          <path d="M0 0Q45-12 84-14M18-4l10-12M30-7l15-14M43-9l17-11M57-11l14-6M21-5l15 10M34-7l16 8M48-10l14 7M61-12l9 4" fill="none" stroke="#ebd29a" stroke-width=".95"/>
+        </g>
+        <g id="petal">
+          <path d="M0 1C-7-3-19-19-13-30C-10-38 3-41 9-34C18-25 9-8 0 1Z" fill="url(#cream)" stroke="#d4bd7f" stroke-width=".6"/>
+          <path d="M0-3Q-5-17-2-29M1-5Q4-19 7-23M-3-5Q-9-12-9-22" stroke="#c7a960" stroke-width=".7" opacity=".55" fill="none"/>
+        </g>
+        <g id="jasmine">
+          <use href="#petal"/><use href="#petal" transform="rotate(51)"/><use href="#petal" transform="rotate(103)"/><use href="#petal" transform="rotate(154)"/><use href="#petal" transform="rotate(206)"/><use href="#petal" transform="rotate(257)"/><use href="#petal" transform="rotate(309)"/>
+          <g transform="rotate(25) scale(.56)"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g>
+          <circle r="6" fill="#daa443"/><path d="m-4 2 3-6 2 5 4-1M-3-1l6 5" stroke="#fff1a0" stroke-width="2.5" fill="none"/>
+        </g>
+        <g id="fresh">
+          <path d="M0 0C26-48 92-49 136-8 100 4 63 53 0 0Z" fill="url(#leaf)"/>
+          <path d="M0 0Q76-7 132-8M28-2Q38-23 64-30M53-4Q67-22 86-28M79-6Q91-19 108-20M28-2Q47 18 61 21M51-4Q70 10 83 11M76-6Q89 2 103 4" fill="none" stroke="#b3bb69" stroke-width="1.1" opacity=".74"/>
+        </g>
+        <g id="branch">
+          <path d="M671 506Q553 582 389 599" fill="none" stroke="#48552a" stroke-width="4"/>
+          <use href="#fresh" transform="translate(528 569) rotate(-61) scale(1.15)"/>
+          <use href="#fresh" transform="translate(480 584) rotate(24) scale(1.18)"/>
+          <use href="#fresh" transform="translate(489 583) rotate(-112) scale(.85)"/>
+          <use href="#fresh" transform="translate(552 559) rotate(-5) scale(.99)"/>
+          <use href="#fresh" transform="translate(432 594) rotate(52) scale(.88)"/>
+          <use href="#jasmine" transform="translate(491 561) rotate(13) scale(1.32 1.12)"/>
+          <use href="#jasmine" transform="translate(429 593) rotate(-23) scale(.93 .76)"/>
+        </g>
+      </defs>
+
+      <!-- Late light on the tabletop, behind the pouch. -->
+      <path fill="url(#sand)" d="M-240-20H840V700H-240Z"/>
+      <g filter="url(#blur)" opacity=".33">
+        <use href="#sprig-shadow" transform="translate(-78 -23) rotate(19) scale(1.22)"/>
+        <use href="#sprig-shadow" transform="translate(738 68) scale(-1.08 1.08) rotate(10)"/>
+        <use href="#sprig-shadow" transform="translate(-170 455) rotate(-19)"/>
+      </g>
+      <path d="M-230 540 690 424 810 700H-230Z" fill="#ffe5ab" opacity=".26" filter="url(#blur)"/>
+      <ellipse cx="348" cy="582" rx="221" ry="33" fill="#673a16" opacity=".38" filter="url(#blur)"/>
+      <ellipse cx="307" cy="578" rx="159" ry="16" fill="#402a12" opacity=".65" filter="url(#near)"/>
+      <g transform="rotate(-2 300 550)">
+        <path id="pouch" d="M142 61Q142 56 147 56Q298 53 453 56Q458 56 458 61L458 85l-5 4 5 4-3 86Q454 282 464 411L469 548 465 568Q413 587 301 586Q189 586 135 569L131 550 136 414Q147 248 142 93l5-4-5-4Z" fill="url(#foil)"/>
+        <use href="#pouch" fill="url(#sheen)" style="mix-blend-mode:soft-light" opacity=".3"/>
+        <path d="M144 58Q300 55 456 58V80H144Z" fill="url(#crimp)"/>
+        <path d="M144 101Q300 98 456 101V113Q300 110 144 113Z" fill="url(#zip)"/>
+        <path d="M152 85Q302 82 448 85M144 119Q271 115 456 119" fill="none" stroke="#bdcb99" opacity=".36" stroke-width="1.6"/>
+        <path d="M144 115 167 144 156 306 150 175ZM457 115 437 162 449 277 448 153ZM135 556 174 490 144 560 194 535 149 572ZM464 558 440 476 452 554 406 533 445 575Z" fill="#021e13" opacity=".46"/>
+        <path d="M147 123 162 150 152 234ZM455 127 447 155 449 225ZM136 550 160 475 146 542 197 514 147 557ZM463 550 438 511 455 553 421 545 455 565Z" fill="#b1cca0" opacity=".14"/>
+        <path d="M137 562Q272 593 464 561L465 568Q330 607 135 569Z" fill="#001b11" opacity=".7"/>
+        <path d="M163 135Q154 433 151 550M438 135Q443 412 450 550" stroke="#bfd4a2" opacity=".18" fill="none"/>
+
+        <!-- Printed gold and ivory artwork. -->
+        <g fill="#f8edcb" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+          <text x="300" y="170" font-size="25" letter-spacing="1.2">Daun Sore</text>
+          <path d="M202 162h30m136 0h30" stroke="#dfb66c"/>
+          <circle cx="300" cy="296" r="87" fill="url(#sun)"/>
+          <circle cx="300" cy="296" r="95" stroke="#d7ac61" stroke-width="1" fill="none"/>
+          <g fill="none" stroke="#f1d38e" stroke-width="2.4">
+            <path d="M193 399Q318 363 367 239M224 390Q202 329 236 255M314 343Q382 352 419 301M269 364Q269 294 307 234"/>
+          </g>
+          <g color="#345c39">
+            <use href="#engraved" transform="translate(222 381) rotate(-110) scale(1.06)"/>
+            <use href="#engraved" transform="translate(219 328) rotate(-112) scale(.87)"/>
+            <use href="#engraved" transform="translate(223 301) rotate(-41) scale(.87)"/>
+            <use href="#engraved" transform="translate(272 316) rotate(-94) scale(1.06)"/>
+            <use href="#engraved" transform="translate(307 345) rotate(32) scale(1.15)"/>
+            <use href="#engraved" transform="translate(346 343) rotate(7) scale(1.05)"/>
+            <use href="#engraved" transform="translate(334 306) rotate(-14) scale(1.1)"/>
+            <use href="#engraved" transform="translate(349 279) rotate(-42) scale(.96)"/>
+            <use href="#engraved" transform="translate(260 365) rotate(25) scale(.9)"/>
+          </g>
+          <g color="#70803e">
+            <use href="#engraved" transform="translate(283 333) rotate(-37) scale(.86)"/>
+            <use href="#engraved" transform="translate(315 295) rotate(-81) scale(.8)"/>
+            <use href="#engraved" transform="translate(248 366) rotate(-144) scale(.83)"/>
+          </g>
+          <use href="#jasmine" transform="translate(260 340) rotate(12) scale(1.22)"/>
+          <use href="#jasmine" transform="translate(338 282) rotate(-13) scale(1.03)"/>
+          <use href="#jasmine" transform="translate(223 261) rotate(19) scale(.68)"/>
+          <text x="300" y="466" font-size="55" letter-spacing="-2.2">Teh Melati</text>
+          <path d="M238 493H288M312 493H362M300 489l4 4-4 4-4-4Z" stroke="#eac476" fill="#eac476"/>
+          <text x="300" y="532" font-family="Arial, sans-serif" font-size="18" letter-spacing="2">80 g</text>
+        </g>
+      </g>
+      <use href="#branch" transform="translate(8 14)" filter="url(#near)" opacity=".52" style="filter:brightness(.18) blur(6px)"/>
+      <use href="#branch"/>
+      <ellipse cx="112" cy="597" rx="42" ry="12" fill="#704013" opacity=".43" filter="url(#near)"/>
+      <use href="#jasmine" transform="translate(109 583) rotate(15) scale(1.04 .7)"/>
+      <path d="M161 613q9-22 31-17 8 15-31 17M53 542q-18-9-22 4 5 11 22-4" fill="url(#cream)"/>
+      <path d="M-210 0H810V660H-210Z" filter="url(#paper)" opacity=".16" style="mix-blend-mode:soft-light"/>
+    </svg>
+  </figure>
+
+  <section class="details" aria-labelledby="product">
+    <h1 id="product">Teh Melati</h1>
+    <p class="unit-price"><strong>Rp48.000</strong> per bungkus (80 g)</p>
+    <p class="stock" id="stock">
+      <span class="stock-icons" aria-hidden="true"><svg><use href="#pack"/></svg><svg><use href="#pack"/></svg><svg><use href="#pack"/></svg></span>
+      <span id="availability">Stok: 3 bungkus</span>
+    </p>
+    <div class="buy">
+      <div class="selection">
+        <div role="group" aria-labelledby="quantity-label" aria-describedby="availability">
+          <p class="label" id="quantity-label">Jumlah bungkus</p>
+          <div class="stepper">
+            <button id="minus" type="button" aria-label="Kurangi jumlah" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <span id="quantity">1</span>
+            <button id="plus" type="button" aria-label="Tambah jumlah"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+        </div>
+        <div class="choice"><p class="label">Total pilihan</p><strong id="subtotal">Rp48.000</strong></div>
+      </div>
+      <button class="add" id="add" type="button" aria-describedby="availability">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bag"/><path d="M9 14.4h6M12 11.4v6"/></svg>
+        <span id="add-label">Tambah ke keranjang</span>
+      </button>
+    </div>
+    <section class="cart" id="keranjang" tabindex="-1" aria-labelledby="cart-title">
+      <div class="cart-row">
+        <h2 id="cart-title">Keranjang</h2>
+        <button class="clear" type="button" id="clear" aria-label="Kosongkan keranjang" aria-disabled="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M5.5 6l1 14a1.4 1.4 0 0 0 1.4 1.3h8.2a1.4 1.4 0 0 0 1.4-1.3l1-14M9 6V3h6v3m-5 4v7m4-7v7"/></svg>
+          Kosongkan
+        </button>
+      </div>
+      <div class="cart-row"><span id="cart-count">0 bungkus</span><strong><span class="sr-only">Total keranjang: </span><span id="cart-total">Rp0</span></strong></div>
+    </section>
+    <p role="status" class="sr-only" id="status" aria-live="polite" aria-atomic="true"></p>
+  </section>
+</main>
+<script>
+  const price = 48000;
+  const stock = 3;
+  const key = 'daun-sore:melati-80g';
+  const get = id => document.getElementById(id);
+  const money = count => 'Rp' + (count * price).toLocaleString('id-ID');
+  const packets = document.querySelectorAll('.stock-icons svg');
+  let chosen = 1;
+  let cart = 0;
+
+  function validCount(value) {
+    const count = Number(value);
+    return Number.isInteger(count) && count >= 0 && count <= stock ? count : 0;
+  }
+
+  try { cart = validCount(localStorage.getItem(key)); }
+  catch { /* The cart still works in memory when storage is blocked. */ }
+
+  function render() {
+    const left = stock - cart;
+    chosen = Math.min(left, Math.max(1, chosen));
+    get('quantity').textContent = chosen;
+    get('subtotal').textContent = money(chosen);
+    get('badge').textContent = cart;
+    get('cart-count').textContent = `${cart} bungkus`;
+    get('cart-total').textContent = money(cart);
+    get('availability').textContent = !cart ? `Stok: ${stock} bungkus` : left
+      ? `Sisa stok: ${left} dari ${stock} bungkus`
+      : `Semua ${stock} bungkus sudah di keranjang.`;
+    packets.forEach((packet, index) => packet.classList.toggle('packed', index >= left));
+    // Keep focus on the active control when it reaches a limit.
+    get('minus').setAttribute('aria-disabled', chosen <= 1);
+    get('plus').setAttribute('aria-disabled', chosen >= left);
+    get('add').setAttribute('aria-disabled', !left);
+    get('add-label').textContent = left ? 'Tambah ke keranjang' : 'Batas stok tercapai';
+    get('clear').setAttribute('aria-disabled', !cart);
+  }
+
+  function adjust(delta) {
+    const next = chosen + delta;
+    if (next < 1 || next > stock - cart) return;
+    chosen = next;
+    render();
+    get('status').textContent = `Pilihan: ${chosen} bungkus, total ${money(chosen)}.`;
+  }
+
+  function updateCart(count, message) {
+    cart = count;
+    if (!cart) chosen = 1;
+    render();
+    get('status').textContent = `${message} Keranjang: ${cart} bungkus, total ${money(cart)}. ${get('availability').textContent}`;
+  }
+
+  function saveCart(count, message) {
+    if (!Number.isInteger(count) || count < 0 || count > stock || count === cart) return;
+    updateCart(count, message);
+    try { localStorage.setItem(key, String(cart)); }
+    catch { /* The current page retains the selection. */ }
+  }
+
+  get('minus').addEventListener('click', () => adjust(-1));
+  get('plus').addEventListener('click', () => adjust(1));
+  get('add').addEventListener('click', () => saveCart(cart + chosen, `${chosen} bungkus ditambahkan.`));
+  get('clear').addEventListener('click', () => saveCart(0, 'Keranjang dikosongkan.'));
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) updateCart(validCount(event.newValue), 'Keranjang diperbarui.');
+  });
+  render();
+</script>
+</body>
+</html>

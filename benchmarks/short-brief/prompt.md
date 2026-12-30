@@ -1,0 +1,1 @@
+Buat dashboard keuangan studio kreatif kecil yang bagus dan khas, buat cek tagihan klien dan arus kas bulan ini. Bahasa Indonesia, data contoh, nyaman di laptop dan HP. Buat satu index.html interaktif yang bisa dibuka offline tanpa dependensi.

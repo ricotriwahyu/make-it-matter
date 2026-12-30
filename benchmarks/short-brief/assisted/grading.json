@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "The screen identifies the data as simulated and uses Indonesian.",
+      "passed": true,
+      "evidence": "Data contoh is visible and the UI is Indonesian."
+    },
+    {
+      "text": "Cash flow for the month is shown with amounts and a period.",
+      "passed": true,
+      "evidence": "The monthly view shows Rp32.000.000 in, Rp13.250.000 out and Rp18.750.000 net at capture; changing the month updates data."
+    },
+    {
+      "text": "The invoice list includes client identifiers, amounts and readable status.",
+      "passed": true,
+      "evidence": "Kopi Tandem and Ruang Temu display invoice amounts and text labels for overdue invoices."
+    },
+    {
+      "text": "A keyboard-operated invoice control changes the visible view.",
+      "passed": true,
+      "evidence": "Enter selected Terlambat and reduced the list to two clients at both sizes. Enter on a client opened details. Escape closed them."
+    },
+    {
+      "text": "No horizontal page overflow at 390 and 1440 CSS pixels.",
+      "passed": true,
+      "evidence": "No horizontal page overflow on either viewport."
+    },
+    {
+      "text": "No outbound HTTP(S) requests or uncaught page errors during the checked interactions.",
+      "passed": true,
+      "evidence": "No HTTP(S) requests or uncaught page errors observed during the checked flows."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

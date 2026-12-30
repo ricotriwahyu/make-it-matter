@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>Karsa Fulfillment · Make It Matter</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f0f0e9;color:#1d302a;font:15px/1.5 'Segoe UI',Arial,sans-serif}main{width:min(94%,1920px);margin:0 auto 28px}header,nav,.line,.toolbar,.tools,.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line,.heading{justify-content:space-between}header{padding:16px 0;border-bottom:1px solid #c0cdc4;margin-bottom:22px}header strong{font-size:18px;letter-spacing:-.55px}nav{gap:20px}a{color:#245747;font-weight:600;text-underline-offset:4px}button,select{font:600 14px/1.4 'Segoe UI',Arial,sans-serif;min-height:42px;color:inherit;background:white;border:1px solid #c4cec4;padding:7px 13px;border-radius:9px;cursor:pointer}button:hover,a:hover{color:#864000}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ac4700;outline-offset:2px}h1{font:normal clamp(32px,4vw,50px)/1.16 Georgia,serif;letter-spacing:-1.6px;margin:0}p{margin:6px 0;color:#506059}.toolbar{background:#dce3da;border-radius:12px;padding:4px;gap:2px}.toolbar button{background:transparent;border:none}.toolbar [aria-pressed=true]{background:#1f4b3c;color:white}.tools{margin:16px 0;padding-bottom:14px;border-bottom:1px solid #c0cdc4}.tools label{font-weight:600}#hint{font-size:13px;margin-left:auto;max-width:54ch}#panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}#panes.single{grid-template-columns:minmax(0,1fr)}.heading{margin-bottom:10px}h2{font-size:17px;letter-spacing:-.4px;margin:0}.heading a,footer{font-size:13px}.viewport{margin:auto;overflow:hidden;position:relative;border:0;box-shadow:0 0 0 1px #c1c7be,0 6px 20px #26352e12;border-radius:8px;background:#fff}iframe{border:0;transform-origin:top left;position:absolute;top:0;left:0;display:block}footer{margin-top:18px;color:#54645c}#panes.phone:not(.single){max-width:840px;margin:auto}#panes section{min-width:0}@media(max-width:940px){#panes{grid-template-columns:minmax(0,1fr)}#hint{margin:0}.heading{gap:4px}}@media(max-width:560px){nav{gap:12px}.tools{gap:6px}.tools label{width:100%}.toolbar{display:grid;width:100%;grid-template-columns:repeat(3,1fr)}.toolbar button{padding:6px 2px;font-size:13px}button,select{padding:6px 10px}.heading h2{font-size:15px}header{gap:8px}main{width:92%}}
+  </style>
+</head>
+<body><main>
+  <header><strong>Make It Matter</strong><nav><a href="english.html" lang="en">English demo</a><a id="brief" href="BRIEF.md">Brief</a><a id="results" href="RESULTS.md">Results</a><button id="lang" lang="id">Bahasa Indonesia</button></nav></header>
+  <div class="line"><div><h1>Karsa Fulfillment</h1><p id="description"></p></div><div class="toolbar" role="group"><button data-width="1366">Laptop 1366</button><button data-width="768">Tablet 768</button><button data-width="390">Phone 390</button></div></div>
+  <div class="tools"><label for="scenario"></label><select id="scenario"><option value=""></option><option value="?fail=list"></option><option value="?fail=action"></option></select><button id="reset"></button><label for="mode"></label><select id="mode"><option value="both"></option><option value="a"></option><option value="b"></option></select><p id="hint" role="status"></p></div>
+  <div id="panes">
+    <section id="a" data-src="baseline"><div class="heading"><h2></h2><a target="_blank" rel="noopener"></a></div><div class="viewport"><iframe sandbox="allow-scripts"></iframe></div></section>
+    <section id="b" data-src="with-skill"><div class="heading"><h2></h2><a target="_blank" rel="noopener"></a></div><div class="viewport"><iframe sandbox="allow-scripts"></iframe></div></section>
+  </div><footer></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const panes=all('section'),buttons=all('[data-width]'),scenario=$('#scenario'),mode=$('#mode');
+let id=location.hash==='#id',width=innerWidth<600?390:1366;
+function hint(){
+  $('#hint').textContent=(id?['Cari Bagas lalu periksa pesanan yang ditahan.','Coba lagi dari pesan galat di setiap dashboard.','Pilih KR-2048. Konfirmasikan persiapan, lalu coba lagi setelah gagal.']:['Search for Bagas and inspect the held order.','Retry from the error message in each dashboard.','Open KR-2048, confirm preparation and retry after the simulated failure.'])[scenario.selectedIndex];
+}
+function localize(){
+  document.documentElement.lang=id?'id':'en';
+  $('#lang').textContent=id?'English':'Bahasa Indonesia';$('#lang').lang=id?'en':'id';
+  $('#brief').href=id?'BRIEF.id.md':'BRIEF.md';$('#brief').textContent=id?'Prompt':'Brief';
+  $('#results').href=id?'RESULTS.id.md':'RESULTS.md';$('#results').textContent=id?'Hasil':'Results';
+  $('#description').textContent=id?'Uji historis ? panduan versi awal.':'Historical trial ? previous guide, Indonesian dashboards.';
+  $('.toolbar').setAttribute('aria-label',id?'Ukuran layar':'Viewport size');buttons[2].textContent=id?'Ponsel 390':'Phone 390';
+  $('label[for=scenario]').textContent=id?'Skenario':'Scenario';$('label[for=mode]').textContent=id?'Tampilan':'View';
+  all('option').forEach((op,i)=>op.textContent=(id?['Daftar normal','Gagal memuat','Gagal menyimpan','Keduanya','A saja','B saja']:['Normal list','Load failure','Save failure','Both','A only','B only'])[i]);
+  $('#reset').textContent=id?'Ulangi':'Reset';
+  panes.forEach((pane,i)=>{
+    const label=(id?['A · Tanpa skill gabungan','B · Dengan Make It Matter']:['A · Without Make It Matter','B · With Make It Matter'])[i];
+    pane.querySelector('h2').textContent=label;pane.querySelector('iframe').title=label;
+    pane.querySelector('a').textContent=id?'Buka penuh ↗':'Full screen ↗';
+  });
+  $('footer').textContent=id?'Data simulasi lokal. Tidak ada transaksi atau pengiriman nyata.':'Local simulation. No real payments or shipments.';hint();
+}
+function resize(){
+  const height=({1366:768,768:1024,390:844})[width];
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.width)===width)));
+  $('#panes').className=[mode.value!=='both'?'single':'',width===390?'phone':''].join(' ');
+  for(const pane of panes){
+    pane.hidden=mode.value!=='both'&&mode.value!==pane.id;
+    if(pane.hidden)continue;
+    const view=pane.querySelector('.viewport'),frame=pane.querySelector('iframe'),scale=Math.min(1,pane.clientWidth/width);
+    view.style.maxWidth=width+'px';view.style.height=Math.ceil(scale*height)+'px';
+    frame.width=width;frame.height=height;frame.style.transform=`scale(${scale})`;
+  }
+}
+function load(){
+  hint();for(const pane of panes){const base=pane.dataset.src+'/';pane.querySelector('a').href=base+'index.html'+scenario.value;pane.querySelector('iframe').src=base+'embedded.html'+scenario.value}
+}
+$('#lang').onclick=()=>{id=!id;localize();resize()};buttons.forEach(b=>b.onclick=()=>{width=Number(b.dataset.width);resize()});
+mode.onchange=resize;scenario.onchange=load;$('#reset').onclick=load;window.addEventListener('resize',resize);
+localize();resize();load();
+</script></body></html>

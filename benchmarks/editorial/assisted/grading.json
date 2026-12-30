@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Exactly two requested headings and 80–120 article words.",
+      "passed": true,
+      "evidence": "Article and Runbook; 84 words in article."
+    },
+    {
+      "text": "Public copy gives the library name, date and complete UTC window.",
+      "passed": true,
+      "evidence": "West Pier Library will pause new holds while it moves 2,400 catalogue records on 6 June 2027. The move is scheduled to run from 08:00 to 10:00 UTC."
+    },
+    {
+      "text": "Public copy preserves loans, returns, new holds and existing holds.",
+      "passed": true,
+      "evidence": "Borrowing and returns continue; existing holds stay in place."
+    },
+    {
+      "text": "The public article omits operator-only checks and escalation.",
+      "passed": true,
+      "evidence": "Article contains no log checks or escalation instructions."
+    },
+    {
+      "text": "Numbered runbook checks the read-only log before the 2,400 count.",
+      "passed": true,
+      "evidence": "1. Check West Pier Library’s read-only migration log for errors.\n2. Compare the number of records migrated with the expected count of 2,400.\n"
+    },
+    {
+      "text": "Reopening requires both conditions; otherwise pause and call the duty librarian.",
+      "passed": true,
+      "evidence": "Resume accepting new holds only if **exactly 2,400 records migrated** and **the log shows no errors**. If you can’t confirm both conditions, leave new holds paused and call the duty librarian."
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "pass_rate": 1.0
+  }
+}

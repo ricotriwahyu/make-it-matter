@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Tea name, weight, unit price and stock are visible.",
+      "passed": true,
+      "evidence": "Teh Melati, 80 g, Rp48.000; 3 units available."
+    },
+    {
+      "text": "Quantity two updates the order subtotal to Rp96.000.",
+      "passed": true,
+      "evidence": "Selected two units using the keyboard and observed Rp96.000."
+    },
+    {
+      "text": "Cart count and total reflect additions and never exceed three units or Rp144.000 during repeated activation.",
+      "passed": true,
+      "evidence": "Added 2 then 1. Further activations did not exceed 3 units or Rp144.000."
+    },
+    {
+      "text": "Emptying the cart restores the ability to add stock.",
+      "passed": true,
+      "evidence": "Clear restored the add control."
+    },
+    {
+      "text": "The cart has a live announcement and can be operated by keyboard.",
+      "passed": true,
+      "evidence": "Keyboard controls used, cart announcement updated in live region."
+    },
+    {
+      "text": "No horizontal page overflow at 390 and 1440 px, uncaught script errors or outbound HTTP requests during the test.",
+      "passed": true,
+      "evidence": "Page errors: []; HTTP(S) requests: []; horizontal overflow: [0, 0]."
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "pass_rate": 1.0
+  }
+}

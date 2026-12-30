@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Three correct transfer IDs, amounts and recipients appear in the initial view.",
+      "passed": true,
+      "evidence": "Three IDs, names and amounts are present."
+    },
+    {
+      "text": "The pending filter leaves TR-61 and hides the other two.",
+      "passed": true,
+      "evidence": "Filtered body contains TR-61 without TR-60 or TR-59."
+    },
+    {
+      "text": "Keyboard opens a pending detail with no payment or resend action.",
+      "passed": true,
+      "evidence": "Enter opened details for TR-61. Visible buttons reviewed for charge/resend actions."
+    },
+    {
+      "text": "A status check blocks repeat activation and provides accessible failure feedback.",
+      "passed": true,
+      "evidence": "Check button guarded during wait; offline text in a live region."
+    },
+    {
+      "text": "Retry retains uncertainty; Escape restores focus and filter.",
+      "passed": true,
+      "evidence": "Status check recovered without sending; Escape retained filter and restored focus."
+    },
+    {
+      "text": "No horizontal document overflow, outbound HTTP requests or page exceptions at 390 and 1440 px.",
+      "passed": true,
+      "evidence": "Page errors: []; HTTP(S) requests: []; horizontal overflow: [0, 0, 0, 0]."
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "pass_rate": 1.0
+  }
+}

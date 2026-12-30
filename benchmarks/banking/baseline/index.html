@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aktivitas transfer · Arus</title>
+<style>
+:root{--ink:#142f34;--muted:#5d7176;--line:#e0e8e7;--teal:#006c60;--paper:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f5f8f8;font-size:16px}
+*{box-sizing:border-box}
+body,h1,h2,p,dl,dd{margin:0}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid #008a80;outline-offset:3px}
+button:disabled{cursor:wait}
+svg{display:block;flex:none}
+.symbols{position:absolute;height:0;width:0;overflow:hidden}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.bar{background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{width:min(100% - 80px,1000px);margin:auto}
+.bar .wrap,.brand,.team,.list-top,.filter,.action,.title-row,.badge,.profile,.primary,.feedback,.notice-title{display:flex;align-items:center}
+.bar .wrap,.list-top,.title-row{justify-content:space-between}
+.bar .wrap{height:76px}
+.brand{gap:9px;font-size:28px;font-weight:750;letter-spacing:-1.5px}
+.brand svg{width:36px;height:36px}
+.team{gap:11px;font-size:14px;font-weight:600;color:#344e52}
+.team span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#d9eee9;color:#116359;font-size:13px;font-weight:700}
+main{padding:48px 0 72px}
+h1{font-size:clamp(28px,3vw,36px);line-height:1.2;letter-spacing:-1.35px;font-weight:700;margin-bottom:25px}
+.summary{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;background:linear-gradient(108deg,#e1f5ef 5%,#d3f1e9 68%,#bde9df);box-shadow:inset 0 0 0 1px #00766012;padding:32px 36px;color:#103f3d}
+.flight{position:absolute;z-index:-1;right:0;top:0;height:100%;width:55%;pointer-events:none}
+.summary h2{font-size:24px;letter-spacing:-.7px;line-height:1.25}
+.summary p{font-size:15px;line-height:1.55;color:#3f605f;margin:8px 0 14px;max-width:55%}
+.action{gap:7px;color:#00695a;font-size:14px;font-weight:700;min-height:36px;margin-bottom:-6px;border-radius:3px}
+.action:hover{text-decoration:underline;text-underline-offset:4px}
+.action .icon{width:17px;height:17px;stroke-width:2.2}
+.list{margin-top:26px;border:1px solid var(--line);background:var(--paper);border-radius:20px;box-shadow:0 4px 14px #173d3b04,0 2px 3px #173d3b03;overflow:hidden}
+.list-top{min-height:79px;padding:14px 28px;gap:8px;flex-wrap:wrap}
+.list-top h2{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.5px}
+.count{background:#edf2f2;color:#50676b;font-size:13px;letter-spacing:0;border-radius:8px;min-width:25px;line-height:25px;text-align:center;font-weight:600}
+.filter{cursor:pointer;gap:9px;min-height:44px;color:#43595e;font-size:14px;font-weight:500;user-select:none}
+#pending{appearance:none;margin:0;width:18px;height:18px;border:1.5px solid #94a6a7;border-radius:5px;background:#fff;display:grid;place-content:center}
+#pending:checked{background:var(--teal);border-color:var(--teal)}
+#pending:checked:after{content:"";width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.filter:hover #pending{border-color:var(--teal)}
+.filter:has(:checked){color:var(--teal);font-weight:600}
+.grid{display:grid;grid-template-columns:2.1fr 1.15fr 1.75fr 1.15fr 20px;column-gap:18px;align-items:center;text-align:left;padding:0 28px}
+.head{border-top:1px solid #eaf0ef;background:#f8fafa;min-height:44px;font-size:13px;font-weight:500;color:var(--muted)}
+.head span:last-child,.amount{text-align:right}
+.row{width:100%;min-height:90px;border-top:1px solid #e9efee;font-size:15px}
+.row[hidden]{display:none}
+.row:hover,.row:focus-visible{background:#f5fbf9}
+.row:focus-visible{outline-offset:-4px;border-radius:9px}
+.profile{gap:14px;font-weight:600;letter-spacing:-.2px}
+.avatar{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:15px;background:#ddf3ed;color:#0e7065;font-size:14px;font-weight:650;letter-spacing:.1px}
+.avatar .icon{width:23px;height:23px;stroke-width:1.7}
+.rani{background:#efeafb;color:#73529e}
+.bayu{background:#e3effb;color:#3c6492}
+.id{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.amount{font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:-.2px}
+.badge{justify-self:start;gap:6px;width:fit-content;padding:6px 10px;border-radius:100px;font-size:13px;font-weight:600;line-height:1.3;background:#fff2d7;color:#875004}
+.badge .icon{width:15px;height:15px;stroke-width:2}
+.sent{background:#e2f6ec;color:#12724f}
+.failed{background:#feebeb;color:#ac373b}
+.chevron{color:#829594;justify-self:end;width:18px}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(440px,100% - 28px);border:none;padding:26px;border-radius:23px;color:var(--ink);background:white;box-shadow:0 25px 100px #0a282c35;max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:#0e262c69;backdrop-filter:blur(3px)}
+.title-row h2{font-size:21px;letter-spacing:-.6px}
+.close{display:grid;place-items:center;width:40px;height:40px;margin:-5px -6px -5px 0;border-radius:50%;color:#536669}
+.close:hover{background:#edf4f3}
+.recipient{display:flex;align-items:center;gap:13px;margin:26px 0 20px}
+.recipient strong{font-size:22px;letter-spacing:-.6px}
+.recipient p{color:var(--muted);font-size:14px;margin-top:3px}
+.recipient .avatar{width:50px;height:50px}
+dl{border-block:1px solid var(--line);padding:16px 0;font-size:14px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:13px 6px}
+dt{color:var(--muted)}
+dd{justify-self:end;font-weight:600}
+.notice{margin:20px 0 16px;padding:15px;border-radius:13px;font-size:14px;line-height:1.5;background:#fff7e7;color:#704809}
+.notice-title{font-weight:650;margin-bottom:5px}
+.primary{width:100%;min-height:48px;gap:9px;border-radius:12px;justify-content:center;font-weight:600;font-size:15px;color:white;background:var(--teal);margin-top:18px}
+.primary:hover{background:#00594f}
+.primary:disabled{background:#476c6b}
+.primary:disabled svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fine{font-size:13px;line-height:1.5;color:var(--muted);text-align:center;margin:12px auto 0;max-width:310px}
+.feedback{gap:9px;font-size:14px;line-height:1.5;color:var(--teal);align-items:flex-start}
+.feedback.error{color:#a62f34}
+.feedback svg{margin-top:1px}
+@media(max-width:820px){
+ .wrap{width:calc(100% - 44px)}.grid{padding:0 20px;column-gap:10px;grid-template-columns:1.7fr .8fr 1.6fr 1fr 16px}.list-top{padding-inline:20px}.profile{gap:9px}.badge{font-size:12px;padding:5px 8px}.summary{padding:28px}.flight{width:53%}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 36px)}.bar .wrap{height:64px}.brand{font-size:24px;gap:6px}.brand svg{width:31px;height:31px}.team{font-size:13px;gap:8px}.team span{width:32px;height:32px;font-size:12px}
+ main{padding:29px 0 40px}h1{margin-bottom:19px;letter-spacing:-1px}.summary{padding:21px 20px;border-radius:17px}.summary h2{font-size:20px;letter-spacing:-.6px}.summary p{font-size:14px;line-height:1.5;max-width:61%;margin:8px 0}.flight{height:135px;width:262px;top:auto;bottom:-4px;right:-43px}.action{font-size:13px;min-height:42px;margin-bottom:-9px}
+ .list{margin-top:20px;border-radius:17px}.list-top{padding:18px 16px 5px;display:block}.list-top h2{font-size:18px;gap:8px}.count{font-size:12px;min-width:22px;line-height:22px;border-radius:7px}.filter{font-size:14px;margin-top:3px;width:fit-content}
+ .head{display:none}.row{grid-template-columns:38px 1fr auto 12px;grid-template-rows:auto auto;gap:6px 9px;min-height:92px;padding:17px 15px;font-size:14px}.row .profile{display:contents}.row .avatar{grid-area:1/1/3/2;width:38px;height:38px;border-radius:13px;font-size:13px}.row .avatar svg{width:21px}.name{grid-area:1/2/2/3;align-self:end}.amount{grid-area:1/3/2/4;align-self:end}.id{grid-area:2/2/3/3;align-self:start;font-size:13px;line-height:23px}.badge{font-size:11px;gap:4px;padding:4px 7px}.row .badge{grid-area:2/3/3/4;justify-self:end;align-self:start}.badge .icon{width:14px;height:14px}.chevron{grid-area:1/4/3/5;width:15px}
+ dialog{padding:22px}.notice{padding:13px}
+}
+@media(max-width:375px){
+ .wrap{width:calc(100% - 24px)}.row{grid-template-columns:32px 1fr auto 10px;column-gap:6px;padding-inline:10px}.row .avatar{width:32px;height:34px;border-radius:10px}.summary{padding-inline:15px}.flight{right:-51px;width:233px;height:119px}.summary p{max-width:65%}.row .badge{padding-inline:5px}.row .name{grid-column:2/4;padding-right:83px}.row .amount{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.primary:disabled svg{animation:none}}
+@media(forced-colors:active){#pending{appearance:auto}.primary,.badge{border:1px solid}}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="success" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+ <symbol id="shop" viewBox="0 0 24 24"><path d="M4 11v9h16v-9M2 9l2-5h16l2 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0Zm5 0 1-5m4 5V4m5 5-1-5M9 20v-6h6v6"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M4 9a8.5 8.5 0 0 1 16 1M20 15a8.5 8.5 0 0 1-16-1"/></symbol>
+ <symbol id="offline" viewBox="0 0 24 24"><path d="m3 3 18 18M2 8q2-2 4-2.6M10 4q7-1 12 4M5 12q2-2 5-2.5M14 9.5q3 .5 5 2.5M8.5 16q3.5-3 7 0M12 20h.01"/></symbol>
+</svg>
+<header class="bar">
+ <div class="wrap">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#008777" d="M1 32 14.7 6.5a6 6 0 0 1 10.6 0L29 13.4c-10-.6-12.4 7-16.8 14.5A8 8 0 0 1 5 32Z"/><path fill="#005d55" d="M14.5 32c4-6.6 7-17.6 16.7-14.4L39 32h-6.5c-5.7 0-6.7-4.3-8.2-7.3C22.2 29 20 32 14.5 32Z"/></svg>Arus</div>
+  <div class="team"><span aria-hidden="true">TK</span>Tim Keuangan</div>
+ </div>
+</header>
+<main class="wrap">
+ <h1>Aktivitas transfer</h1>
+ <section class="summary" aria-labelledby="summary-title">
+  <svg class="flight" aria-hidden="true" viewBox="0 0 510 180" preserveAspectRatio="xMaxYMid meet">
+   <defs>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffce4"/><stop offset="1" stop-color="#f3ffe9" stop-opacity=".15"/></linearGradient>
+    <linearGradient id="wing" x2=".9" y2="1"><stop stop-color="#05b6a0"/><stop offset="1" stop-color="#00796d"/></linearGradient>
+    <linearGradient id="haze"><stop stop-color="#8cd9c9" stop-opacity="0"/><stop offset="1" stop-color="#72c9bb" stop-opacity=".65"/></linearGradient>
+   </defs>
+   <circle cx="367" cy="107" r="82" fill="url(#sun)"/>
+   <path d="M58 180Q150 100 266 142T510 78V190H58Z" fill="url(#haze)" opacity=".55"/>
+   <path d="M120 180Q255 172 308 142T510 124V190H120Z" fill="url(#haze)"/>
+   <path d="M49 152C144 166 215 98 173 85S139 176 276 101" stroke="#389b8e" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 7" fill="none"/>
+   <g fill="white" opacity=".93"><path d="M177 55q1-9 12-9c4-21 33-21 37-2q13-2 15 11Z"/><path d="M415 95q2-9 13-9c3-18 28-19 33-2q12-1 14 11Z"/><path d="m466 28 2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM250 123l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+   <g stroke-linejoin="round" stroke-width="2"><path d="m248 75 168-44-107 68Z" fill="#3bc9ae" stroke="#3bc9ae"/><path d="m309 99 6 39L416 31Z" fill="#005c58" stroke="#005c58"/><path d="m315 138 16-35 85-72Z" fill="#57d9be" stroke="#57d9be"/><path d="m324 103 92-72-43 100Z" fill="url(#wing)" stroke="#008b7b"/><path d="M309 99 416 31" stroke="#aeffdf"/></g>
+  </svg>
+  <h2 id="summary-title">1 transfer belum pasti</h2>
+  <p>TR-61 ke Toko Kertas masih menunggu konfirmasi.</p>
+  <button class="action" type="button" aria-haspopup="dialog" aria-label="Lihat detail TR-61">Lihat detail <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+ </section>
+ <section class="list" aria-labelledby="list-title">
+  <div class="list-top">
+   <h2 id="list-title">Transfer keluar <span class="count" aria-live="polite">3</span></h2>
+   <label class="filter"><input type="checkbox" id="pending" aria-controls="rows">Hanya yang belum pasti</label>
+  </div>
+  <div class="grid head" aria-hidden="true"><span>Penerima</span><span>ID transfer</span><span>Status</span><span>Jumlah</span></div>
+  <div id="rows">
+   <button type="button" class="grid row" id="tr61" aria-haspopup="dialog">
+    <span class="profile"><span class="avatar" aria-hidden="true"><svg class="icon"><use href="#shop"/></svg></span><span class="name">Toko Kertas</span></span>
+    <span class="id">TR-61</span><span class="badge"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Menunggu konfirmasi</span>
+    <span class="amount">Rp350.000</span><svg class="icon chevron" aria-hidden="true"><use href="#next"/></svg>
+   </button>
+   <button type="button" class="grid row" id="tr60" aria-haspopup="dialog">
+    <span class="profile"><span class="avatar rani" aria-hidden="true">RA</span><span class="name">Rani</span></span>
+    <span class="id">TR-60</span><span class="badge sent"><svg class="icon" aria-hidden="true"><use href="#success"/></svg>Terkirim</span>
+    <span class="amount">Rp100.000</span><svg class="icon chevron" aria-hidden="true"><use href="#next"/></svg>
+   </button>
+   <button type="button" class="grid row" id="tr59" aria-haspopup="dialog">
+    <span class="profile"><span class="avatar bayu" aria-hidden="true">BA</span><span class="name">Bayu</span></span>
+    <span class="id">TR-59</span><span class="badge failed"><svg class="icon" aria-hidden="true"><use href="#fail"/></svg>Gagal</span>
+    <span class="amount">Rp75.000</span><svg class="icon chevron" aria-hidden="true"><use href="#next"/></svg>
+   </button>
+  </div>
+ </section>
+</main>
+<dialog aria-labelledby="dialog-title" aria-describedby="explanation">
+ <div class="title-row"><h2 id="dialog-title">Detail transfer <span id="detail-id"></span></h2><button class="close" type="button" autofocus aria-label="Tutup detail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="recipient"><span class="avatar"></span><div><strong></strong><p></p></div></div>
+ <dl><dt>Jenis</dt><dd>Transfer keluar</dd><dt>Status</dt><dd id="detail-status"></dd></dl>
+ <div id="pending-info">
+  <div class="notice" id="explanation"><strong class="notice-title">Hasil transfer belum pasti</strong>Belum ada konfirmasi apakah dana sudah diterima Toko Kertas. Jangan kirim ulang agar tidak terjadi pembayaran ganda.</div>
+  <div id="message" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+  <button type="button" class="primary" id="check"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg><span>Periksa status</span></button>
+  <p class="fine">Pemeriksaan status gratis dan tidak mengirim ulang dana.</p>
+ </div>
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const rows = [...document.querySelectorAll('.row')];
+const pending = $('#pending'), uncertain = $('#tr61');
+const dialog = $('dialog'), check = $('#check'), message = $('#message');
+let opener, timer, attempted = false;
+
+function filterRows() {
+  for (const row of rows) row.hidden = pending.checked && row !== uncertain;
+  $('.count').textContent = rows.filter(row => !row.hidden).length;
+}
+pending.addEventListener('change', filterRows);
+filterRows();
+
+function openDetail(row, trigger) {
+  opener = trigger;
+  $('#detail-id').textContent = row.querySelector('.id').textContent;
+  $('.recipient .avatar').replaceWith(row.querySelector('.avatar').cloneNode(true));
+  $('.recipient strong').textContent = row.querySelector('.amount').textContent;
+  $('.recipient p').textContent = 'Ke ' + row.querySelector('.name').textContent;
+  $('#detail-status').replaceChildren(row.querySelector('.badge').cloneNode(true));
+  $('#pending-info').hidden = row !== uncertain;
+  if (row === uncertain) dialog.setAttribute('aria-describedby','explanation');
+  else dialog.removeAttribute('aria-describedby');
+  dialog.showModal();
+}
+for (const row of rows) row.addEventListener('click', () => openDetail(row, row));
+$('.action').addEventListener('click', event => openDetail(uncertain, event.currentTarget));
+$('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => {
+  clearTimeout(timer);
+  attempted = false;
+  check.disabled = false;
+  $('#check span').textContent = 'Periksa status';
+  message.replaceChildren();
+  opener.focus({preventScroll:true});
+});
+
+check.addEventListener('click', () => {
+  if (check.disabled) return;
+  check.disabled = true;
+  $('#check span').textContent = 'Memeriksa…';
+  message.classList.remove('error');
+  message.textContent = 'Sedang memeriksa status TR-61…';
+  timer = setTimeout(() => {
+    const offline = !attempted;
+    attempted = true;
+    message.classList.toggle('error', offline);
+    const icon = check.querySelector('svg').cloneNode(true);
+    icon.querySelector('use').setAttribute('href', offline ? '#offline' : '#success');
+    message.replaceChildren(icon, offline
+      ? 'Tidak ada koneksi internet. Status belum dapat diperiksa. Sambungkan kembali internet, lalu coba lagi.'
+      : 'Status berhasil diperiksa. TR-61 masih menunggu konfirmasi. Tidak ada biaya yang dikenakan.');
+    $('#check span').textContent = offline ? 'Coba lagi' : 'Periksa lagi';
+    check.disabled = false;
+    if (document.activeElement === document.body || document.activeElement === dialog) check.focus();
+  }, 400);
+});
+</script>
+</body>
+</html>

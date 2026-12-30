@@ -1,0 +1,70 @@
+{
+  "expectations": [
+    {
+      "text": "Daftar berisi lima ID dan nama yang diminta serta tiga angka ringkasan.",
+      "passed": true,
+      "evidence": "5 tombol detail dan nama; ringkasan 12, 3 dan Rp1.840.000."
+    },
+    {
+      "text": "Nama dan ID dapat dicari; filter pembayaran menghasilkan satu pesanan tertahan dan jumlah hasil yang benar.",
+      "passed": true,
+      "evidence": "nAyA: KR-2048; KR-2047 dan filter hold: 1 dari 5 pesanan dalam sampel"
+    },
+    {
+      "text": "Kombinasi filter tanpa hasil menampilkan pesan kosong dan dapat dihapus.",
+      "passed": true,
+      "evidence": "Filter hold + Naya: kosong, setelah dihapus: 5."
+    },
+    {
+      "text": "Detail KR-2047 menunjukkan pembayaran belum pasti tanpa aksi menyiapkan barang.",
+      "passed": true,
+      "evidence": "KR-2047: Belum terkonfirmasi, Ditahan; tidak ada aksi persiapan aktif."
+    },
+    {
+      "text": "Escape menutup detail, memulihkan fokus dan mempertahankan filter.",
+      "passed": true,
+      "evidence": "Enter membuka detail; Escape kembali ke KR-2047 dengan filter aktif."
+    },
+    {
+      "text": "KR-2044, KR-2045 dan KR-2046 tidak bisa diproses ulang; status refund tetap ditinjau.",
+      "passed": true,
+      "evidence": "Semua pesanan selain KR-2048 hanya untuk diperiksa."
+    },
+    {
+      "text": "Pembatalan dan Escape dari konfirmasi tidak mengubah status KR-2048.",
+      "passed": true,
+      "evidence": "Escape dan Batal mengembalikan detail dengan status Perlu diproses."
+    },
+    {
+      "text": "Konfirmasi ganda dibatasi; status KR-2048 berubah tepat ke Sedang dikemas dan tidak bisa diproses lagi.",
+      "passed": true,
+      "evidence": "Tombol konfirmasi tidak lagi aktif saat proses; buka ulang: Sedang dikemas."
+    },
+    {
+      "text": "Simulasi gagal memuat menampilkan pemulihan; mencoba lagi mengembalikan lima pesanan.",
+      "passed": true,
+      "evidence": "Gagal muat, coba lagi, lima tombol detail tersedia."
+    },
+    {
+      "text": "Simulasi gagal menyimpan tidak mengubah status dan dapat dicoba lagi hingga berhasil.",
+      "passed": true,
+      "evidence": "Konfirmasi pertama gagal; pada percobaan kedua status menjadi Sedang dikemas."
+    },
+    {
+      "text": "Pada lebar 1366, 768 dan 390 px, daftar serta detail dapat diakses tanpa halaman meluber secara horizontal.",
+      "passed": true,
+      "evidence": "Lebar daftar dan detail: 1366, 768, 390 px."
+    },
+    {
+      "text": "Tidak ada permintaan keluar atau galat JavaScript yang teramati selama pengujian.",
+      "passed": true,
+      "evidence": "0 permintaan HTTP(S) dan 0 galat halaman selama skenario uji."
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "pass_rate": 1.0
+  }
+}
