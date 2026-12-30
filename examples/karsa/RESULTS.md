@@ -1,19 +1,19 @@
 # Karsa Fulfillment: comparing two working dashboards
 
-> **Historical comparison.** Build B used the [earlier Indonesian guide](original-guide.md), then called Rapi Karya. The new modular edition was not used. See [current trials](../../benchmarks/README.md).
+> **Historical comparison.** Build B used an [earlier Indonesian edition of Make It Matter](original-guide.md), before the guide was split into modules. See [current trials](../../benchmarks/README.md).
 
 [English](RESULTS.md) · [Bahasa Indonesia](RESULTS.id.md) · [Brief](BRIEF.md) · [Test procedure](TESTING.md)
 
 ![The same unconfirmed order in both mobile layouts](detail.png)
 
-Two independent sessions received the [same Indonesian brief](BRIEF.id.md). Only B was given the Indonesian Rapi Karya skill. Each session produced one prototype. Both had the same records, payment rules, test selectors, recovery scenarios and viewport targets. The English guide was translated afterward.
+Two independent sessions received the [same Indonesian brief](BRIEF.id.md). Only B was given the Indonesian Make It Matter skill. Each session produced one prototype. Both had the same records, payment rules, test selectors, recovery scenarios and viewport targets. The English guide was translated afterward.
 
 Download the repository and open `examples/karsa/index.html` for a local comparison. The surrounding page can switch languages. Inside the dashboards, all order labels remain in Indonesian. The controls operate on simulated data. No real orders, payments or refunds are processed.
 
 | Build | Desktop | Tablet | Mobile | Specification (ID) | Evidence |
 |---|---|---|---|---|---|
 | A · Baseline | [Desktop](baseline/desktop.png) | [Tablet](baseline/tablet.png) | [Phone](baseline/mobile.png) | [Design A](baseline/desain.md) | [Checks](baseline/grading.json), [layout](baseline/layout.json) |
-| B · Rapi Karya | [Desktop](with-skill/desktop.png) | [Tablet](with-skill/tablet.png) | [Phone](with-skill/mobile.png) | [Design B](with-skill/desain.md) | [Checks](with-skill/grading.json), [layout](with-skill/layout.json) |
+| B · Make It Matter | [Desktop](with-skill/desktop.png) | [Tablet](with-skill/tablet.png) | [Phone](with-skill/mobile.png) | [Design B](with-skill/desain.md) | [Checks](with-skill/grading.json), [layout](with-skill/layout.json) |
 
 ## Design trade-off
 
@@ -28,7 +28,7 @@ The checks exercise behavior in Microsoft Edge using Playwright. The geometry ch
 ## Results
 <!-- results -->
 
-| Check | A · Baseline | B · Rapi Karya |
+| Check | A · Baseline | B · Make It Matter |
 |---|---:|---:|
 | Records and store totals | Pass | Pass |
 | Search, filter and count | Pass | Pass |

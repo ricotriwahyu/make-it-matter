@@ -2,6 +2,8 @@
 
 ## 0.1.0 — 2026-12-30
 
+- Added a bilingual live demo gallery and refreshed the historical comparison labels, source notes and screenshots to use Make It Matter consistently.
+
 - Expanded both READMEs with mobile interaction screenshots, skill usage examples and a short-brief design exercise.
 - Added a critique pass for sparse briefs and a decision table for common visual patterns. Preserved the original trial inputs alongside punctuation-corrected copies.
 

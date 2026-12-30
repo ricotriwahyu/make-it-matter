@@ -1,19 +1,19 @@
 # Karsa Fulfillment: perbandingan dua dashboard operasional
 
-> **Perbandingan historis.** Versi B memakai [panduan Indonesia sebelumnya](original-guide.md), saat itu bernama Rapi Karya. Edisi modular belum dipakai. Lihat [uji terbaru](../../benchmarks/README.md).
+> **Perbandingan historis.** Versi B memakai [Make It Matter edisi awal dalam bahasa Indonesia](original-guide.md), sebelum panduan dibagi menjadi modul. Lihat [uji terbaru](../../benchmarks/README.md).
 
 [English](RESULTS.md) · [Bahasa Indonesia](RESULTS.id.md) · [Prompt](BRIEF.id.md) · [Prosedur uji dalam bahasa Inggris](TESTING.md)
 
 ![Pesanan tertahan yang sama di kedua tampilan seluler](detail.png)
 
-Dua sesi independen mendapat brief Indonesia yang sama. Hanya B yang diberi Rapi Karya versi Indonesia. Setiap sesi membuat satu prototipe dengan data, aturan pembayaran, selector uji, simulasi galat dan target ukuran yang sama. Panduan Inggris diterjemahkan sesudahnya.
+Dua sesi independen mendapat brief Indonesia yang sama. Hanya B yang diberi Make It Matter versi Indonesia. Setiap sesi membuat satu prototipe dengan data, aturan pembayaran, selector uji, simulasi galat dan target ukuran yang sama. Panduan Inggris diterjemahkan sesudahnya.
 
 Setelah mengunduh repositori, buka `examples/karsa/index.html` untuk membandingkan kedua dashboard. Bahasa halaman pembanding dapat diganti. Teks dashboard tetap menggunakan bahasa Indonesia. Semua pesanan dan transaksi adalah simulasi lokal.
 
 | Versi | Laptop | Tablet | Ponsel | Spesifikasi | Bukti |
 |---|---|---|---|---|---|
 | A · Tanpa skill gabungan | [Laptop](baseline/desktop.png) | [Tablet](baseline/tablet.png) | [Ponsel](baseline/mobile.png) | [Desain A](baseline/desain.md) | [Uji](baseline/grading.json), [layout](baseline/layout.json) |
-| B · Dengan Rapi Karya | [Laptop](with-skill/desktop.png) | [Tablet](with-skill/tablet.png) | [Ponsel](with-skill/mobile.png) | [Desain B](with-skill/desain.md) | [Uji](with-skill/grading.json), [layout](with-skill/layout.json) |
+| B · Dengan Make It Matter | [Laptop](with-skill/desktop.png) | [Tablet](with-skill/tablet.png) | [Ponsel](with-skill/mobile.png) | [Desain B](with-skill/desain.md) | [Uji](with-skill/grading.json), [layout](with-skill/layout.json) |
 
 ## Perbedaan desain
 
@@ -28,7 +28,7 @@ Pemeriksaan dilakukan di Microsoft Edge dengan Playwright. Pengukuran tata letak
 ## Hasil
 <!-- results -->
 
-| Pemeriksaan | A · Tanpa skill gabungan | B · Rapi Karya |
+| Pemeriksaan | A · Tanpa skill gabungan | B · Make It Matter |
 |---|---:|---:|
 | Daftar dan ringkasan toko | Lulus | Lulus |
 | Pencarian, filter dan jumlah | Lulus | Lulus |

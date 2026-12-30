@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore Make It Matter through four working designs, a historical dashboard and six paired trials.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Make It Matter · Live demos</title>
+<link rel="icon" href="assets/mark.svg">
+<style>
+*{box-sizing:border-box}body{background:#f5f1e6;color:#20241f;margin:0;font:16px/1.5 Arial,Helvetica,sans-serif}main{width:min(92%,1370px);margin:auto}a,button{color:inherit;font:600 15px/1.4 Arial;text-underline-offset:4px}a:hover{color:#a12d12}a:focus-visible,button:focus-visible{outline:3px solid #bc3619;outline-offset:4px}header,nav,.brand,.links,.choices,footer{display:flex;gap:18px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between;padding:20px 0;border-bottom:1px solid #bdbdb0}.brand{font-weight:800;letter-spacing:-.9px;font-size:22px;gap:10px}.brand img{width:39px}button{background:none;cursor:pointer;border:1px solid #a4a499;padding:10px 15px;border-radius:7px;min-height:44px}button:hover{background:#ffe2ce}.choices{gap:6px;margin:28px 0 24px}.choices button{border-color:transparent}.choices [aria-pressed=true]{color:#fff;background:#20241f}section{display:grid;grid-template-columns: minmax(240px,1fr) minmax(0,2.2fr);align-items:center;gap:4%}.small{font:600 13px/1.5 monospace;letter-spacing:1px;color:#a12d12;text-transform:uppercase}h1{font-size:clamp(52px,6vw,94px);letter-spacing:-.075em;line-height:.94;margin:16px 0 24px;text-wrap:balance}p{font-size:18px;max-width:39ch;margin:0 0 28px}.links{gap:15px}.go{padding:14px 18px;background:#ff6038;text-decoration:none;border-radius:7px;font-weight:bold}.go:hover{background:#20241f;color:white}.preview{position:relative;display:block;border:1px solid #c3bfb2;box-shadow:6px 6px #20241f;border-radius:4px;overflow:hidden}.preview img{display:block;width:100%;height:auto}.note{color:#54584e;display:block;font-size:14px;margin:22px 0 0}footer{margin:40px 0 20px;border-top:1px solid #bdbdb0;border-bottom:0;font-size:14px}footer a{font-size:14px}@media(max-width:850px){section{display:flex;flex-direction:column;align-items:stretch;gap:24px}.copy{display:contents}.small{order:0}h1{order:1;margin:-12px 0 0;font-size:clamp(45px,12vw,70px)}.preview{order:2;box-shadow:3px 3px #20241f}p{order:3;margin:0;max-width:58ch;font-size:16px}.links{order:4}.note{order:5;margin:0}.choices{margin:16px 0 22px;gap:3px}.choices button{padding:8px 10px;font-size:14px}header,nav{gap:12px}header{padding:15px 0}footer{margin-top:25px}}@media(max-width:520px){nav{width:100%;justify-content:space-between}nav a,nav button{font-size:14px}nav button{padding:8px}.preview{max-width:390px;margin:auto;width:100%}.preview img{max-height:49vh;object-fit:cover;object-position:top}.links{gap:12px}.links a{font-size:14px}}
+</style></head>
+<body><main>
+<header><div class="brand"><img src="assets/mark.svg" alt="">Make It Matter</div><nav><a id="compare" href="benchmarks/index.html">Compare A/B</a><a href="https://github.com/ricotriwahyu/make-it-matter">GitHub</a><button id="lang" lang="id">Indonesia</button></nav></header>
+<div class="choices" role="group" aria-label="Demos"><button aria-pressed="true">Press Room</button><button>Daun Sore</button><button>Arus</button><button>Studio Sela</button><button>Karsa</button></div>
+<section aria-live="polite"><div class="copy"><div class="small">01 / 05 · Print fair</div><h1>Press Room</h1><p>Find the workshop time. Open the visit schedule, then press Escape to return to the poster.</p><div class="links"><a class="go" href="benchmarks/poster/assisted/index.html">Open demo ↗</a><a id="brief" href="https://github.com/ricotriwahyu/make-it-matter/blob/main/benchmarks/poster/prompt.md">Read brief</a></div><span class="note">Interactive prototype · English</span></div>
+<a class="preview" href="benchmarks/poster/assisted/index.html"><picture><source media="(max-width:520px)" srcset="benchmarks/poster/assisted/mobile.png"><img src="benchmarks/poster/assisted/desktop.png" alt="Press Room"></picture></a></section>
+<footer><span id="about">v0.1.0 · Sample data. No real payments or transfers.</span><a id="download" href="https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.1.0">Get the skill ↗</a></footer>
+</main>
+<script>
+const demos=[
+ ['poster','Print fair','Pameran cetak','Find the workshop time. Open the visit schedule, then press Escape to return to the poster.','Cari jam lokakarya. Buka jadwal kunjungan, lalu tekan Escape untuk kembali ke poster.'],
+ ['product','Tea shop','Toko teh','Add two packets, then one more. Check the stock limit and clear your cart.','Tambahkan dua bungkus, lalu satu lagi. Periksa batas stok dan kosongkan keranjang.'],
+ ['banking','Transfer activity','Aktivitas transfer','Filter pending transfers. Inspect TR-61 and retry the simulated offline status check.','Saring transfer yang belum pasti. Buka TR-61 dan coba lagi setelah simulasi koneksi putus.'],
+ ['short-brief','Studio finances','Keuangan studio','Switch the month, filter invoices by status and inspect a client’s invoice.','Ganti bulan, saring tagihan menurut status dan buka rincian tagihan klien.'],
+ ['karsa','Order desk · Earlier guide','Pesanan · Panduan awal','Compare two order desks. Open KR-2047 to see why a shipment is on hold.','Bandingkan dua dashboard. Buka KR-2047 untuk melihat alasan pengiriman ditahan.']
+];
+const $=s=>document.querySelector(s),buttons=[...document.querySelectorAll('.choices button')];
+function render(){
+ const [locale,slug]=location.hash.slice(1).split('/'),id=locale==='id',i=Math.max(0,demos.findIndex(d=>d[0]===slug)),d=demos[i],name=buttons[i].textContent;
+ const base=i===4?'examples/karsa/':'benchmarks/'+d[0]+'/assisted/',url=base+'index.html'+(i===4&&id?'#id':'');
+ document.documentElement.lang=id?'id':'en';document.title='Make It Matter · '+name;
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+ $('#lang').lang=id?'en':'id';$('#lang').textContent=id?'English':'Indonesia';$('#compare').textContent=id?'Bandingkan A/B':'Compare A/B';$('#compare').href='benchmarks/index.html'+(id?'#id':'');
+ $('.small').textContent=`0${i+1} / 05 · ${d[id?2:1]}`;$('h1').textContent=name;$('p').textContent=d[id?4:3];
+ $('.go').href=url;$('.go').textContent=id?'Buka demo ↗':'Open demo ↗';$('.preview').href=url;
+ $('source').srcset=base+'mobile.png';$('.preview img').src=base+'desktop.png';$('.preview img').alt=(id?'Buka demo ':'Open demo ')+name;
+ $('#brief').href='https://github.com/ricotriwahyu/make-it-matter/blob/main/'+(i===4?'examples/karsa/BRIEF'+(id?'.id':'')+'.md':'benchmarks/'+d[0]+'/prompt.md');$('#brief').textContent=id?'Lihat prompt':'Read brief';
+ $('.note').textContent=(id?'Prototipe interaktif':'Interactive prototype')+' · '+(i===0?'English':'Bahasa Indonesia');
+ $('#about').textContent='v0.1.0 · '+(id?'Data contoh. Tidak ada transaksi nyata.':'Sample data. No real payments or transfers.');$('#download').textContent=id?'Unduh skill ↗':'Get the skill ↗';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{location.hash=document.documentElement.lang+'/'+demos[i][0]});
+$('#lang').onclick=()=>{location.hash=(document.documentElement.lang==='id'?'en':'id')+'/'+demos[buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')][0]};
+addEventListener('hashchange',render);render();
+</script></body></html>

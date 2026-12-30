@@ -1,14 +1,14 @@
-# Archived input ? historical Karsa trial
+# Make It Matter · Historical Karsa trial
 
-This is the original Indonesian instruction text, for reproducibility only. It is not an installable edition. [Source notes](../../locales/id/make-it-matter/SUMBER.md).
+This snapshot preserves the earlier Indonesian instructions. The title and skill ID use the current project name. For installation, use the [modular guide](../../locales/id/make-it-matter/SKILL.md). [Source notes](../../locales/id/make-it-matter/SUMBER.md).
 
 ```markdown
 ---
-name: rapi-karya
+name: make-it-matter
 description: "Gabungan panduan menulis alami, UI/UX web dan mobile, game development, simplifikasi kode, audit, review, dan persiapan PR. Gunakan untuk menghilangkan gaya AI, memperjelas pesan, merancang atau memoles layar, memperbaiki game feel dan performa, meninjau utang teknis, atau membandingkan sebelum dan sesudah. Also for unslop, UI polish, game tuning, code simplification and review."
 ---
 
-# Rapi Karya
+# Make It Matter
 
 Kerjakan tujuan pengguna dalam bahasa dan format yang diminta. Pilih bagian yang relevan saja. Gunakan fakta dari bahan, label produk dan konvensi proyek. Jangan gunakan setiap panduan sekaligus hanya karena tersedia.
 

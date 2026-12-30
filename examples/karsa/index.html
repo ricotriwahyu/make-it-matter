@@ -28,15 +28,16 @@ function hint(){
 function localize(){
   document.documentElement.lang=id?'id':'en';
   $('#lang').textContent=id?'English':'Bahasa Indonesia';$('#lang').lang=id?'en':'id';
-  $('#brief').href=id?'BRIEF.id.md':'BRIEF.md';$('#brief').textContent=id?'Prompt':'Brief';
-  $('#results').href=id?'RESULTS.id.md':'RESULTS.md';$('#results').textContent=id?'Hasil':'Results';
-  $('#description').textContent=id?'Uji historis ? panduan versi awal.':'Historical trial ? previous guide, Indonesian dashboards.';
+  const docs=location.protocol==='https:'?'https://github.com/ricotriwahyu/make-it-matter/blob/main/examples/karsa/':'';
+  $('#brief').href=docs+(id?'BRIEF.id.md':'BRIEF.md');$('#brief').textContent=id?'Prompt':'Brief';
+  $('#results').href=docs+(id?'RESULTS.id.md':'RESULTS.md');$('#results').textContent=id?'Hasil':'Results';
+  $('#description').textContent=id?'Uji historis · Make It Matter versi awal.':'Historical trial · earlier Make It Matter guide, Indonesian dashboards.';
   $('.toolbar').setAttribute('aria-label',id?'Ukuran layar':'Viewport size');buttons[2].textContent=id?'Ponsel 390':'Phone 390';
   $('label[for=scenario]').textContent=id?'Skenario':'Scenario';$('label[for=mode]').textContent=id?'Tampilan':'View';
   all('option').forEach((op,i)=>op.textContent=(id?['Daftar normal','Gagal memuat','Gagal menyimpan','Keduanya','A saja','B saja']:['Normal list','Load failure','Save failure','Both','A only','B only'])[i]);
   $('#reset').textContent=id?'Ulangi':'Reset';
   panes.forEach((pane,i)=>{
-    const label=(id?['A · Tanpa skill gabungan','B · Dengan Make It Matter']:['A · Without Make It Matter','B · With Make It Matter'])[i];
+    const label=(id?['A · Tanpa Make It Matter','B · Dengan Make It Matter']:['A · Without Make It Matter','B · With Make It Matter'])[i];
     pane.querySelector('h2').textContent=label;pane.querySelector('iframe').title=label;
     pane.querySelector('a').textContent=id?'Buka penuh ↗':'Full screen ↗';
   });

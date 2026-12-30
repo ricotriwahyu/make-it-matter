@@ -2,6 +2,8 @@
 
 **v0.1.0 · Public preview**　 [Bahasa Indonesia](README.id.md) · [Quick start](#quick-start) · [Gallery](#gallery) · [Test results](benchmarks/RESULTS.md) · [Sources](skills/make-it-matter/SOURCES.md)
 
+**[Open live demos ↗](https://ricotriwahyu.github.io/make-it-matter/)** · [Compare A/B](https://ricotriwahyu.github.io/make-it-matter/benchmarks/) · [Download v0.1.0](https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.1.0)
+
 ![Make It Matter. Every word, pixel and line of code earns its place.](assets/banner.svg)
 
 **One agent skill for writing, interface design, games and code review.** Before cutting a detail, ask what someone would lose. On a poster, the illustration may be the reason people remember the event. On a transfer screen, the most important detail may be the sentence that stops someone sending money twice.
@@ -11,6 +13,8 @@ The [English](skills/make-it-matter/SKILL.md) and [Indonesian](locales/id/make-i
 **Try it:** `Use make-it-matter to review this screen on a phone. Keep the strongest brand detail, find one risky interaction and show how to test the fix.`
 
 ## Gallery
+
+Try a prototype in your browser: [Press Room](https://ricotriwahyu.github.io/make-it-matter/benchmarks/poster/assisted/) · [Daun Sore](https://ricotriwahyu.github.io/make-it-matter/benchmarks/product/assisted/) · [Arus](https://ricotriwahyu.github.io/make-it-matter/benchmarks/banking/assisted/) · [Studio Sela](https://ricotriwahyu.github.io/make-it-matter/benchmarks/short-brief/assisted/) · [Karsa](https://ricotriwahyu.github.io/make-it-matter/examples/karsa/)
 
 **These are browser screenshots of working prototypes.** Each screen in this opening gallery comes from a session given Make It Matter. The paired comparisons below include both conditions. Click any image to inspect it at full size.
 

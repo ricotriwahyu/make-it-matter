@@ -2,6 +2,8 @@
 
 **v0.1.0 · Pratinjau publik**　 [English](README.md) · [Mulai](#mulai) · [Galeri](#galeri) · [Hasil uji](benchmarks/RESULTS.id.md) · [Sumber](locales/id/make-it-matter/SUMBER.md)
 
+**[Buka demo langsung ↗](https://ricotriwahyu.github.io/make-it-matter/#id/poster)** · [Bandingkan A/B](https://ricotriwahyu.github.io/make-it-matter/benchmarks/#id) · [Unduh v0.1.0](https://github.com/ricotriwahyu/make-it-matter/releases/tag/v0.1.0)
+
 ![Make It Matter. Setiap kata, piksel dan baris kode punya alasan.](assets/banner.svg)
 
 **Satu skill untuk tulisan, desain antarmuka, pengembangan game dan tinjauan kode.** Sebelum menghapus detail, tanyakan apa yang hilang bagi pengguna. Pada poster, ilustrasi bisa membuat orang mengingat acara. Di layar transfer, satu kalimat bisa mencegah orang mengirim uang dua kali.
@@ -11,6 +13,8 @@ Edisi [Indonesia](locales/id/make-it-matter/SKILL.md) dan [Inggris](skills/make-
 **Coba:** `Gunakan make-it-matter untuk meninjau layar ini di HP. Pertahankan ciri merek terkuat, cari satu interaksi berisiko, lalu tunjukkan cara menguji perbaikannya.`
 
 ## Galeri
+
+Coba langsung di browser: [Press Room](https://ricotriwahyu.github.io/make-it-matter/benchmarks/poster/assisted/) · [Daun Sore](https://ricotriwahyu.github.io/make-it-matter/benchmarks/product/assisted/) · [Arus](https://ricotriwahyu.github.io/make-it-matter/benchmarks/banking/assisted/) · [Studio Sela](https://ricotriwahyu.github.io/make-it-matter/benchmarks/short-brief/assisted/) · [Karsa](https://ricotriwahyu.github.io/make-it-matter/examples/karsa/#id)
 
 **Ini tangkapan layar prototipe yang berfungsi di browser.** Semua tampilan di galeri pembuka berasal dari sesi yang diberi Make It Matter. Bagian perbandingan di bawah juga menyertakan versi tanpa skill. Klik gambar untuk melihat ukuran asli.
 
